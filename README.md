@@ -7,10 +7,12 @@
 - **当前阶段**：阶段一——需求确认与技术方案冻结
 - **当前里程碑**：M1 需求与技术方案冻结，截止 `2026-12-20`
 - **当前重点**：先建立协作底座和问题跟踪机制，再并行推进遥感数据、大模型 API、演示区域与作物类别调研，最终冻结范围、数据、标注、架构和验收指标。
-- **团队状态**：成员后续加入，各模块负责人确定后更新本文件与 `CODEOWNERS`。
+- **团队状态**：当前默认负责人为 `@Yuting-ing`；成员后续加入后按模块调整，并同步更新本文件、`CODEOWNERS` 和仓库权限。
 
 ## 协作入口
 
+- [GitHub Issues](https://github.com/Yuting-ing/crop-intelligent-agent/issues)
+- [任务看板](./docs/00-collaboration/TASK_BOARD.md)
 - [贡献与协作流程](./CONTRIBUTING.md)
 - [协作底座与仓库规则](./docs/00-collaboration/README.md)
 - [待确认问题清单](./docs/07-open-questions/OPEN_QUESTIONS.md)
@@ -18,7 +20,7 @@
 - [阶段一冻结检查表](./docs/10-reviews/STAGE1_FREEZE_CHECKLIST.md)
 - [文档目录说明](./docs/README.md)
 
-GitHub 仓库已启用 Issues 和 Projects，用于任务、问题和风险跟踪。所有修改应通过 Pull Request 合并到 `main`。
+GitHub Issues 已建立初始待确认问题、风险和阶段一任务（#2～#35），并全部指派给当前默认负责人 `@Yuting-ing`。仓库同时提供 [任务看板](./docs/00-collaboration/TASK_BOARD.md)，所有修改应通过 Pull Request 合并到 `main`。
 
 ## 项目里程碑
 
