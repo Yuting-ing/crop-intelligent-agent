@@ -1,0 +1,75 @@
+name: 任务
+description: 创建有明确交付物、负责人和截止时间的任务
+title: "[任务] "
+labels:
+  - "type:implementation"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量拆分为可在一个 PR 内完成的任务。团队未确定前，负责人可填写“待定”。
+  - type: input
+    id: owner
+    attributes:
+      label: 负责人
+      placeholder: 姓名 / GitHub 用户名；未确定请填写“待定”
+    validations:
+      required: true
+  - type: input
+    id: due_date
+    attributes:
+      label: 截止时间
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 所属阶段
+      options:
+        - 阶段一：需求确认与技术方案冻结
+        - 阶段二：数据与算法基线
+        - 阶段三：工具集与智能体调度
+        - 阶段四：前端与系统集成
+        - 阶段五：测试与验收修复
+        - 阶段六：交付与演示
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景与目标
+      description: 说明为什么要做，以及期望达到的结果
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: 交付物
+      description: 列出具体文件、代码、数据、文档或评审结果
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 用可检查的条件说明何时算完成
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依赖与阻塞项
+      description: 是否需要其他成员、数据、账号或决策
+      placeholder: 无
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前检查
+      options:
+        - label: 已确认负责人和截止时间
+          required: true
+        - label: 已明确交付物和验收标准
+          required: true
+        - label: 已添加合适的阶段、类型和优先级标签
+          required: false

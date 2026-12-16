@@ -1,0 +1,46 @@
+name: 决策记录
+description: 记录需要正式确认并留档的关键决策
+title: "[决策] "
+labels:
+  - "decision"
+body:
+  - type: textarea
+    id: decision
+    attributes:
+      label: 需要决策的事项
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 背景与约束
+      description: 数据、时间、预算、技术或合规约束
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: 候选方案
+      description: 列出每个方案的优点、缺点和风险
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: 决策负责人
+      placeholder: 姓名 / GitHub 用户名；未确定请填写“待定”
+    validations:
+      required: true
+  - type: input
+    id: due_date
+    attributes:
+      label: 决策截止时间
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 决策结论
+      description: 确定后填写结论，并在 docs/06-decisions/ 中建立 ADR
+      placeholder: 待决策
