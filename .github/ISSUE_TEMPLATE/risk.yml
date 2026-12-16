@@ -1,0 +1,58 @@
+name: 风险
+description: 记录可能影响进度、质量或演示结果的风险
+title: "[风险] "
+labels:
+  - "risk"
+body:
+  - type: textarea
+    id: risk
+    attributes:
+      label: 风险描述
+      description: 描述风险及其触发条件
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 影响
+      description: 对范围、进度、质量、成本或演示的具体影响
+    validations:
+      required: true
+  - type: dropdown
+    id: probability
+    attributes:
+      label: 发生概率
+      options:
+        - 高
+        - 中
+        - 低
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: 应对措施
+      description: 预防措施、备用方案和触发后的处理方式
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: 负责人
+      placeholder: 姓名 / GitHub 用户名；未确定请填写“待定”
+    validations:
+      required: true
+  - type: input
+    id: due_date
+    attributes:
+      label: 复查或关闭时间
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: input
+    id: status
+    attributes:
+      label: 当前状态
+      placeholder: 开放 / 监控中 / 已缓解 / 已关闭
+    validations:
+      required: true

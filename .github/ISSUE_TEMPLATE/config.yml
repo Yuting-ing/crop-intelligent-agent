@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 待确认问题清单
+    url: https://github.com/Yuting-ing/crop-intelligent-agent/blob/main/docs/07-open-questions/OPEN_QUESTIONS.md
+    about: 查看阶段一待确认问题、负责人、截止时间和当前结论

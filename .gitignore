@@ -1,0 +1,73 @@
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# 环境变量与敏感信息
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# 日志与临时文件
+*.log
+logs/
+tmp/
+temp/
+
+# 数据：仅保留各子目录的说明文件，实际数据放外部存储
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
+data/labels/*
+!data/labels/README.md
+data/samples/*
+!data/samples/README.md
+
+# 模型权重：仅保留目录说明
+models/*
+!models/README.md
+
+# 输出结果：仅保留目录说明
+outputs/*
+!outputs/README.md
+
+# 实验产物与大体积二进制文件
+experiments/**/runs/
+experiments/**/outputs/
+experiments/**/checkpoints/
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.h5
+*.pkl
+*.joblib
+*.tif
+*.tiff
+*.geotiff
+*.jp2
+*.zip
+*.tar
+*.gz
+*.7z

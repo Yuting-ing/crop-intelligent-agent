@@ -1,0 +1,9 @@
+# 默认负责人。团队成员确定后，请将下列用户名替换为对应负责人或团队。
+* @Yuting-ing
+
+# 模块负责人（当前暂由仓库管理员代管，后续按实际分工调整）
+/docs/ @Yuting-ing
+/data/ @Yuting-ing
+/src/ @Yuting-ing
+/experiments/ @Yuting-ing
+/.github/ @Yuting-ing

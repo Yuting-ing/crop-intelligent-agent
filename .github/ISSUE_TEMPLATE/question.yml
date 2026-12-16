@@ -1,0 +1,58 @@
+name: 待确认问题
+description: 记录需要负责人确认并形成结论的问题
+title: "[待确认] "
+labels:
+  - "question"
+  - "needs-review"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        用于跟踪阶段一待确认事项。结论明确后，请补充结论、更新状态，并同步到相关文档。
+  - type: textarea
+    id: question
+    attributes:
+      label: 问题描述
+      description: 需要确认的具体问题是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 影响
+      description: 该问题会阻塞或影响哪些工作？
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: 可选方案与建议
+      description: 列出可选方案、利弊或当前倾向
+      placeholder: 如暂无方案可填写“待调研”
+  - type: input
+    id: owner
+    attributes:
+      label: 负责人
+      placeholder: 姓名 / GitHub 用户名；未确定请填写“待定”
+    validations:
+      required: true
+  - type: input
+    id: due_date
+    attributes:
+      label: 截止时间
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: input
+    id: priority
+    attributes:
+      label: 优先级
+      placeholder: P0 / P1 / P2
+    validations:
+      required: true
+  - type: textarea
+    id: conclusion
+    attributes:
+      label: 结论与依据
+      description: 确认后填写结论、确认人和日期
+      placeholder: 待确认
