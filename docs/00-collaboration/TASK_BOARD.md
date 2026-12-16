@@ -46,12 +46,11 @@
 | [R-011](https://github.com/Yuting-ing/crop-intelligent-agent/issues/27) | 团队成员未及时确定或责任不清 | 高 | @Yuting-ing | 2026-12-18 | 开放 |
 | [R-012](https://github.com/Yuting-ing/crop-intelligent-agent/issues/28) | 阶段一结束时仍无可用数据或标注来源 | 高 | @Yuting-ing | 2026-12-20 | 开放 |
 
-## To Do / 阶段一任务（7）
+## To Do / 阶段一任务（6）
 
 | 编号 | 任务 | 优先级 | 负责人 | 截止时间 | 状态 |
 |---|---|---|---|---|---|
 | [T-001](https://github.com/Yuting-ing/crop-intelligent-agent/issues/29) | 编制《需求与范围说明》初稿 | P0 | @Yuting-ing | 2026-12-18 | 待办 |
-| [T-002](https://github.com/Yuting-ing/crop-intelligent-agent/issues/30) | 完成遥感数据与标注数据盘点 | P0 | @Yuting-ing | 2026-12-17 | 待办 |
 | [T-003](https://github.com/Yuting-ing/crop-intelligent-agent/issues/31) | 完成大模型 API 与网络验证记录 | P0 | @Yuting-ing | 2026-12-17 | 待办 |
 | [T-004](https://github.com/Yuting-ing/crop-intelligent-agent/issues/32) | 完成标注规范与验证方案初稿 | P1 | @Yuting-ing | 2026-12-18 | 待办 |
 | [T-005](https://github.com/Yuting-ing/crop-intelligent-agent/issues/33) | 提出初步验收指标建议 | P1 | @Yuting-ing | 2026-12-18 | 待办 |
@@ -60,7 +59,9 @@
 
 ## In Progress / 进行中
 
-当前暂无。开始处理后，请更新对应 Issue 状态，并在此处移动卡片。
+| 编号 | 任务 | 负责人 | 截止时间 | 当前进展 |
+|---|---|---|---|---|
+| [T-002](https://github.com/Yuting-ing/crop-intelligent-agent/issues/30) | 完成遥感数据与标注数据盘点 | @Yuting-ing | 2026-12-17 | 已验证三个 STAC 数据源并下载处理 Sentinel-2 样例；待确认最终区域与标注人员 |
 
 ## In Review / 评审中
 
