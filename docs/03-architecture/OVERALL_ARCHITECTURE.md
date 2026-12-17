@@ -40,34 +40,17 @@
 
 ## 3. 总体架构图
 
-```mermaid
-flowchart TB
-    FE["Web 前端<br/>HTML / CSS / JavaScript"]
-    API["Flask 后端 API"]
-    TASK["任务服务<br/>单进程后台 Worker"]
-    DB[("SQLite 任务库<br/>outputs/runtime/tasks.db")]
-    PREP["样本加载与特征工具<br/>B02/B03/B04/B08 + NDVI"]
-    SEG["作物分割/分类工具<br/>RandomForest v1"]
-    AREA["面积计算工具<br/>掩膜 → 像素面积"]
-    REPORT["报告生成器"]
-    LLM["LLM 适配层<br/>DeepSeek Flash / Mock"]
-    OUT[("本地输出文件<br/>outputs/runs/task_id/")]
-    KG["知识图谱接口<br/>后续版本预留"]
+![总体架构图](./assets/overall_architecture.png)
 
-    FE <-->|"HTTP/JSON"| API
-    API --> TASK
-    TASK --> DB
-    TASK --> PREP
-    PREP --> SEG
-    SEG -->|"分类掩膜 PNG + 元数据"| AREA
-    AREA --> REPORT
-    TASK --> REPORT
-    REPORT <-->|"可选 LLM / Mock"| LLM
-    TASK --> OUT
-    REPORT --> OUT
-    API --> OUT
-    KG -.->|"MVP 返回 501"| API
-```
+*图 1：农作物智能体简易网页版总体架构（MVP）。静态 PNG 图可直接在 GitHub 页面显示。*
+
+架构说明：
+
+- Web 前端通过 HTTP/JSON 访问 Flask API，通过轮询查询任务状态；
+- 任务服务（单进程 Worker）调用工具链，SQLite 持久化任务状态，结果写入 `outputs/runs/<task_id>/`；
+- 工具链顺序：样本加载与特征 → 随机森林分类 → 面积计算 → 报告生成；
+- LLM 适配层可选调用 DeepSeek Flash，失败时切换 Mock；
+- 知识图谱接口首版预留，MVP 返回 `501 KG_NOT_ENABLED`。
 
 ## 4. 模块职责
 
