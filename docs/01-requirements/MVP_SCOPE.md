@@ -6,7 +6,7 @@
 | 负责人 | @Yuting-ing |
 | 目标 | 先制作一个可运行、可演示的简易网页版成品 |
 | 关联问题 | Q-004（#5）、Q-005（#6）、Q-006（#7） |
-| 关联文档 | [第 3 步演示场景冻结记录](./STEP3_SCENE_FREEZE.md)、[演示区域与作物类别初选方案](./DEMO_AREA_AND_CROP_PROPOSAL.md)、[单人最小标注方案](../05-annotation/SOLO_MINIMAL_ANNOTATION_PLAN.md)、[第 4 步标注、验证与技术路线](../05-annotation/STEP4_ANNOTATION_VALIDATION_TECH_ROUTE.md)、[大模型 API 验证方案](../03-architecture/LLM_API_VALIDATION_PLAN.md) |
+| 关联文档 | [第 3 步演示场景冻结记录](./STEP3_SCENE_FREEZE.md)、[演示区域与作物类别初选方案](./DEMO_AREA_AND_CROP_PROPOSAL.md)、[单人最小标注方案](../05-annotation/SOLO_MINIMAL_ANNOTATION_PLAN.md)、[第 4 步标注、验证与技术路线](../05-annotation/STEP4_ANNOTATION_VALIDATION_TECH_ROUTE.md)、[第 5 步初步验收指标](./STEP5_ACCEPTANCE_METRICS.md)、[大模型 API 验证方案](../03-architecture/LLM_API_VALIDATION_PLAN.md) |
 
 ## 1. 当前目标
 
