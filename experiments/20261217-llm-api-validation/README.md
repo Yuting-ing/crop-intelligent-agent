@@ -9,11 +9,18 @@
 ```powershell
 $env:LLM_BASE_URL = "https://api.deepseek.com"
 $env:LLM_API_KEY = "你的本地APIKey"
-$env:LLM_MODEL = "你的模型名"
-$env:LLM_INPUT_PRICE_PER_M = "0"
-$env:LLM_OUTPUT_PRICE_PER_M = "0"
+$env:LLM_MODEL = "deepseek-flash"
+$env:LLM_DISABLE_THINKING = "1"
+$env:LLM_INPUT_PRICE_PER_M = "2"
+$env:LLM_OUTPUT_PRICE_PER_M = "8"
 python -X utf8 .\experiments\20261217-llm-api-validation\validate_openai_compatible.py --mode both --runs 5
 ```
+
+说明：
+
+- `deepseek-flash` 是 DeepSeek 官方文档当前推荐的模型名（2026-12-17 查询，对应 `DeepSeek-V4.1-Flash-1214`）。
+- `LLM_DISABLE_THINKING=1` 会向请求体加入 `"thinking": {"type": "disabled"}`，适合参数提取/JSON验证，能减少不必要的思考 tokens。
+- 上述价格按高峰时段、缓存未命中填写；如果使用空闲时段或其他模型，请按官方最新价格页修改。
 
 不同厂商的 Base URL 示例（具体以官方文档为准）：
 
