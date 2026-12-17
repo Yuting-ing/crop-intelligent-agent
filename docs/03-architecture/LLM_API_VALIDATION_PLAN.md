@@ -49,6 +49,36 @@
 
 结论：国内主流 API 均可从当前网络快速访问；OpenAI 和 Gemini 当前环境不可直连，不建议作为首版主 API。实际选择仍需 API Key 测试。
 
+### 2.1 DeepSeek 官方信息快照（2026-12-17 查询）
+
+当前已选择 DeepSeek 作为首个候选服务。以下信息来自 [DeepSeek API 文档](https://api-docs.deepseek.com/zh-cn/) 和 [模型 & 价格页](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)，价格和模型名可能变化，实际使用前以官方控制台为准。
+
+- 开放平台：<https://platform.deepseek.com/>
+- API Key 页面：<https://platform.deepseek.com/api_keys>
+- OpenAI-compatible Base URL：`https://api.deepseek.com`
+- 当前模型名：
+  - `deepseek-flash`：**推荐用于本项目简易网页 MVP**，当前对应 `DeepSeek-V4.1-Flash-1214`；支持 1M 上下文、最大 384K 输出、JSON Output、Tool Calls；官方价格页并发限制为 2500。
+  - `deepseek-v4-pro`：更强推理能力，但价格明显更高；官方价格页并发限制为 500。首版暂不需要。
+
+官方价格（单位：元/百万 tokens；空闲/高峰）：
+
+| 模型 | 输入（缓存命中） | 输入（缓存未命中） | 输出 | 并发限制 |
+|---|---|---|---|---:|
+| `deepseek-flash` | 0.02 / 0.04 | 1 / 2 | 4 / 8 | 2500 |
+| `deepseek-v4-pro` | 0.15 / 0.30 | 4.5 / 9 | 13.5 / 27 | 500 |
+
+- 高峰时段：北京时间周一至周五（不含中国法定节假日）`9:00-12:00`、`14:00-18:00`；其余时段为半价空闲时段。
+- DeepSeek 新模型默认开启思考模式；本项目做参数提取、结构化和工具调用测试时，建议在请求中设置 `"thinking": {"type": "disabled"}` 以降低延迟和成本，确需复杂推理时再开启。
+- 验证脚本已支持通过环境变量 `LLM_DISABLE_THINKING=1` 关闭思考模式。
+
+### 2.2 申请 DeepSeek API Key 的操作步骤
+
+1. 打开 <https://platform.deepseek.com/>，使用本人账号注册/登录并完成平台要求的验证（需要你本人操作，不能由助手代为注册、实名或生成密钥）。
+2. 进入 <https://platform.deepseek.com/api_keys>，创建一个新的 API Key；密钥通常只在创建时显示一次，请立即复制并保存到安全位置。
+3. 查看控制台余额、赠送额度、用量和账单；确认有可用于测试的余额或额度。
+4. 不要把 API Key 发到聊天、Issue、截图或提交到 Git；只在本机 PowerShell/`.env` 中设置环境变量。
+5. 用 `deepseek-flash` 运行验证脚本，记录 Function Calling、JSON、延迟、tokens 和实际费用。
+
 ## 3. 六个检查项如何判定
 
 ### 3.1 确认可使用的大模型 API
@@ -137,18 +167,25 @@ Function Calling 和 JSON mode 至少要稳定支持一种；首版推荐“工�
 日成本 = 单任务成本 × 日任务数
 ```
 
-示例（**以下价格仅为假设，不是厂商报价**）：
+以 DeepSeek `deepseek-flash` 官方价格快照（2026-12-17，按缓存未命中估算）为例：
 
 ```text
-假设输入 ¥2/百万 tokens，输出 ¥8/百万 tokens
 一次任务约 2,000 输入 + 500 输出 tokens
+
+高峰时段（输入 ¥2/百万、输出 ¥8/百万）：
 成本 = 2,000/1,000,000×2 + 500/1,000,000×8
      = ¥0.004 + ¥0.004
      = ¥0.008/任务
 100 个任务约 ¥0.80
+
+空闲时段（输入 ¥1/百万、输出 ¥4/百万）：
+成本 = 2,000/1,000,000×1 + 500/1,000,000×4
+     = ¥0.002 + ¥0.002
+     = ¥0.004/任务
+100 个任务约 ¥0.40
 ```
 
-实际运行时必须记录每次响应的 `usage` 字段（prompt_tokens、completion_tokens），按实际价格计算，并设置：
+实际运行时必须记录每次响应的 `usage` 字段（prompt_tokens、completion_tokens），按厂商当日官方价格计算；价格、缓存命中和时段都会影响实际账单，并设置：
 
 - 单请求 `max_tokens` 上限；
 - 单任务最大调用次数；
@@ -159,7 +196,7 @@ Function Calling 和 JSON mode 至少要稳定支持一种；首版推荐“工�
 
 推荐三层降级：
 
-1. **主 API**：DeepSeek 或 Qwen，正常情况使用；
+1. **主 API**：当前候选为 DeepSeek `deepseek-flash`，正常情况使用；Qwen 可作为并行候选；
 2. **备用 API**：另一家国内厂商，使用同一套 OpenAI-compatible 适配层；
 3. **本地/离线兜底**：
    - 必须实现 `mock` 模式：不需要网络，返回固定 JSON 和基于计算结果的报告模板，保证现场演示不因 API 故障中断；
@@ -187,7 +224,7 @@ API Key 只放在本地 `.env` 或服务器密钥管理中，严禁提交到 Git
 
 | 候选 API/模型 | 网络可达 | Function Calling | JSON 稳定率 | 平均/p95 延迟 | 输入/输出价格 | 免费额度/并发 | 备用能力 | 结论 |
 |---|---|---|---|---|---|---|---|---|
-| 主候选 A | 待测 | 待测 | 待测 | 待测 | 待查官方 | 待查 | 是/否 | 待定 |
+| DeepSeek `deepseek-flash` | 当前网络可达 | 官方文档支持，待实测 | 待测 | 待测 | 官方：空闲 1/4，高峰 2/8（输入未命中/输出，元/百万） | 并发 2500；额度看控制台 | 主候选 | 待 API Key 实测 |
 | 备用候选 B | 待测 | 待测 | 待测 | 待测 | 待查官方 | 待查 | 是/否 | 待定 |
 | Mock/本地 | 本地 | 固定 | 100% | - | 0 | 本地 | 是 | 兜底 |
 
@@ -208,7 +245,7 @@ API Key 只放在本地 `.env` 或服务器密钥管理中，严禁提交到 Git
 
 执行步骤：
 
-1. 在 DeepSeek 或阿里云百炼申请 API Key，放到本机环境变量；
+1. 按 2.2 节步骤在 DeepSeek 开放平台申请 API Key，放到本机环境变量 `LLM_API_KEY`；
 2. 运行验证脚本，测试 `tool` 和 `json` 两种模式；
 3. 记录 JSON 成功率、工具调用率、延迟、tokens 和估算成本；
 4. 再选择一家不同厂商作为备用，重复测试；

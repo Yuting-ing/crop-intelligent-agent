@@ -200,6 +200,7 @@ def call_case(
     max_tokens: int,
     timeout: int,
     json_object_mode: bool,
+    disable_thinking: bool,
     input_price: float,
     output_price: float,
 ) -> Dict[str, Any]:
@@ -213,6 +214,8 @@ def call_case(
         "temperature": 0,
         "max_tokens": max_tokens,
     }
+    if disable_thinking:
+        payload["thinking"] = {"type": "disabled"}
     expected_tool = case["tool"]["name"]
     if mode == "tool":
         payload["tools"] = [{"type": "function", "function": case["tool"]}]
@@ -328,6 +331,7 @@ def main() -> int:
         return 2
     input_price = float(os.getenv("LLM_INPUT_PRICE_PER_M", "0") or 0)
     output_price = float(os.getenv("LLM_OUTPUT_PRICE_PER_M", "0") or 0)
+    disable_thinking = os.getenv("LLM_DISABLE_THINKING", "").strip().lower() in ("1", "true", "yes", "on")
     endpoint = normalize_endpoint(base_url)
     modes = ["tool", "json"] if args.mode == "both" else [args.mode]
     session = requests.Session()
@@ -336,6 +340,7 @@ def main() -> int:
     print(f"Endpoint: {endpoint}")
     print(f"Model: {model}")
     print(f"Modes: {', '.join(modes)} | Runs per case: {args.runs}")
+    print(f"Thinking: {'disabled' if disable_thinking else 'provider default'}")
     print("Note: set LLM_INPUT_PRICE_PER_M and LLM_OUTPUT_PRICE_PER_M for cost estimates.\n")
 
     for mode in modes:
@@ -344,7 +349,7 @@ def main() -> int:
                 result = call_case(
                     session, endpoint, api_key, model, case, mode,
                     args.max_tokens, args.timeout, not args.no_json_object,
-                    input_price, output_price,
+                    disable_thinking, input_price, output_price,
                 )
                 results.append(result)
                 print(
