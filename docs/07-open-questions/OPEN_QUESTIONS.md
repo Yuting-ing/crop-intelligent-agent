@@ -20,8 +20,8 @@
 | 编号 | 待确认问题 | 影响 | 优先级 | 负责人 | 截止时间 | 状态 | 关联 Issue | 结论 |
 |---|---|---|---|---|---|---|---|---|
 | Q-001 | 首版可用遥感数据来自哪里（Copernicus STAC API、老师/合作方提供或已有项目数据）？区域、时间、格式、分辨率、波段、坐标系和授权是否满足需求？ | 决定数据可行性、处理流程和面积计算能力 | P0 | @Yuting-ing | 2026-12-17 | 待确认 | [Issue #2](https://github.com/Yuting-ing/crop-intelligent-agent/issues/2) | 待填写 |
-| Q-002 | 是否已有像素级标签、地块标签、历史分类成果或其他可用标注？类别体系与项目是否一致？ | 决定能否直接训练模型及需要多少数据准备时间 | P0 | @Yuting-ing | 2026-12-17 | 待确认 | [Issue #3](https://github.com/Yuting-ing/crop-intelligent-agent/issues/3) | 待填写 |
-| Q-003 | 如果没有现成标注，谁负责标注和复核？可投入多少人时、需要多长时间、使用什么工具？ | 决定标注方案和阶段二能否按期启动 | P0 | @Yuting-ing | 2026-12-18 | 待确认 | [Issue #4](https://github.com/Yuting-ing/crop-intelligent-agent/issues/4) | 待填写 |
+| Q-002 | 是否已有像素级标签、地块标签、历史分类成果或其他可用标注？类别体系与项目是否一致？ | 决定能否直接训练模型及需要多少数据准备时间 | P0 | @Yuting-ing | 2026-12-17 | 部分确认 | [Issue #3](https://github.com/Yuting-ing/crop-intelligent-agent/issues/3) | 老师/项目无现成标注；前期由 @Yuting-ing 自建简化标注，详见 [单人最小标注方案](../05-annotation/SOLO_MINIMAL_ANNOTATION_PLAN.md) |
+| Q-003 | 如果没有现成标注，谁负责标注和复核？可投入多少人时、需要多长时间、使用什么工具？ | 决定标注方案和阶段二能否按期启动 | P0 | @Yuting-ing | 2026-12-18 | 进行中 | [Issue #4](https://github.com/Yuting-ing/crop-intelligent-agent/issues/4) | 当前仅 @Yuting-ing 一人，自标自核；先做 10 个 256×256 瓦片试标，再按实际耗时估算产能和工期；详见 [单人最小标注方案](../05-annotation/SOLO_MINIMAL_ANNOTATION_PLAN.md) |
 | Q-004 | 主要演示区域选在哪里？是否需要备用区域？是否已与老师或农科院确认代表性？ | 决定数据范围、演示效果和样本采集 | P0 | @Yuting-ing | 2026-12-17 | 待确认 | [Issue #5](https://github.com/Yuting-ing/crop-intelligent-agent/issues/5) | 待填写 |
 | Q-005 | 首版支持哪 3～4 类作物？需要多少景影像、多少瓦片，训练/验证/测试集各多少，标注粒度是什么？ | 决定范围冻结、数据集规模和验收基线 | P0 | @Yuting-ing | 2026-12-18 | 待确认 | [Issue #6](https://github.com/Yuting-ing/crop-intelligent-agent/issues/6) | 待填写 |
 | Q-006 | 首版采用单时相还是多时相影像？现有影像是否具备地理参考、坐标系和足够的分辨率以支持面积统计？ | 影响模型路线、面积计算可信度和演示限制 | P1 | @Yuting-ing | 2026-12-17 | 待确认 | [Issue #7](https://github.com/Yuting-ing/crop-intelligent-agent/issues/7) | 待填写 |
@@ -32,7 +32,7 @@
 | Q-011 | 知识图谱由谁提供农业知识、谁负责专家审核？首版知识范围、规模和更新机制是什么？ | 影响知识图谱构建、问答质量和可信度 | P1 | @Yuting-ing | 2026-12-19 | 待确认 | [Issue #12](https://github.com/Yuting-ing/crop-intelligent-agent/issues/12) | 待填写 |
 | Q-012 | 总体架构、工具与 API 接口、影像/掩膜/面积结果格式、目录和命名规范、异步任务/日志/错误码/重试机制如何设计？ | 影响模块分工、联调和系统集成 | P1 | @Yuting-ing | 2026-12-19 | 待确认 | [Issue #13](https://github.com/Yuting-ing/crop-intelligent-agent/issues/13) | 待填写 |
 | Q-013 | 演示环境使用本地、校内服务器还是云服务器？网络、备份和现场演示方案是什么？最终交付清单和演示形式是否确认？ | 影响部署难度、演示稳定性和交付验收 | P1 | @Yuting-ing | 2026-12-19 | 待确认 | [Issue #14](https://github.com/Yuting-ing/crop-intelligent-agent/issues/14) | 待填写 |
-| Q-014 | 团队成员及各角色/模块负责人何时确定？每个关键模块是否有备份负责人？ | 影响责任落实、评审效率和进度跟踪 | P0 | @Yuting-ing | 2026-12-18 | 待确认 | [Issue #15](https://github.com/Yuting-ing/crop-intelligent-agent/issues/15) | 待填写 |
+| Q-014 | 团队成员及各角色/模块负责人何时确定？每个关键模块是否有备份负责人？ | 影响责任落实、评审效率和进度跟踪 | P0 | @Yuting-ing | 2026-12-18 | 部分确认 | [Issue #15](https://github.com/Yuting-ing/crop-intelligent-agent/issues/15) | 当前仅 @Yuting-ing 一人，默认负责人本人；后续成员加入后再调整 |
 | Q-015 | 原始影像、标注、模型权重和结果数据存放在哪里？访问权限、版本标识和备份策略是什么？ | 避免数据丢失、权限混乱或误提交到大仓库 | P1 | @Yuting-ing | 2026-12-18 | 待确认 | [Issue #16](https://github.com/Yuting-ing/crop-intelligent-agent/issues/16) | 待填写 |
 
 ## 结论记录
