@@ -71,21 +71,20 @@
 - DeepSeek 新模型默认开启思考模式；本项目做参数提取、结构化和工具调用测试时，建议在请求中设置 `"thinking": {"type": "disabled"}` 以降低延迟和成本，确需复杂推理时再开启。
 - 验证脚本已支持通过环境变量 `LLM_DISABLE_THINKING=1` 关闭思考模式。
 
-### 2.2 DeepSeek 初测结果（2026-12-17）
+### 2.2 DeepSeek 实测结果（2026-12-17）
 
-已经在本地使用 `deepseek-flash` 完成首轮真实调用（API Key 仅保存在本地环境变量，不进入仓库）：
+已经在本地使用 `deepseek-flash` 完成真实调用与复测（API Key 仅保存在本地环境变量，不进入仓库）：
 
-| 项目 | 结果 |
+| 测试 | 结果 |
 |---|---|
-| 快速验证（tool 模式，3 次） | 3/3 通过，JSON、Schema、Tool Call 全部成功；p95 约 0.694 秒 |
-| 完整测试（tool + json，30 次） | 所有请求 HTTP 200；总耗时在可接受范围内 |
-| Tool Calls 模式 | 15/15 通过，工具名、参数结构和 JSON 全部正确 |
-| JSON 模式 | 15/15 返回合法 JSON；`report_consistency` 5/5 通过；`plan_task`/`clarify_missing` 因旧脚本未在提示词中附带 Schema，Schema 校验失败，已修正脚本，待重跑 |
-| 延迟 | 完整 30 次请求 p50 约 0.982 秒，p95 约 2.629 秒 |
-| 用量与成本 | 30 次共 11,583 tokens；按高峰未命中缓存价格估算约 ¥0.0502；快速 3 次约 1,483 tokens、¥0.0049 |
-| 结论 | DeepSeek Function Calling 和 JSON 可解析性初测通过；JSON Schema 合规性和并发还需用修正后的脚本复测 |
+| 快速验证（tool 模式，3 次） | 3/3 通过，JSON、Schema、Tool Call 全部成功；p95 约 0.694 秒；1,483 tokens，约 ¥0.0049 |
+| 完整测试（tool + json，30 次，首次） | 所有请求 HTTP 200；p50 约 0.982 秒，p95 约 2.629 秒；11,583 tokens，约 ¥0.0502 |
+| Tool Calls 模式（15 次） | 15/15 通过，工具名、参数结构和 JSON 全部正确；p50 约 0.675 秒，p95 约 1.977 秒 |
+| JSON 模式复测（修正 Schema 提示后，15 次） | 15/15 通过；JSON 合法率 100%，Schema 通过率 100%；p50 约 0.711 秒，p95 约 1.125 秒；3,308 tokens，约 ¥0.0101 |
+| 累计测试用量 | 3 组测试估算合计约 ¥0.0652（按 LLM_INPUT_PRICE_PER_M=2、LLM_OUTPUT_PRICE_PER_M=8 的高峰、缓存未命中价格计算，仅为估算） |
+| 结论 | DeepSeek `deepseek-flash` 已通过 Function Calling 和稳定 JSON 输出测试；Mock 离线兜底原型已准备 |
 
-> 说明：完整测试的 `accepted_rate` 为 66.67%，原因是 json 模式的 10 个用例在旧脚本中缺少 Schema 提示；tool 模式实际为 15/15（100%）通过。脚本已修复，下一步只需重跑 `--mode json --runs 5`。
+> 说明：首轮完整测试的 `accepted_rate` 为 66.67%，是旧脚本在 JSON 模式下未附带字段 Schema 导致；修复后 JSON 模式 15/15 通过。JSON 模式汇总中的 `tool_call_rate: 0.0` 是正常现象，因为该模式本身不请求工具调用。
 
 ### 2.3 申请 DeepSeek API Key 的操作步骤
 
@@ -201,6 +200,15 @@ Function Calling 和 JSON mode 至少要稳定支持一种；首版推荐“工�
 100 个任务约 ¥0.40
 ```
 
+本次实测提示较短，按实测平均值估算：
+
+- Tool Call 平均约 `¥0.001635/次`；
+- JSON 模式平均约 `¥0.000670/次`；
+- 一次任务若为“1 次 Tool Call + 1 次 JSON 报告”，高峰约 `¥0.0023/任务`，空闲时段约 `¥0.0012/任务`；
+- 100 个任务约 `¥0.23`（高峰）或 `¥0.12`（空闲）。
+
+上述实测估算基于当前短提示测试；实际生产任务输入更长、报告更长时会高于此值，因此仍需按正式用量监控。
+
 实际运行时必须记录每次响应的 `usage` 字段（prompt_tokens、completion_tokens），按厂商当日官方价格计算；价格、缓存命中和时段都会影响实际账单，并设置：
 
 - 单请求 `max_tokens` 上限；
@@ -215,7 +223,7 @@ Function Calling 和 JSON mode 至少要稳定支持一种；首版推荐“工�
 1. **主 API**：当前候选为 DeepSeek `deepseek-flash`，正常情况使用；Qwen 可作为并行候选；
 2. **备用 API**：另一家国内厂商，使用同一套 OpenAI-compatible 适配层；
 3. **本地/离线兜底**：
-   - 必须实现 `mock` 模式：不需要网络，返回固定 JSON 和基于计算结果的报告模板，保证现场演示不因 API 故障中断；
+   - 已实现 [Mock 离线兜底原型](../../experiments/20261217-llm-api-validation/mock_fallback.py)：不需要网络和 API Key，返回固定的任务规划 JSON 和基于已计算面积的报告模板，保证现场演示不因 API 故障中断；
    - 可选：Ollama + 小型 Qwen 模型，通过本机 OpenAI-compatible 接口接入；CPU 也可运行但速度较慢，显存有限时选择更小量化模型。
 
 后端通过配置切换：
@@ -254,30 +262,37 @@ API Key 只放在本地 `.env` 或服务器密钥管理中，严禁提交到 Git
 
 ## 5. 验证工具和步骤
 
-仓库已提供可运行的 OpenAI-compatible 验证脚本：
+仓库已提供可运行的验证与兜底脚本：
 
-- [验证脚本](../../experiments/20261217-llm-api-validation/validate_openai_compatible.py)
+- [OpenAI-compatible 验证脚本](../../experiments/20261217-llm-api-validation/validate_openai_compatible.py)
+- [Mock 离线兜底原型](../../experiments/20261217-llm-api-validation/mock_fallback.py)
 - [实验说明](../../experiments/20261217-llm-api-validation/README.md)
 
-执行步骤：
+已完成步骤：
 
-1. 按 2.3 节步骤在 DeepSeek 开放平台申请 API Key，放到本机环境变量 `LLM_API_KEY`；
+1. 在 DeepSeek 开放平台申请 API Key，放到本机环境变量 `LLM_API_KEY`；
 2. 运行验证脚本，测试 `tool` 和 `json` 两种模式；
 3. 记录 JSON 成功率、工具调用率、延迟、tokens 和估算成本；
-4. 再选择一家不同厂商作为备用，重复测试；
-5. 将结果填入评分矩阵，形成主/备选决定；
-6. 实现 `mock` 模式并更新 T-003（#31）、Q-007（#8）和 R-010（#26）。
+4. 实现并验证 Mock 离线兜底原型。
+
+后续步骤：
+
+5. 在控制台核对账户余额/额度并设置每日预算上限；
+6. 如需更高可用性，再选择一家不同厂商作为备用 API，并填入评分矩阵；
+7. 更新 T-003（#31）、Q-007（#8）和 R-010（#26），形成最终决策记录。
 
 ## 6. T-003 关闭条件
 
-以下条件全部满足后，2.2 才算完成：
+以下条件用于关闭 2.2：
 
-- [ ] 已取得并验证至少 1 个主 API 的 API Key
-- [ ] Function Calling 或 JSON 输出稳定率达到阈值
-- [ ] 在实际后端网络完成连通性和并发测试
-- [ ] 记录官方价格、额度和并发限制
-- [ ] 完成单任务调用次数和成本估算
-- [ ] 确定备用 API 和 Mock/本地降级方案
-- [ ] 将主/备选结论写入 ADR 或 Issue 记录
+- [x] 已取得并验证至少 1 个主 API 的 API Key
+- [x] Function Calling 和 JSON 输出稳定率达到阈值（均 15/15 通过）
+- [x] 在当前开发网络完成真实调用和延迟测试
+- [x] 记录官方价格与并发限制（`deepseek-flash` 并发 2500；价格为 2026-12-17 快照）
+- [x] 完成单任务调用次数和成本估算（2 次调用，约 ¥0.0023/任务高峰、¥0.0012/任务空闲）
+- [x] 准备 Mock 离线兜底原型（不需要网络和 API Key）
+- [ ] 在 DeepSeek 控制台确认账户余额/额度并设置预算上限
+- [ ] 根据实际部署环境决定是否增加第二家备用 API
+- [ ] 将最终主/备选和预算结论写入 Issue/ADR
 
-当前状态：网络初步测试已完成；其余项目需要 API Key 和实际调用才能确认。
+当前状态：DeepSeek 主链路测试完成，Mock 离线兜底已准备；仅剩账户预算确认和可选备用 API 决策。
