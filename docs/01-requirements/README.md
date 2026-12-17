@@ -2,6 +2,7 @@
 
 本目录用于保存阶段一的需求与范围说明，最终应明确首版“做什么、不做什么”，作为后续架构、数据和验收的共同基线。
 
+- [第 3 步演示场景冻结记录](./STEP3_SCENE_FREEZE.md)
 - [简易网页版 MVP 范围](./MVP_SCOPE.md)
 - [演示区域与作物类别初选方案（2.3）](./DEMO_AREA_AND_CROP_PROPOSAL.md)
 - [需求与范围说明模板](./REQUIREMENTS_SCOPE_TEMPLATE.md)
