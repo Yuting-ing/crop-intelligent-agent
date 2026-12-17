@@ -44,3 +44,13 @@ python -X utf8 .\experiments\20261217-llm-api-validation\validate_openai_compati
 ## JSON 模式说明
 
 JSON 模式测试会把对应的 JSON Schema 明确写入系统提示词，再用 `response_format={"type":"json_object"}` 请求模型输出，确保测试的是模型遵循字段约束的能力，而不是让模型猜测字段名。2026-12-17 首次完整测试中，JSON 输出均可解析，但旧脚本未在 JSON 模式附带 Schema，导致部分用例缺少字段；脚本已修正，需要重新运行 `--mode json --runs 5` 复核。
+
+## Mock 离线兜底
+
+不调用网络或模型时，可运行：
+
+```powershell
+python -X utf8 .\experiments\20261217-llm-api-validation\mock_fallback.py --demo
+```
+
+它会返回固定结构化的任务规划 JSON 和基于已计算面积的报告 JSON，供现场演示在网络或 API 故障时降级使用。
