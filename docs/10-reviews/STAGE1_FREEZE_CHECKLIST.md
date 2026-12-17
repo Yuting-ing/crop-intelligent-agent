@@ -46,7 +46,8 @@
 ## D. 大模型与知识图谱
 
 - [x] 候选 LLM API 当前网络连通性已初测（7 个国内 OpenAI-compatible 入口可达；OpenAI/Gemini 超时）
-- [ ] 已取得 API Key，完成 Function Calling/JSON 稳定性、价格、并发和配额实测
+- [x] 已取得 DeepSeek API Key，Tool Calls 15/15 通过，延迟和单次成本初测完成
+- [ ] JSON 模式 Schema 合规、2 并发测试和官方额度核对完成
 - [ ] 已完成单任务调用次数和成本估算
 - [ ] 已实现主 API / 备用 API / Mock 或本地模型的切换与降级
 - [ ] 知识图谱知识提供人、专家审核人和首版范围已确定

@@ -71,7 +71,23 @@
 - DeepSeek 新模型默认开启思考模式；本项目做参数提取、结构化和工具调用测试时，建议在请求中设置 `"thinking": {"type": "disabled"}` 以降低延迟和成本，确需复杂推理时再开启。
 - 验证脚本已支持通过环境变量 `LLM_DISABLE_THINKING=1` 关闭思考模式。
 
-### 2.2 申请 DeepSeek API Key 的操作步骤
+### 2.2 DeepSeek 初测结果（2026-12-17）
+
+已经在本地使用 `deepseek-flash` 完成首轮真实调用（API Key 仅保存在本地环境变量，不进入仓库）：
+
+| 项目 | 结果 |
+|---|---|
+| 快速验证（tool 模式，3 次） | 3/3 通过，JSON、Schema、Tool Call 全部成功；p95 约 0.694 秒 |
+| 完整测试（tool + json，30 次） | 所有请求 HTTP 200；总耗时在可接受范围内 |
+| Tool Calls 模式 | 15/15 通过，工具名、参数结构和 JSON 全部正确 |
+| JSON 模式 | 15/15 返回合法 JSON；`report_consistency` 5/5 通过；`plan_task`/`clarify_missing` 因旧脚本未在提示词中附带 Schema，Schema 校验失败，已修正脚本，待重跑 |
+| 延迟 | 完整 30 次请求 p50 约 0.982 秒，p95 约 2.629 秒 |
+| 用量与成本 | 30 次共 11,583 tokens；按高峰未命中缓存价格估算约 ¥0.0502；快速 3 次约 1,483 tokens、¥0.0049 |
+| 结论 | DeepSeek Function Calling 和 JSON 可解析性初测通过；JSON Schema 合规性和并发还需用修正后的脚本复测 |
+
+> 说明：完整测试的 `accepted_rate` 为 66.67%，原因是 json 模式的 10 个用例在旧脚本中缺少 Schema 提示；tool 模式实际为 15/15（100%）通过。脚本已修复，下一步只需重跑 `--mode json --runs 5`。
+
+### 2.3 申请 DeepSeek API Key 的操作步骤
 
 1. 打开 <https://platform.deepseek.com/>，使用本人账号注册/登录并完成平台要求的验证（需要你本人操作，不能由助手代为注册、实名或生成密钥）。
 2. 进入 <https://platform.deepseek.com/api_keys>，创建一个新的 API Key；密钥通常只在创建时显示一次，请立即复制并保存到安全位置。
@@ -245,7 +261,7 @@ API Key 只放在本地 `.env` 或服务器密钥管理中，严禁提交到 Git
 
 执行步骤：
 
-1. 按 2.2 节步骤在 DeepSeek 开放平台申请 API Key，放到本机环境变量 `LLM_API_KEY`；
+1. 按 2.3 节步骤在 DeepSeek 开放平台申请 API Key，放到本机环境变量 `LLM_API_KEY`；
 2. 运行验证脚本，测试 `tool` 和 `json` 两种模式；
 3. 记录 JSON 成功率、工具调用率、延迟、tokens 和估算成本；
 4. 再选择一家不同厂商作为备用，重复测试；

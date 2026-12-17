@@ -221,7 +221,11 @@ def call_case(
         payload["tools"] = [{"type": "function", "function": case["tool"]}]
         payload["tool_choice"] = "auto"
     else:
-        messages[0]["content"] += " 必须输出一个合法 JSON 对象。"
+        schema_text = json.dumps(case["tool"]["parameters"], ensure_ascii=False, separators=(",", ":"))
+        messages[0]["content"] += (
+            " 必须只输出一个符合以下 JSON Schema 的合法 JSON 对象，"
+            "不要 Markdown 代码块，不要遗漏 required 字段：" + schema_text
+        )
         if json_object_mode:
             payload["response_format"] = {"type": "json_object"}
 
