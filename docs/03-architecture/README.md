@@ -5,6 +5,7 @@
 ## 相关文档
 
 - [大模型 API 验证方案](./LLM_API_VALIDATION_PLAN.md)
+- [第 4 步标注、验证与技术路线](../05-annotation/STEP4_ANNOTATION_VALIDATION_TECH_ROUTE.md)
 
 ## 计划覆盖的模块
 
