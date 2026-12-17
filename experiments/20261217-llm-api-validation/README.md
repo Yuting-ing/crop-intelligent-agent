@@ -40,3 +40,7 @@ python -X utf8 .\experiments\20261217-llm-api-validation\validate_openai_compati
 脚本会输出每次请求的 HTTP 状态、JSON 解析结果、字段校验、工具调用情况、延迟、token 用量和根据环境变量价格计算的估算成本，最后汇总通过率与 p50/p95 延迟。
 
 该脚本只用于验证，不向仓库写入 API Key，也不自动产生生产任务。
+
+## JSON 模式说明
+
+JSON 模式测试会把对应的 JSON Schema 明确写入系统提示词，再用 `response_format={"type":"json_object"}` 请求模型输出，确保测试的是模型遵循字段约束的能力，而不是让模型猜测字段名。2026-12-17 首次完整测试中，JSON 输出均可解析，但旧脚本未在 JSON 模式附带 Schema，导致部分用例缺少字段；脚本已修正，需要重新运行 `--mode json --runs 5` 复核。

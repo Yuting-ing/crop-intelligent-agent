@@ -60,7 +60,7 @@
 | 编号 | 任务 | 负责人 | 截止时间 | 当前进展 |
 |---|---|---|---|---|
 | [T-002](https://github.com/Yuting-ing/crop-intelligent-agent/issues/30) | 完成遥感数据与标注数据盘点 | @Yuting-ing | 2026-12-17 | 已验证三个 STAC 数据源并下载处理 Sentinel-2 样例；已形成单人标注方案，待试标产能与最终区域确认 |
-| [T-003](https://github.com/Yuting-ing/crop-intelligent-agent/issues/31) | 完成大模型 API 与网络验证记录 | @Yuting-ing | 2026-12-17 | 已确定 DeepSeek deepseek-flash 为首个候选；待本人申请 API Key 后完成 Function Calling、JSON、成本和并发测试 |
+| [T-003](https://github.com/Yuting-ing/crop-intelligent-agent/issues/31) | 完成大模型 API 与网络验证记录 | @Yuting-ing | 2026-12-17 | DeepSeek deepseek-flash 已实测：Tool Calls 15/15 通过、延迟与成本初测完成；已修复 JSON 模式 Schema 提示，待重跑 JSON 合规和并发测试 |
 | [T-004](https://github.com/Yuting-ing/crop-intelligent-agent/issues/32) | 完成标注规范与验证方案初稿 | @Yuting-ing | 2026-12-18 | 已形成单人最小标注方案初稿；待确认类别并完成 10 瓦片试标 |
 
 ## In Review / 评审中
