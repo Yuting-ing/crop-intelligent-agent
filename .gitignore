@@ -41,6 +41,11 @@ data/processed/*
 !data/processed/README.md
 data/labels/*
 !data/labels/README.md
+!data/labels/pilot/
+data/labels/pilot/*
+!data/labels/pilot/README.md
+!data/labels/pilot/*.png
+!data/labels/pilot/*.csv
 data/samples/*
 !data/samples/README.md
 
