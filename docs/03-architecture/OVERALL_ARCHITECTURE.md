@@ -243,6 +243,7 @@ flowchart TB
 - 数据/模型不进 Git，部署时使用本地已有的 `data/` 和 `models/`；
 - 现场演示：先打开默认样本并运行本地分类/面积/模板报告；DeepSeek 可用时显示 LLM 报告，否则自动 Mock；
 - 可选后续：迁移到校内服务器或云服务器时，保持同样 API，只改 `host/port` 和环境变量。
+- 备份策略：小型试标掩膜和 manifest 纳入 Git；原始/处理后数据、模型和 outputs/runs/ 保存在本地，并定期备份到外置硬盘或网盘；API Key 只保存在本机环境变量或 .env，备份负责人为 @Yuting-ing。
 
 ## 8. 目录结构
 

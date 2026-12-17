@@ -3,19 +3,21 @@
 | 项目 | 内容 |
 |---|---|
 | 当前默认负责人 | @Yuting-ing |
+| 当前状态 | 阶段一已冻结（`stage-1-frozen`，2026-12-17） |
 | 数据源 | GitHub Issues #2～#35 |
-| 最后同步 | 2026-12-16 |
+| 月度计划 | [一个月任务看板](./ONE_MONTH_TASK_BOARD.md) |
+| 最后同步 | 2026-12-17 |
 | 云端看板状态 | GitHub Projects v2 需 `project` 权限，当前先使用仓库内看板 |
 
-> 本看板是当前可追踪的初版。团队成员确定或获得 GitHub Projects 权限后，可将这些 Issue 直接迁移到 GitHub Projects 云端看板。
+> 阶段一已于 2026-12-17 冻结；M2～M6 的详细任务见 [一个月任务看板](./ONE_MONTH_TASK_BOARD.md)。GitHub Projects 云端看板为后续增强。
 
 ## Inbox / 待确认（15）
 
 | 编号 | 问题 | 优先级 | 负责人 | 截止时间 | 状态 |
 |---|---|---|---|---|---|
-| [Q-001](https://github.com/Yuting-ing/crop-intelligent-agent/issues/2) | 确认首版遥感数据来源与元数据 | P0 | @Yuting-ing | 2026-12-17 | 待确认 |
-| [Q-002](https://github.com/Yuting-ing/crop-intelligent-agent/issues/3) | 盘点已有标注数据和历史分类成果 | P0 | @Yuting-ing | 2026-12-17 | 部分确认 |
-| [Q-003](https://github.com/Yuting-ing/crop-intelligent-agent/issues/4) | 确定人工标注与复核方案 | P0 | @Yuting-ing | 2026-12-18 | 进行中 |
+| [Q-001](https://github.com/Yuting-ing/crop-intelligent-agent/issues/2) | 确认首版遥感数据来源与元数据 | P0 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
+| [Q-002](https://github.com/Yuting-ing/crop-intelligent-agent/issues/3) | 盘点已有标注数据和历史分类成果 | P0 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
+| [Q-003](https://github.com/Yuting-ing/crop-intelligent-agent/issues/4) | 确定人工标注与复核方案 | P0 | @Yuting-ing | 2026-12-17 | 已确认（MVP方案） |
 | [Q-004](https://github.com/Yuting-ing/crop-intelligent-agent/issues/5) | 确定主要演示区域与备用区域 | P0 | @Yuting-ing | 2026-12-17 | 已确认（默认） |
 | [Q-005](https://github.com/Yuting-ing/crop-intelligent-agent/issues/6) | 冻结首版作物类别与样本数量 | P0 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
 | [Q-006](https://github.com/Yuting-ing/crop-intelligent-agent/issues/7) | 确认单时相/多时相与地理参考可行性 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
@@ -23,11 +25,11 @@
 | [Q-008](https://github.com/Yuting-ing/crop-intelligent-agent/issues/9) | 冻结首版范围：做什么、不做什么 | P0 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
 | [Q-009](https://github.com/Yuting-ing/crop-intelligent-agent/issues/10) | 确定标注规范、质量检查与测试集划分 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
 | [Q-010](https://github.com/Yuting-ing/crop-intelligent-agent/issues/11) | 锁定第 1 周末验收指标 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP 初定） |
-| [Q-011](https://github.com/Yuting-ing/crop-intelligent-agent/issues/12) | 明确知识图谱知识提供人与专家审核人 | P1 | @Yuting-ing | 2026-12-19 | 待确认 |
+| [Q-011](https://github.com/Yuting-ing/crop-intelligent-agent/issues/12) | 明确知识图谱知识提供人与专家审核人 | P1 | @Yuting-ing | 2026-12-19 | 暂缓（后续版本） |
 | [Q-012](https://github.com/Yuting-ing/crop-intelligent-agent/issues/13) | 完成总体架构、接口和命名规范初稿 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
 | [Q-013](https://github.com/Yuting-ing/crop-intelligent-agent/issues/14) | 确认演示部署环境与最终交付形式 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
-| [Q-014](https://github.com/Yuting-ing/crop-intelligent-agent/issues/15) | 确认团队成员及各模块负责人 | P0 | @Yuting-ing | 2026-12-18 | 待确认 |
-| [Q-015](https://github.com/Yuting-ing/crop-intelligent-agent/issues/16) | 确认数据、模型与结果的存储权限和备份策略 | P1 | @Yuting-ing | 2026-12-18 | 待确认 |
+| [Q-014](https://github.com/Yuting-ing/crop-intelligent-agent/issues/15) | 确认团队成员及各模块负责人 | P0 | @Yuting-ing | 2026-12-17 | 已确认（当前单人） |
+| [Q-015](https://github.com/Yuting-ing/crop-intelligent-agent/issues/16) | 确认数据、模型与结果的存储权限和备份策略 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
 
 ## Risk Watch / 风险监控（12）
 
@@ -46,18 +48,13 @@
 | [R-011](https://github.com/Yuting-ing/crop-intelligent-agent/issues/27) | 团队成员未及时确定或责任不清 | 高 | @Yuting-ing | 2026-12-18 | 开放 |
 | [R-012](https://github.com/Yuting-ing/crop-intelligent-agent/issues/28) | 阶段一结束时仍无可用数据或标注来源 | 高 | @Yuting-ing | 2026-12-20 | 开放 |
 
-## To Do / 阶段一任务（1）
+## To Do / 阶段一任务（0）
 
-| 编号 | 任务 | 优先级 | 负责人 | 截止时间 | 状态 |
-|---|---|---|---|---|---|
-| [T-007](https://github.com/Yuting-ing/crop-intelligent-agent/issues/35) | 组织阶段一评审并发布冻结版本 | P0 | @Yuting-ing | 2026-12-20 | 待办 |
+当前暂无。
 
 ## In Progress / 进行中
 
-| 编号 | 任务 | 负责人 | 截止时间 | 当前进展 |
-|---|---|---|---|---|
-| [T-001](https://github.com/Yuting-ing/crop-intelligent-agent/issues/29) | 编制《需求与范围说明》初稿 | @Yuting-ing | 2026-12-18 | 第 3 步场景冻结记录和 MVP 范围已完成；待整合正式需求文档 |
-| [T-002](https://github.com/Yuting-ing/crop-intelligent-agent/issues/30) | 完成遥感数据与标注数据盘点 | @Yuting-ing | 2026-12-17 | 已验证三个 STAC 数据源并下载处理 Sentinel-2 样例；演示区与类别已默认冻结，待试标产能确认 |
+当前暂无。
 
 ## In Review / 评审中
 
@@ -74,3 +71,6 @@
 - [T-005 提出初步验收指标建议](https://github.com/Yuting-ing/crop-intelligent-agent/issues/33)：第 5 步六类验收指标已初定，待首个基线校准目标值
 - [T-006 完成系统总体架构、接口与目录规范初稿](https://github.com/Yuting-ing/crop-intelligent-agent/issues/34)：总体架构、API、数据格式、命名、异步任务、日志/错误码/重试和本地部署方案已确定
 - [T-003 完成大模型 API 与网络验证记录](https://github.com/Yuting-ing/crop-intelligent-agent/issues/31)：DeepSeek `deepseek-flash` Function Calling 15/15、JSON 15/15 通过；成本、延迟、余额和 Mock 兜底已确认
+- [T-001 编制《需求与范围说明》初稿](https://github.com/Yuting-ing/crop-intelligent-agent/issues/29)：正式需求与范围说明已完成并纳入阶段一冻结
+- [T-002 完成遥感数据与标注数据盘点](https://github.com/Yuting-ing/crop-intelligent-agent/issues/30)：数据源、样例、默认区域和单人标注方案已完成
+- [T-007 组织阶段一评审并发布冻结版本](https://github.com/Yuting-ing/crop-intelligent-agent/issues/35)：阶段一评审通过，创建 `stage-1-frozen` 标签和 Release
