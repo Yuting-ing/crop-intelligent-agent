@@ -16,9 +16,9 @@
 | [Q-001](https://github.com/Yuting-ing/crop-intelligent-agent/issues/2) | 确认首版遥感数据来源与元数据 | P0 | @Yuting-ing | 2026-12-17 | 待确认 |
 | [Q-002](https://github.com/Yuting-ing/crop-intelligent-agent/issues/3) | 盘点已有标注数据和历史分类成果 | P0 | @Yuting-ing | 2026-12-17 | 部分确认 |
 | [Q-003](https://github.com/Yuting-ing/crop-intelligent-agent/issues/4) | 确定人工标注与复核方案 | P0 | @Yuting-ing | 2026-12-18 | 进行中 |
-| [Q-004](https://github.com/Yuting-ing/crop-intelligent-agent/issues/5) | 确定主要演示区域与备用区域 | P0 | @Yuting-ing | 2026-12-17 | 待确认 |
-| [Q-005](https://github.com/Yuting-ing/crop-intelligent-agent/issues/6) | 冻结首版作物类别与样本数量 | P0 | @Yuting-ing | 2026-12-18 | 待确认 |
-| [Q-006](https://github.com/Yuting-ing/crop-intelligent-agent/issues/7) | 确认单时相/多时相与地理参考可行性 | P1 | @Yuting-ing | 2026-12-17 | 待确认 |
+| [Q-004](https://github.com/Yuting-ing/crop-intelligent-agent/issues/5) | 确定主要演示区域与备用区域 | P0 | @Yuting-ing | 2026-12-18 | 调研中 |
+| [Q-005](https://github.com/Yuting-ing/crop-intelligent-agent/issues/6) | 冻结首版作物类别与样本数量 | P0 | @Yuting-ing | 2026-12-18 | 调研中 |
+| [Q-006](https://github.com/Yuting-ing/crop-intelligent-agent/issues/7) | 确认单时相/多时相与地理参考可行性 | P1 | @Yuting-ing | 2026-12-18 | 初步判断 |
 | [Q-007](https://github.com/Yuting-ing/crop-intelligent-agent/issues/8) | 验证大模型 API、网络、预算与备用方案 | P0 | @Yuting-ing | 2026-12-17 | 已确认 |
 | [Q-008](https://github.com/Yuting-ing/crop-intelligent-agent/issues/9) | 冻结首版范围：做什么、不做什么 | P0 | @Yuting-ing | 2026-12-18 | 待确认 |
 | [Q-009](https://github.com/Yuting-ing/crop-intelligent-agent/issues/10) | 确定标注规范、质量检查与测试集划分 | P1 | @Yuting-ing | 2026-12-18 | 待确认 |
