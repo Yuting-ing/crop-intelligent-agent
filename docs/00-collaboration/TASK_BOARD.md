@@ -24,8 +24,8 @@
 | [Q-009](https://github.com/Yuting-ing/crop-intelligent-agent/issues/10) | 确定标注规范、质量检查与测试集划分 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
 | [Q-010](https://github.com/Yuting-ing/crop-intelligent-agent/issues/11) | 锁定第 1 周末验收指标 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP 初定） |
 | [Q-011](https://github.com/Yuting-ing/crop-intelligent-agent/issues/12) | 明确知识图谱知识提供人与专家审核人 | P1 | @Yuting-ing | 2026-12-19 | 待确认 |
-| [Q-012](https://github.com/Yuting-ing/crop-intelligent-agent/issues/13) | 完成总体架构、接口和命名规范初稿 | P1 | @Yuting-ing | 2026-12-19 | 待确认 |
-| [Q-013](https://github.com/Yuting-ing/crop-intelligent-agent/issues/14) | 确认演示部署环境与最终交付形式 | P1 | @Yuting-ing | 2026-12-19 | 待确认 |
+| [Q-012](https://github.com/Yuting-ing/crop-intelligent-agent/issues/13) | 完成总体架构、接口和命名规范初稿 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
+| [Q-013](https://github.com/Yuting-ing/crop-intelligent-agent/issues/14) | 确认演示部署环境与最终交付形式 | P1 | @Yuting-ing | 2026-12-17 | 已确认（MVP） |
 | [Q-014](https://github.com/Yuting-ing/crop-intelligent-agent/issues/15) | 确认团队成员及各模块负责人 | P0 | @Yuting-ing | 2026-12-18 | 待确认 |
 | [Q-015](https://github.com/Yuting-ing/crop-intelligent-agent/issues/16) | 确认数据、模型与结果的存储权限和备份策略 | P1 | @Yuting-ing | 2026-12-18 | 待确认 |
 
@@ -46,11 +46,10 @@
 | [R-011](https://github.com/Yuting-ing/crop-intelligent-agent/issues/27) | 团队成员未及时确定或责任不清 | 高 | @Yuting-ing | 2026-12-18 | 开放 |
 | [R-012](https://github.com/Yuting-ing/crop-intelligent-agent/issues/28) | 阶段一结束时仍无可用数据或标注来源 | 高 | @Yuting-ing | 2026-12-20 | 开放 |
 
-## To Do / 阶段一任务（2）
+## To Do / 阶段一任务（1）
 
 | 编号 | 任务 | 优先级 | 负责人 | 截止时间 | 状态 |
 |---|---|---|---|---|---|
-| [T-006](https://github.com/Yuting-ing/crop-intelligent-agent/issues/34) | 完成系统总体架构、接口与目录规范初稿 | P1 | @Yuting-ing | 2026-12-19 | 待办 |
 | [T-007](https://github.com/Yuting-ing/crop-intelligent-agent/issues/35) | 组织阶段一评审并发布冻结版本 | P0 | @Yuting-ing | 2026-12-20 | 待办 |
 
 ## In Progress / 进行中
@@ -73,4 +72,5 @@
 - [PR #1：建立协作底座、模板和初始问题风险清单](https://github.com/Yuting-ing/crop-intelligent-agent/pull/1)
 - [T-004 完成标注规范与验证方案初稿](https://github.com/Yuting-ing/crop-intelligent-agent/issues/32)：首版标注规范、第 4 步技术路线、试标方案和测试集划分已确定
 - [T-005 提出初步验收指标建议](https://github.com/Yuting-ing/crop-intelligent-agent/issues/33)：第 5 步六类验收指标已初定，待首个基线校准目标值
+- [T-006 完成系统总体架构、接口与目录规范初稿](https://github.com/Yuting-ing/crop-intelligent-agent/issues/34)：总体架构、API、数据格式、命名、异步任务、日志/错误码/重试和本地部署方案已确定
 - [T-003 完成大模型 API 与网络验证记录](https://github.com/Yuting-ing/crop-intelligent-agent/issues/31)：DeepSeek `deepseek-flash` Function Calling 15/15、JSON 15/15 通过；成本、延迟、余额和 Mock 兜底已确认

@@ -1,31 +1,22 @@
 # 接口与目录规范
 
-本目录用于保存工具接口、后端 API、输入输出格式、文件命名、任务状态和错误码规范。以下内容仅作为阶段一调研起点，尚未冻结。
+本目录保存 MVP 的 API 接口、输入输出格式、工具衔接约定和文件命名规范。
 
-## 候选工具接口
+## 文档
 
-- `inspect_image`
-- `preprocess_image`
-- `segment_crops`
-- `calculate_area`
+- [API 接口规范](./API_SPEC.md)
+- [数据格式与命名规范](./DATA_FORMATS_AND_NAMING.md)
 
-## 候选业务能力
+## MVP 接口范围
 
-- 提交任务
-- 查询任务状态
-- 查询分割结果
-- 查询面积统计
-- 查询知识图谱
-- 下载报告
+- `GET /api/v1/health`：健康检查
+- `GET /api/v1/samples`：演示样本列表
+- `POST /api/v1/tasks`：提交分析任务
+- `GET /api/v1/tasks/{task_id}`：查询任务状态
+- `GET /api/v1/tasks/{task_id}/segmentation`：查询分类/分割结果
+- `GET /api/v1/tasks/{task_id}/area`：查询面积统计
+- `GET /api/v1/tasks/{task_id}/report`：查询报告
+- `GET /api/v1/tasks/{task_id}/files/{filename}`：下载结果文件
+- `POST /api/v1/knowledge/query`：知识图谱预留接口（MVP 返回 501）
 
-## 候选任务状态
-
-`CREATED → VALIDATING → NEED_USER_INPUT / PLANNING → PREPROCESSING → SEGMENTING → CALCULATING → REPORTING → COMPLETED / FAILED`
-
-## 待冻结内容
-
-- 每个接口的输入、输出、字段类型和示例
-- 影像格式、分类掩膜格式、面积结果格式
-- 数据、模型、任务和结果文件命名规范
-- 异步任务、日志、错误码和重试机制
-- 接口版本与兼容性规则
+所有接口和文件格式均为首版冻结基线，后续修改需登记变更。
