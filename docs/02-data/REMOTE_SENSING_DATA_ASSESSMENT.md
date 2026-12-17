@@ -107,7 +107,7 @@ Earth Search / Planetary Computer 查询示例：
 | 角点/像素比例 | Tiepoint `(399960, 5000040)`，PixelScale `(10, 10)` |
 | 处理基线 | `05.12`；Earth Search 标注 `boa_offset_applied = true` |
 | 真彩色资产 | `TCI.tif`（10m COG GeoTIFF） |
-| 授权线索 | Item `license` 链接指向 [Sentinel Data Legal Notice](https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice) |
+| 授权线索 | [Sentinel Data Legal Notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice)（Earth Search 元数据中的旧 `sentinel.esa.int` 链接当前无法解析，已按 CDSE 官方条款页更正） |
 
 ### 波段与分辨率
 
@@ -221,4 +221,23 @@ Earth Search / Planetary Computer 查询示例：
 - AWS Earth Search：<https://earth-search.aws.element84.com/v1>
 - Microsoft Planetary Computer STAC：<https://planetarycomputer.microsoft.com/api/stac/v1>
 - NASA Earthdata Search：<https://search.earthdata.nasa.gov/>
-- Sentinel Data Legal Notice：<https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice>
+- Sentinel Data Legal Notice：<https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice>
+### 9.1 国内网络访问提示（2026-12-17 实测）
+
+从中国大陆当前网络环境实测，以下入口均能正常返回：
+
+| 入口 | 实测结果 | 浏览器打开后的形式 |
+|---|---|---|
+| CDSE STAC | HTTP 200，约 1.3 秒 | JSON（API 根地址，不是可视化搜索页面） |
+| Copernicus Browser | HTTP 200，约 2.9 秒 | 网页界面，可人工浏览和筛选 |
+| AWS Earth Search | HTTP 200，约 2.1 秒 | JSON（API 根地址） |
+| Microsoft Planetary Computer STAC | HTTP 200，约 1.4 秒 | JSON（API 根地址） |
+| NASA Earthdata Search | HTTP 200，约 5.4 秒 | 网页界面，可能较慢且下载需账号 |
+| Sentinel Data Legal Notice（更正后） | HTTP 200，PDF | PDF 文件 |
+
+说明：
+
+- 浏览器品牌本身不影响访问，主要取决于当前网络的 DNS、跨境线路和学校/单位网络策略；不同宽带、校园网或手机热点下速度可能不同。
+- 三个 STAC 根地址在浏览器里显示 JSON 是正常现象，它们是给程序或 Postman/STAC 客户端调用的 API 入口；人工看图优先打开 Copernicus Browser。
+- Earth Search 元数据中的旧 `sentinel.esa.int` 法律声明链接当前无法解析，因此本文已改用 CDSE 官方条款页引用的 `sentinels.copernicus.eu` 地址。
+- 如果某个入口打不开，优先切换 Earth Search / Planetary Computer 作为镜像入口，或更换网络环境后重试。
