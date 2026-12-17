@@ -6,7 +6,7 @@
 | 负责人 | @Yuting-ing |
 | 目标 | 先制作一个可运行、可演示的简易网页版成品 |
 | 关联问题 | Q-004（#5）、Q-005（#6）、Q-006（#7） |
-| 关联文档 | [演示区域与作物类别初选方案](./DEMO_AREA_AND_CROP_PROPOSAL.md)、[单人最小标注方案](../05-annotation/SOLO_MINIMAL_ANNOTATION_PLAN.md)、[大模型 API 验证方案](../03-architecture/LLM_API_VALIDATION_PLAN.md) |
+| 关联文档 | [第 3 步演示场景冻结记录](./STEP3_SCENE_FREEZE.md)、[演示区域与作物类别初选方案](./DEMO_AREA_AND_CROP_PROPOSAL.md)、[单人最小标注方案](../05-annotation/SOLO_MINIMAL_ANNOTATION_PLAN.md)、[大模型 API 验证方案](../03-architecture/LLM_API_VALIDATION_PLAN.md) |
 
 ## 1. 当前目标
 
@@ -23,6 +23,8 @@
   - `2` 玉米
   - `255` 忽略/不确定（不参与训练和面积统计）
 - **暂不纳入**：小麦（需要春季影像，后续多时相再扩展）
+- **标注负责人**：`@Yuting-ing`
+- **复核负责人**：`@Yuting-ing`（单人自标自核，暂无独立第二复核人）
 
 ## 3. 首版网页流程
 
@@ -40,6 +42,15 @@
 ```
 
 页面不必复杂，但必须能完整走通一次演示，不出现空白页或只能看静态截图的情况。
+
+## 3.1 首版输出文件
+
+首版至少生成或展示以下结果：
+
+- 分类掩膜 PNG（像素值 `0/1/2/255`）；
+- 面积表 CSV（其他/背景、棉花、玉米的面积与占比）；
+- 面积柱状图或饼图；
+- 简要报告文本（包含影像信息、面积结果、方法和限制）。
 
 ## 4. 首版范围
 
