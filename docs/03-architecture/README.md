@@ -1,22 +1,19 @@
 # 系统总体架构
 
-本目录用于保存阶段一的总体架构图和模块边界说明。架构必须在演示范围、数据格式、标注方案和模型路线确认后冻结。
+本目录保存系统总体架构、模块边界、部署方案和大模型 API 验证方案。
 
-## 相关文档
+## 文档
 
+- [简易网页版总体架构](./OVERALL_ARCHITECTURE.md)
 - [大模型 API 验证方案](./LLM_API_VALIDATION_PLAN.md)
 - [第 4 步标注、验证与技术路线](../05-annotation/STEP4_ANNOTATION_VALIDATION_TECH_ROUTE.md)
 
-## 计划覆盖的模块
+## 当前 MVP 架构要点
 
-- Web 前端
-- 后端 API
-- 任务管理与智能体调度
-- 大模型接入与工具调用
-- 工具集：影像检查、预处理、作物分割、面积计算
-- 知识图谱与知识查询
-- 数据与结果存储
-- 日志、状态追踪、错误码与重试
-- 部署环境
-
-待补充：架构图、模块职责、数据流、部署图和关键选型理由。
+- 本地单机部署：Flask + HTML/CSS/JavaScript；
+- 后台任务：单进程 Worker + SQLite 持久化任务状态；
+- 模型：随机森林基线；
+- 工具链：样本/特征加载 → 分类 → 面积计算 → 报告；
+- 大模型：DeepSeek `deepseek-flash` 可选，Mock 离线兜底；
+- 知识图谱：首版不启用，接口预留；
+- 接口与格式见 [API 规范](../04-interfaces/API_SPEC.md) 和 [数据格式与命名规范](../04-interfaces/DATA_FORMATS_AND_NAMING.md)。
