@@ -1,0 +1,35 @@
+# 大模型 API 验证实验
+
+用于验证 OpenAI-compatible 大模型 API 的 Function Calling、JSON 输出、延迟、tokens 和成本。
+
+## 使用方式（PowerShell）
+
+不要把 API Key 写入仓库或聊天记录，只在当前终端设置环境变量：
+
+```powershell
+$env:LLM_BASE_URL = "https://api.deepseek.com"
+$env:LLM_API_KEY = "你的本地APIKey"
+$env:LLM_MODEL = "你的模型名"
+$env:LLM_INPUT_PRICE_PER_M = "0"
+$env:LLM_OUTPUT_PRICE_PER_M = "0"
+python -X utf8 .\experiments\20261217-llm-api-validation\validate_openai_compatible.py --mode both --runs 5
+```
+
+不同厂商的 Base URL 示例（具体以官方文档为准）：
+
+- DeepSeek：`https://api.deepseek.com`
+- 阿里云百炼兼容模式：`https://dashscope.aliyuncs.com/compatible-mode/v1`
+- Moonshot：`https://api.moonshot.cn/v1`
+- 硅基流动：`https://api.siliconflow.cn/v1`
+
+如果厂商不支持 `response_format={"type":"json_object"}`，可先只运行工具调用模式：
+
+```powershell
+python -X utf8 .\experiments\20261217-llm-api-validation\validate_openai_compatible.py --mode tool --runs 3
+```
+
+## 输出内容
+
+脚本会输出每次请求的 HTTP 状态、JSON 解析结果、字段校验、工具调用情况、延迟、token 用量和根据环境变量价格计算的估算成本，最后汇总通过率与 p50/p95 延迟。
+
+该脚本只用于验证，不向仓库写入 API Key，也不自动产生生产任务。
