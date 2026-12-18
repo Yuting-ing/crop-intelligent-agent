@@ -3,6 +3,7 @@
 本目录用于保存标注类别定义、边界规则、标注流程、复核机制、一致性检查和标注验收标准。
 
 - [首版标注规范（MVP）](./ANNOTATION_SPEC.md)
+- [浏览器试标工具说明](../../src/annotation/README.md)
 - [第 4 步：标注、验证与技术路线](./STEP4_ANNOTATION_VALIDATION_TECH_ROUTE.md)
 - [单人最小标注方案](./SOLO_MINIMAL_ANNOTATION_PLAN.md)
 - [试标工时记录模板](./annotation_pilot_log_template.csv)
