@@ -21,3 +21,6 @@
 ```powershell
 python -X utf8 src/data/prepare_pilot_tiles.py
 ```
+
+- `src/annotation/pilot_annotator.py`：M2-02 浏览器试标工具，RGB+NDVI 旁直接刷选棉花/玉米/忽略并保存 256×256 PNG 掩膜。
+- `src/annotation/validate_pilot_masks.py`：检查 10 个掩膜完整性、像素值、6/2/2 类别覆盖和训练/测试要求。
