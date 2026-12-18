@@ -48,6 +48,10 @@ data/labels/pilot/*
 !data/labels/pilot/*.csv
 data/samples/*
 !data/samples/README.md
+!data/samples/pilot/
+data/samples/pilot/*
+!data/samples/pilot/README.md
+!data/samples/pilot/tile_manifest.csv
 
 # 模型权重：仅保留目录说明
 models/*

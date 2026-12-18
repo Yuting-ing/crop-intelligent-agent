@@ -13,3 +13,11 @@
 - 知识图谱构建与查询
 
 代码合并前应通过 Pull Request，并遵循 `CONTRIBUTING.md` 中的分支、提交和评审规则。
+
+## 现有脚本
+
+- `src/data/prepare_pilot_tiles.py`：下载/复用 Sentinel-2 L2A B02/B03/B04/B08，生成 1024 源特征、候选拼图、10 个 256×256 试标瓦片和 manifest。
+
+```powershell
+python -X utf8 src/data/prepare_pilot_tiles.py
+```
