@@ -1,0 +1,109 @@
+{
+  "experiment_id": "20261218-rf-baseline",
+  "owner": "@Yuting-ing",
+  "created_at_utc": "2026-12-18T14:36:33.722369+00:00",
+  "model_id": "rf_v1_20261218",
+  "seed": 42,
+  "n_jobs": -1,
+  "feature_schema": {
+    "schema_version": "rf_features_v1",
+    "feature_names": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "NDVI"
+    ],
+    "feature_count": 5,
+    "feature_dtype": "float32",
+    "normalization": "none",
+    "defined_features": {
+      "B02": "Sentinel-2 L2A blue band (10m), raw DN",
+      "B03": "Sentinel-2 L2A green band (10m), raw DN",
+      "B04": "Sentinel-2 L2A red band (10m), raw DN",
+      "B08": "Sentinel-2 L2A near-infrared band (10m), raw DN",
+      "NDVI": "(B08 - B04) / (B08 + B04)"
+    },
+    "class_map_version": "v1",
+    "classes": [
+      {
+        "id": 0,
+        "name": "其他/背景"
+      },
+      {
+        "id": 1,
+        "name": "棉花"
+      },
+      {
+        "id": 2,
+        "name": "玉米"
+      }
+    ],
+    "ignore_value": 255,
+    "invalid_pixel_policy": "Excluded from training/evaluation; inference outputs 255",
+    "label_quality": "inferred_reference_only_not_ground_truth",
+    "training_tile_size": [
+      256,
+      256
+    ],
+    "crs": "EPSG:32645",
+    "pixel_size_m": 10.0
+  },
+  "candidate_configs": [
+    {
+      "name": "rf100_unweighted_leaf1",
+      "params": {
+        "n_estimators": 100,
+        "class_weight": null,
+        "min_samples_leaf": 1
+      }
+    },
+    {
+      "name": "rf100_balanced_leaf1",
+      "params": {
+        "n_estimators": 100,
+        "class_weight": "balanced",
+        "min_samples_leaf": 1
+      }
+    },
+    {
+      "name": "rf100_balanced_leaf4",
+      "params": {
+        "n_estimators": 100,
+        "class_weight": "balanced",
+        "min_samples_leaf": 4
+      }
+    },
+    {
+      "name": "rf100_unweighted_leaf4",
+      "params": {
+        "n_estimators": 100,
+        "class_weight": null,
+        "min_samples_leaf": 4
+      }
+    }
+  ],
+  "selection_metric": "validation_mIoU_then_macro_F1",
+  "split": {
+    "train": [
+      "p01",
+      "p02",
+      "p03",
+      "p05",
+      "p06",
+      "p08"
+    ],
+    "val": [
+      "p07",
+      "p15"
+    ],
+    "test": [
+      "p04",
+      "p14"
+    ]
+  },
+  "tile_manifest": "data/samples/pilot/tile_manifest.csv",
+  "label_manifest": "data/labels/pilot/manifest.csv",
+  "label_quality": "inferred_reference_only",
+  "ground_truth_warning": "All 10 labels are inferred_reference_only and are not ground truth. All metrics are pipeline-validation metrics only and must not be presented as real crop-classification accuracy or official agricultural statistics."
+}

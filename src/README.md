@@ -25,3 +25,7 @@ python -X utf8 src/data/prepare_pilot_tiles.py
 - `src/annotation/pilot_annotator.py`：M2-02 浏览器试标工具，RGB+NDVI 旁直接刷选棉花/玉米/忽略并保存 256×256 PNG 掩膜。
 - `src/annotation/validate_pilot_masks.py`：检查 10 个掩膜完整性、像素值、6/2/2 类别覆盖和训练/测试要求。
 - `src/annotation/compare_review_masks.py`：对比 p02/p07 初始掩膜与复标掩膜，输出有效像素一致率、分类别 IoU、忽略区域差异和混淆矩阵。
+- `src/models/rf_features.py`：随机森林特征顺序（B02/B03/B04/B08/NDVI）、NPZ/PNG 读取、特征构建和整瓦片推理。
+- `src/models/rf_metrics.py`：mIoU、各类别 F1/IoU、混淆矩阵、像素准确率和模型面积误差。
+- `src/models/train_rf_baseline.py`：M2-03 随机森林训练、验证集选型、测试集评估和模型保存。
+- `src/models/predict_rf.py`：加载 rf_v1 模型并对单个 256×256 NPZ 瓦片执行推理。
