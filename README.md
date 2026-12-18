@@ -14,6 +14,7 @@
 - [GitHub Issues](https://github.com/Yuting-ing/crop-intelligent-agent/issues)
 - [任务看板](./docs/00-collaboration/TASK_BOARD.md)
 - [一个月任务看板（M1～M6）](./docs/00-collaboration/ONE_MONTH_TASK_BOARD.md)
+- [阶段二执行方案（MVP 精简版）](./docs/00-collaboration/STAGE2_EXECUTION_PLAN.md)
 - [阶段一评审冻结记录](./docs/10-reviews/STAGE1_FREEZE_RECORD.md)
 - [需求与范围说明](./docs/01-requirements/REQUIREMENTS_SCOPE.md)
 - [贡献与协作流程](./CONTRIBUTING.md)
