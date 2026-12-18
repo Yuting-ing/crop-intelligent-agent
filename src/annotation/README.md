@@ -38,3 +38,13 @@ python -X utf8 src/annotation/validate_pilot_masks.py
 - 保存时会写入操作日志：`outputs/annotator/annotation_log.jsonl`；
 - 每个瓦片完成后立即自检；24 小时后复标/复查 2 个瓦片，记录一致率；
 - 该工具是单人 MVP 的粗地块刷选辅助工具；如果后续需要精确多边形边界，可使用 QGIS 按同一类别和掩膜格式重标。
+
+## 提前复查对比
+
+在 `outputs/annotator/review_baseline/` 保留初始掩膜后，复标完成可运行：
+
+```powershell
+python -X utf8 src/annotation/compare_review_masks.py
+```
+
+脚本会比较 p02、p07 的初始掩膜与当前 `data/labels/pilot/` 掩膜，输出有效像素一致率、各类别 IoU、忽略区域差异和混淆矩阵到 `outputs/annotator/review_baseline/early_review_comparison.json`。本次提前复查结果见 `docs/05-annotation/early_review_pilot_log.csv`。

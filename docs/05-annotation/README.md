@@ -8,6 +8,7 @@
 - [第 4 步：标注、验证与技术路线](./STEP4_ANNOTATION_VALIDATION_TECH_ROUTE.md)
 - [单人最小标注方案](./SOLO_MINIMAL_ANNOTATION_PLAN.md)
 - [试标工时记录模板](./annotation_pilot_log_template.csv)
+- [p02/p07 提前复查指标](./early_review_pilot_log.csv)
 - [标注规范模板](./ANNOTATION_SPEC_TEMPLATE.md)
 
 正式标注开始前，应先完成小规模试标并检查一致性；训练集、验证集和独立测试集应尽量按区域或时间划分，避免数据泄漏。
