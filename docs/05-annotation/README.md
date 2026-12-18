@@ -2,6 +2,7 @@
 
 本目录用于保存标注类别定义、边界规则、标注流程、复核机制、一致性检查和标注验收标准。
 
+- [M2-02 试标标注记录](./M2_02_ANNOTATION_RECORD.md)
 - [首版标注规范（MVP）](./ANNOTATION_SPEC.md)
 - [浏览器试标工具说明](../../src/annotation/README.md)
 - [第 4 步：标注、验证与技术路线](./STEP4_ANNOTATION_VALIDATION_TECH_ROUTE.md)

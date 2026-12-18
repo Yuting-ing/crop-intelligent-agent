@@ -42,6 +42,7 @@ def main() -> int:
     train_corn_tiles = 0
     test_cotton_tiles = 0
     test_corn_tiles = 0
+    inferred_tiles = 0
 
     for row in rows:
         tile_id = row.get("tile_id", "")
@@ -54,6 +55,7 @@ def main() -> int:
             "split": split,
             "mask_file": str(mask_path),
             "review_status": status,
+            "quality_flag": row.get("quality_flag", ""),
             "exists": mask_path.exists(),
         }
         if not mask_path.exists():
@@ -88,6 +90,8 @@ def main() -> int:
             "has_cotton": counts["1"] > 0,
             "has_corn": counts["2"] > 0,
         })
+        if row.get("quality_flag") == "inferred_reference_only":
+            inferred_tiles += 1
         if status not in ("annotated", "reviewed"):
             errors.append("%s review_status is %s, expected annotated/reviewed" % (tile_id, status or "empty"))
         if ignore_ratio > 0.40:
@@ -111,6 +115,9 @@ def main() -> int:
     if test_corn_tiles < 1:
         errors.append("Corn must appear in at least 1 test tile; found %d" % test_corn_tiles)
 
+    if inferred_tiles:
+        warnings.append("%d tiles are marked inferred_reference_only; labels are for pipeline validation only, not ground truth" % inferred_tiles)
+
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "manifest": str(manifest_path),
@@ -121,6 +128,8 @@ def main() -> int:
             "train_corn_tiles": train_corn_tiles,
             "test_cotton_tiles": test_cotton_tiles,
             "test_corn_tiles": test_corn_tiles,
+            "inferred_reference_only_tiles": inferred_tiles,
+            "label_quality": "inferred_reference_only" if inferred_tiles else "annotated",
             "passed": len(errors) == 0,
         },
         "errors": errors,
