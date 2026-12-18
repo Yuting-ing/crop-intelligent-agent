@@ -6,7 +6,7 @@
 
 - **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17）
 - **当前里程碑**：M1 需求与技术方案冻结（已完成）
-- **当前重点**：按已冻结的 MVP 范围进入 M2，生成 10 个试标瓦片、完成标注并训练随机森林基线。
+- **当前重点**：M2-01 已完成（10 个试标瓦片、特征脚本和 manifest 已生成）；下一步完成 M2-02 标注与 6/2/2 划分锁定。
 - **团队状态**：当前默认负责人为 `@Yuting-ing`；成员后续加入后按模块调整，并同步更新本文件、`CODEOWNERS` 和仓库权限。
 
 ## 协作入口
@@ -15,6 +15,7 @@
 - [任务看板](./docs/00-collaboration/TASK_BOARD.md)
 - [一个月任务看板（M1～M6）](./docs/00-collaboration/ONE_MONTH_TASK_BOARD.md)
 - [阶段二执行方案（MVP 精简版）](./docs/00-collaboration/STAGE2_EXECUTION_PLAN.md)
+- [M2-01 试标瓦片与特征产出](./docs/02-data/M2_TILE_PREPARATION.md)
 - [阶段一评审冻结记录](./docs/10-reviews/STAGE1_FREEZE_RECORD.md)
 - [需求与范围说明](./docs/01-requirements/REQUIREMENTS_SCOPE.md)
 - [贡献与协作流程](./CONTRIBUTING.md)

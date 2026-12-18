@@ -21,3 +21,10 @@
 - 本地处理产物：`S2B_45TVK_20260711_0_L2A_shihezi_r8c2_10m.npz`（B04/B08/NDVI）和 `S2B_45TVK_20260711_0_L2A_shihezi_ndvi.png`
 
 这些文件位于 `.gitignore` 排除范围内，只保存在本机用于验证；检索参数、元数据和预览图见 `docs/02-data/REMOTE_SENSING_DATA_ASSESSMENT.md`。
+
+## M2-01 试标瓦片
+
+- 产出说明：[docs/02-data/M2_TILE_PREPARATION.md](../../docs/02-data/M2_TILE_PREPARATION.md)
+- 10 瓦片清单：[data/samples/pilot/tile_manifest.csv](./pilot/tile_manifest.csv)
+- 目录说明：[data/samples/pilot/README.md](./pilot/README.md)
+- 生成脚本：`src/data/prepare_pilot_tiles.py`；实际特征 NPZ 和预览 PNG 保留在本地并由 Git 忽略。
