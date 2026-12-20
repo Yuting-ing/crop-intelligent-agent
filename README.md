@@ -6,7 +6,7 @@
 
 - **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），阶段二 M2 离线核心流程执行中
 - **当前里程碑**：M2 离线核心流程跑通（进行中）
-- **当前重点**：M2-01～M2-04 已完成；`rf_v1_20261218` 随机森林基线已保存，面积工具和 11 项面积单元测试已通过（总计 17 项测试通过）；下一步 M2-05 固定测试集基线报告与 M2-06 端到端演示。
+- **当前重点**：M2-01～M2-05 已完成；固定测试集评估已复现（mIoU 0.4226，推理 p95 0.2009s），精度目标未达成并已登记偏差；下一步 M2-06 端到端演示与 M3 API。
 - **团队状态**：当前默认负责人为 `@Yuting-ing`；成员后续加入后按模块调整，并同步更新本文件、`CODEOWNERS` 和仓库权限。
 
 ## 协作入口
@@ -18,6 +18,7 @@
 - [M2-01 试标瓦片与特征产出](./docs/02-data/M2_TILE_PREPARATION.md)
 - [M2-03 随机森林基线实验记录](./experiments/20261218-rf-baseline/README.md)
 - [M2-04 面积计算工具记录](./docs/04-interfaces/M2_04_AREA_CALCULATOR_RECORD.md)
+- [M2-05 M2 基线报告](./docs/10-reviews/M2_BASELINE_REPORT.md)
 - [阶段一评审冻结记录](./docs/10-reviews/STAGE1_FREEZE_RECORD.md)
 - [需求与范围说明](./docs/01-requirements/REQUIREMENTS_SCOPE.md)
 - [贡献与协作流程](./CONTRIBUTING.md)

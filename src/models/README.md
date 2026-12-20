@@ -10,6 +10,7 @@
 | `rf_metrics.py` | mIoU、分类别 F1/IoU、混淆矩阵、像素准确率和模型面积误差 |
 | `train_rf_baseline.py` | 在 6 个训练瓦片上训练 4 组候选配置，在 2 个验证瓦片上选择，最后在锁定测试集 p04/p14 评估一次并保存模型 |
 | `predict_rf.py` | 加载已保存模型，对单个 256×256 NPZ 瓦片输出 8 位分类掩膜 PNG 和面积摘要 JSON |
+| `evaluate_rf_test.py` | 独立加载已保存模型，对锁定测试集 p04/p14 复评指标、面积对比和推理时间 |
 
 ## 特征顺序（`rf_features_v1`）
 
@@ -56,3 +57,11 @@ python -X utf8 src/models/predict_rf.py --model-dir models/rf/v1_20261218 --inpu
 ```
 
 模型权重默认不进入 Git；本地模型和实验结论见 [M2-03 实验记录](../../experiments/20261218-rf-baseline/README.md)。
+
+## M2-05 固定测试集复评
+
+```powershell
+python -X utf8 src/models/evaluate_rf_test.py --model-dir models/rf/v1_20261218 --output-dir outputs/rf_baseline/fixed_test_eval --summary-json experiments/20261218-rf-baseline/test_evaluation.json --repeats 5
+```
+
+脚本只加载已保存模型，不重新训练或调参；会校验测试集仍为 `p04`/`p14`，并输出 pooled mIoU、各类别 F1/IoU、混淆矩阵、两种口径的面积对比和 5 次重复推理时间。正式结论见 [M2 基线报告](../../docs/10-reviews/M2_BASELINE_REPORT.md)。
