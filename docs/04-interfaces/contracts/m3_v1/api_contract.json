@@ -1,0 +1,190 @@
+{
+  "contract_version": "m3-v1.0",
+  "status": "frozen",
+  "frozen_at": "2026-12-20",
+  "api_version": "mvp-0.1",
+  "base_path": "/api/v1",
+  "default_host": "127.0.0.1:8000",
+  "default_model_id": "rf_v1_20261218",
+  "default_sample_id": "shihezi_20260711_t45tvk_1024",
+  "class_map_version": "v1",
+  "endpoint_policy": {
+    "no_new_endpoints_in_m3": true,
+    "natural_language_boundary": "No chat endpoint in M3. The LLM adapter plan_task/clarify_missing converts natural language to a structured POST /api/v1/tasks request."
+  },
+  "id_formats": {
+    "task_id": "task_<YYYYMMDD_HHMMSS>_<4hex> (readable time in Asia/Shanghai)",
+    "request_id": "req_<YYYYMMDD>_<4hex>",
+    "timestamp": "ISO 8601 UTC with Z suffix"
+  },
+  "links": {
+    "self": "/api/v1/tasks/{task_id}",
+    "segmentation": "/api/v1/tasks/{task_id}/segmentation",
+    "area": "/api/v1/tasks/{task_id}/area",
+    "report": "/api/v1/tasks/{task_id}/report",
+    "files": "/api/v1/tasks/{task_id}/files/{filename}"
+  },
+  "endpoints": [
+    {
+      "id": "health",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "request_schema": null,
+      "response_schema": "schemas/health_response.schema.json",
+      "success_status": 200,
+      "error_codes": [],
+      "description": "服务、模型和 Mock 状态检查"
+    },
+    {
+      "id": "samples",
+      "method": "GET",
+      "path": "/api/v1/samples",
+      "request_schema": null,
+      "response_schema": "schemas/samples_response.schema.json",
+      "success_status": 200,
+      "error_codes": [
+        "INTERNAL_ERROR"
+      ],
+      "description": "返回 MVP 固定演示样本列表（恰好 1 个）"
+    },
+    {
+      "id": "create_task",
+      "method": "POST",
+      "path": "/api/v1/tasks",
+      "request_schema": "schemas/task_create_request.schema.json",
+      "response_schema": "schemas/task_create_response.schema.json",
+      "success_status": 202,
+      "error_codes": [
+        "INVALID_REQUEST",
+        "SAMPLE_NOT_FOUND",
+        "MODEL_NOT_FOUND",
+        "INTERNAL_ERROR"
+      ],
+      "description": "提交结构化样本分析任务并立即返回 queued 状态"
+    },
+    {
+      "id": "get_task",
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}",
+      "path_parameters": [
+        "task_id"
+      ],
+      "request_schema": null,
+      "response_schema": "schemas/task_status_response.schema.json",
+      "success_status": 200,
+      "error_codes": [
+        "TASK_NOT_FOUND",
+        "INTERNAL_ERROR"
+      ],
+      "description": "查询任务状态、进度、当前步骤和错误"
+    },
+    {
+      "id": "get_segmentation",
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}/segmentation",
+      "path_parameters": [
+        "task_id"
+      ],
+      "request_schema": null,
+      "response_schema": "schemas/segmentation_response.schema.json",
+      "success_status": 200,
+      "error_codes": [
+        "TASK_NOT_FOUND",
+        "TASK_NOT_READY",
+        "INTERNAL_ERROR"
+      ],
+      "description": "读取分类掩膜元数据、像元计数和下载地址"
+    },
+    {
+      "id": "get_area",
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}/area",
+      "path_parameters": [
+        "task_id"
+      ],
+      "request_schema": null,
+      "response_schema": "schemas/area_response.schema.json",
+      "success_status": 200,
+      "error_codes": [
+        "TASK_NOT_FOUND",
+        "TASK_NOT_READY",
+        "INTERNAL_ERROR"
+      ],
+      "description": "读取面积统计 JSON（并返回面积表 CSV 地址）"
+    },
+    {
+      "id": "get_report",
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}/report",
+      "path_parameters": [
+        "task_id"
+      ],
+      "request_schema": null,
+      "response_schema": "schemas/report_response.schema.json",
+      "success_status": 200,
+      "error_codes": [
+        "TASK_NOT_FOUND",
+        "TASK_NOT_READY",
+        "INTERNAL_ERROR"
+      ],
+      "description": "读取 Markdown 报告、生成模式和下载地址"
+    },
+    {
+      "id": "download_file",
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}/files/{filename}",
+      "path_parameters": [
+        "task_id",
+        "filename"
+      ],
+      "request_schema": null,
+      "response_schema": null,
+      "success_status": 200,
+      "response_content_types": {
+        "segmentation_mask.png": "image/png",
+        "area_table.csv": "text/csv; charset=utf-8",
+        "area_result.json": "application/json; charset=utf-8",
+        "report.md": "text/markdown; charset=utf-8",
+        "task.json": "application/json; charset=utf-8"
+      },
+      "allowed_filenames": [
+        "segmentation_mask.png",
+        "area_table.csv",
+        "area_result.json",
+        "report.md",
+        "task.json"
+      ],
+      "download_flag": "?download=1 forces Content-Disposition: attachment",
+      "error_codes": [
+        "INVALID_REQUEST",
+        "TASK_NOT_FOUND",
+        "TASK_NOT_READY",
+        "FILE_NOT_FOUND",
+        "INTERNAL_ERROR"
+      ],
+      "description": "按白名单下载任务结果文件；拒绝路径穿越和非白名单文件名"
+    },
+    {
+      "id": "knowledge_query",
+      "method": "POST",
+      "path": "/api/v1/knowledge/query",
+      "request_schema": "schemas/knowledge_query_request.schema.json",
+      "response_schema": "schemas/error_response.schema.json",
+      "success_status": null,
+      "error_codes": [
+        "KG_NOT_ENABLED",
+        "INVALID_REQUEST",
+        "INTERNAL_ERROR"
+      ],
+      "description": "MVP 预留接口，固定返回 501 KG_NOT_ENABLED；不实现知识图谱检索"
+    }
+  ],
+  "frozen_response_field_notes": {
+    "health": "M3 补充 model_ready 字段，status 允许 ok/degraded；不新增端点。",
+    "tasks": "失败任务状态响应也必须包含 message/created_at/updated_at/links；API_SPEC 的失败示例为缩写示例。",
+    "segmentation": "响应字段与 API_SPEC 一致，不包含 class_map_version；类别映射由 classes/ignore_class 定义。",
+    "area": "API 响应字段与 API_SPEC 一致；可下载的 area_result.json 保留 class_map_version，见 M2-04 契约。",
+    "report": "generation_mode 只能是 llm/template/mock；报告数字必须来自 area_result.json。",
+    "knowledge_query": "只返回统一 501 错误响应，不定义成功知识回答结构。"
+  }
+}

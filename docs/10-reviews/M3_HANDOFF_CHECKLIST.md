@@ -7,7 +7,7 @@
 | 交接人 / 接收人 | @Yuting-ing / @Yuting-ing |
 | 上游评审 | [M2 评审记录](./M2_REVIEW_RECORD.md) |
 | 阶段三执行顺序 | [STAGE3_EXECUTION_PLAN.md](../00-collaboration/STAGE3_EXECUTION_PLAN.md) |
-| API 契约 | [API 规范](../04-interfaces/API_SPEC.md) |
+| API 契约 | [API 规范](../04-interfaces/API_SPEC.md)、[M3 冻结契约](../04-interfaces/M3_API_TOOL_CONTRACT_V1.md) |
 | 总体架构 | [总体架构](../03-architecture/OVERALL_ARCHITECTURE.md) |
 | 数据与命名 | [数据格式与命名规范](../04-interfaces/DATA_FORMATS_AND_NAMING.md) |
 
@@ -120,8 +120,11 @@
 | `MODEL_NOT_FOUND` | 404 | 模型目录或模型文件不存在 |
 | `INFERENCE_FAILED` | 500 | 推理执行失败 |
 | `AREA_CALCULATION_FAILED` | 500 | 面积计算结果失败 |
+| `REPORT_GENERATION_FAILED` | 500 | 报告生成失败，可降级 Mock |
 | `LLM_UNAVAILABLE` | 503 | 大模型不可用，内部应降级 Mock |
 | `KG_NOT_ENABLED` | 501 | MVP 知识图谱接口预留 |
+| `FILE_NOT_FOUND` | 404 | 成功任务的白名单文件缺失（M3 防御性补充） |
+| `INTERNAL_ERROR` | 500 | 未归类内部错误（M3 防御性补充） |
 
 > M2 的 `AreaCalculationError.code` 需在 M3 服务层映射为上述 API 错误码；所有错误响应采用 `{"error":{"code","message","details"},"request_id"}` 统一结构。
 

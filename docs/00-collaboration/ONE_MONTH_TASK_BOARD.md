@@ -40,6 +40,8 @@
 ## M3 API 端到端流程跑通（2026-12-28 ～ 2027-01-03）
 
 > M3 按 [阶段三执行方案](./STAGE3_EXECUTION_PLAN.md) 执行；完整知识图谱与检索增强不纳入 M3，知识图谱查询接口仅返回 `501 KG_NOT_ENABLED`。
+>
+> 步骤 1「冻结 M3 API 与工具契约」已完成：[契约文档](../04-interfaces/M3_API_TOOL_CONTRACT_V1.md)、[机器契约](../04-interfaces/contracts/m3_v1/README.md)。下一步 M3-01。
 
 | 任务 | 交付物/验收 | 负责人 | 截止时间 | 状态 |
 |---|---|---|---|---|

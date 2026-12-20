@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "m3-v1.0/report_response.schema.json",
+  "title": "GET /api/v1/tasks/{task_id}/report response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "format",
+    "generation_mode",
+    "content",
+    "download_url"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}$"
+    },
+    "format": {
+      "const": "markdown"
+    },
+    "generation_mode": {
+      "type": "string",
+      "enum": [
+        "llm",
+        "template",
+        "mock"
+      ]
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1
+    },
+    "download_url": {
+      "type": "string",
+      "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/files/report\\.md$"
+    }
+  }
+}

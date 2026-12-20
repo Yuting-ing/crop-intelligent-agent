@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "m3-v1.0/segmentation_response.schema.json",
+  "title": "GET /api/v1/tasks/{task_id}/segmentation response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "image_id",
+    "model_id",
+    "mask_format",
+    "mask_width",
+    "mask_height",
+    "crs",
+    "pixel_size_m",
+    "classes",
+    "ignore_class",
+    "pixel_counts",
+    "mask_url",
+    "download_url"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}$"
+    },
+    "image_id": {
+      "const": "S2B_45TVK_20260711_0_L2A"
+    },
+    "model_id": {
+      "const": "rf_v1_20261218"
+    },
+    "mask_format": {
+      "const": "png"
+    },
+    "mask_width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mask_height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "crs": {
+      "const": "EPSG:32645"
+    },
+    "pixel_size_m": {
+      "const": 10
+    },
+    "classes": {
+      "type": "array",
+      "items": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 0
+            },
+            "name": {
+              "const": "其他/背景"
+            },
+            "color": {
+              "const": "#bdbdbd"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "color"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 1
+            },
+            "name": {
+              "const": "棉花"
+            },
+            "color": {
+              "const": "#f4d03f"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "color"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": 2
+            },
+            "name": {
+              "const": "玉米"
+            },
+            "color": {
+              "const": "#2ecc71"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "color"
+          ]
+        }
+      ],
+      "additionalItems": false
+    },
+    "ignore_class": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": 255
+        },
+        "name": {
+          "const": "忽略/不确定"
+        },
+        "color": {
+          "const": "#000000"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "color"
+      ]
+    },
+    "pixel_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "0": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "1": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "2": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "255": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "0",
+        "1",
+        "2",
+        "255"
+      ]
+    },
+    "mask_url": {
+      "type": "string",
+      "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/files/[^/]+$"
+    },
+    "download_url": {
+      "type": "string",
+      "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/files/segmentation_mask\\.png\\?download=1$"
+    }
+  }
+}

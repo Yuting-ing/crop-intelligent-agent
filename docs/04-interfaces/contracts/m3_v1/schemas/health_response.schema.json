@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "m3-v1.0/health_response.schema.json",
+  "title": "GET /api/v1/health response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "version",
+    "model_id",
+    "model_ready",
+    "mock_mode_available",
+    "llm_configured"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "degraded"
+      ]
+    },
+    "version": {
+      "const": "mvp-0.1"
+    },
+    "model_id": {
+      "const": "rf_v1_20261218"
+    },
+    "model_ready": {
+      "type": "boolean"
+    },
+    "mock_mode_available": {
+      "type": "boolean"
+    },
+    "llm_configured": {
+      "type": "boolean"
+    }
+  }
+}

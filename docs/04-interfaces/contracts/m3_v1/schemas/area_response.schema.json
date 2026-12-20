@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "m3-v1.0/area_response.schema.json",
+  "title": "GET /api/v1/tasks/{task_id}/area response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "unit",
+    "pixel_size_m",
+    "pixel_area_m2",
+    "valid_pixels",
+    "ignore_pixels",
+    "valid_area_km2",
+    "ignore_area_km2",
+    "classes",
+    "csv_url",
+    "generated_at"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}$"
+    },
+    "unit": {
+      "const": "km2"
+    },
+    "pixel_size_m": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "pixel_area_m2": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "valid_pixels": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ignore_pixels": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_area_km2": {
+      "type": "number",
+      "minimum": 0
+    },
+    "ignore_area_km2": {
+      "type": "number",
+      "minimum": 0
+    },
+    "classes": {
+      "type": "array",
+      "items": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "class_id": {
+              "const": 0
+            },
+            "name": {
+              "const": "其他/背景"
+            },
+            "pixels": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "area_km2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ratio_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "class_id",
+            "name",
+            "pixels",
+            "area_km2",
+            "ratio_percent"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "class_id": {
+              "const": 1
+            },
+            "name": {
+              "const": "棉花"
+            },
+            "pixels": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "area_km2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ratio_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "class_id",
+            "name",
+            "pixels",
+            "area_km2",
+            "ratio_percent"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "class_id": {
+              "const": 2
+            },
+            "name": {
+              "const": "玉米"
+            },
+            "pixels": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "area_km2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ratio_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "class_id",
+            "name",
+            "pixels",
+            "area_km2",
+            "ratio_percent"
+          ]
+        }
+      ],
+      "additionalItems": false
+    },
+    "csv_url": {
+      "type": "string",
+      "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/files/area_table\\.csv$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

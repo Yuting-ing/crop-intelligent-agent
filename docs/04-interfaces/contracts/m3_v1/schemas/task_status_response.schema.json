@@ -1,0 +1,236 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "m3-v1.0/task_status_response.schema.json",
+  "title": "GET /api/v1/tasks/{task_id} response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "status",
+    "progress",
+    "current_step",
+    "message",
+    "created_at",
+    "updated_at",
+    "error",
+    "links"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed"
+      ]
+    },
+    "progress": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "current_step": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "validate_input",
+        "load_sample",
+        "segment_crops",
+        "calculate_area",
+        "generate_report",
+        "completed"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "INVALID_REQUEST",
+                "SAMPLE_NOT_FOUND",
+                "IMAGE_FORMAT_UNSUPPORTED",
+                "MODEL_NOT_FOUND",
+                "MASK_INVALID",
+                "INFERENCE_FAILED",
+                "AREA_CALCULATION_FAILED",
+                "REPORT_GENERATION_FAILED",
+                "LLM_UNAVAILABLE",
+                "TASK_NOT_FOUND",
+                "TASK_NOT_READY",
+                "KG_NOT_ENABLED",
+                "FILE_NOT_FOUND",
+                "INTERNAL_ERROR"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "details": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ]
+        }
+      ]
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "self": {
+          "type": "string",
+          "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}$"
+        },
+        "segmentation": {
+          "type": "string",
+          "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/segmentation$"
+        },
+        "area": {
+          "type": "string",
+          "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/area$"
+        },
+        "report": {
+          "type": "string",
+          "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/report$"
+        }
+      },
+      "required": [
+        "self",
+        "segmentation",
+        "area",
+        "report"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "queued"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "progress": {
+            "const": 0
+          },
+          "current_step": {
+            "const": "queued"
+          },
+          "error": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "running"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "progress": {
+            "minimum": 1,
+            "maximum": 99
+          },
+          "current_step": {
+            "enum": [
+              "validate_input",
+              "load_sample",
+              "segment_crops",
+              "calculate_area",
+              "generate_report"
+            ]
+          },
+          "error": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "succeeded"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "progress": {
+            "const": 100
+          },
+          "current_step": {
+            "const": "completed"
+          },
+          "error": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}
