@@ -6,6 +6,7 @@
 
 - [API 接口规范](./API_SPEC.md)
 - [数据格式与命名规范](./DATA_FORMATS_AND_NAMING.md)
+- [M2-04 面积计算工具完成记录](./M2_04_AREA_CALCULATOR_RECORD.md)
 
 ## MVP 接口范围
 
