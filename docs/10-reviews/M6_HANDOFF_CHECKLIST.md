@@ -56,7 +56,7 @@ M6-01 必须：
 
 ### 2.1 M6-01：冻结交付版本并创建 Release
 
-建议发布日期：2027-01-15；建议 Release tag：`mvp-v1.0`（具体以 M6-01 决定为准）。
+建议发布日期：2027-01-15；Release tag：`mvp-v1.0`（M6-01 已创建）。
 
 必须完成：
 
@@ -137,10 +137,10 @@ M6-01 必须：
 
 ## 5. M6 交付检查（待办）
 
-- [ ] M6-01 冻结最终代码基线并创建带注释 tag；
-- [ ] 发布前 61 项测试、JS 语法、链接检查、健康检查和页面回归通过；
-- [ ] 本地样本/模型 SHA256、备份位置和恢复验证记录完成；
-- [ ] GitHub Release 已创建，Release Notes 包含启动方式、Mock 演示和精度限制；
+- [x] M6-01 冻结最终代码基线并创建带注释 tag；
+- [x] 发布前 61 项测试、JS 语法、链接检查、健康检查和页面回归通过；
+- [x] 本地样本/模型 SHA256、备份位置和恢复验证记录完成；
+- [x] GitHub Release 已创建，Release Notes 包含启动方式、Mock 演示和精度限制；
 - [ ] M6-02 使用 Mock 模式完成一次完整演示彩排，template/Mock 备用路径可用；
 - [ ] 录屏/截图备用方案和演示脚本/最终汇报准备完成；
 - [ ] 最终交付材料包含 Release 链接、README、部署指南、限制说明和已知问题；
@@ -168,6 +168,7 @@ M6-01 必须：
 ## 8. 相关文档
 
 - [M5 评审记录](./M5_REVIEW_RECORD.md)
+- [M6-01 版本冻结与 Release 记录](./M6_01_RELEASE_FREEZE_RECORD.md)
 - [M5 交接清单](./M5_HANDOFF_CHECKLIST.md)
 - [M5-01 验收指标与性能测试报告](./M5_01_ACCEPTANCE_METRICS_REPORT.md)
 - [M5-02 离线 Mock 稳定性与缺陷记录](./M5_02_STABILITY_AND_DEFECT_RECORD.md)
