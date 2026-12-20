@@ -1,0 +1,244 @@
+[
+  {
+    "id": "M3-INS-001",
+    "category": "normal",
+    "instruction": "请分析石河子 2026-07-11 的棉花和玉米种植面积",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": true,
+      "llm_mode": "primary"
+    }
+  },
+  {
+    "id": "M3-INS-002",
+    "category": "normal",
+    "instruction": "请统计玛纳斯 2026-07-11 影像中的作物面积",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": true,
+      "llm_mode": "primary"
+    }
+  },
+  {
+    "id": "M3-INS-003",
+    "category": "normal",
+    "instruction": "分析石河子地区 2026年7月11日 的棉花和玉米面积",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": true,
+      "llm_mode": "primary"
+    }
+  },
+  {
+    "id": "M3-INS-004",
+    "category": "normal",
+    "instruction": "石河子—玛纳斯 2026/07/11 作物分类与面积统计",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": true,
+      "llm_mode": "primary"
+    }
+  },
+  {
+    "id": "M3-INS-005",
+    "category": "normal",
+    "instruction": "分析石河子 2026-07-11 影像 S2B_45TVK_20260711_0_L2A 的作物面积",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": true,
+      "llm_mode": "primary"
+    }
+  },
+  {
+    "id": "M3-INS-006",
+    "category": "normal",
+    "instruction": "请对玛纳斯 2026.07.11 的棉花、玉米进行分类和面积统计",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": true,
+      "llm_mode": "primary"
+    }
+  },
+  {
+    "id": "M3-INS-007",
+    "category": "template",
+    "instruction": "分析石河子 2026-07-11 的作物面积，用模板生成报告",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": false,
+      "llm_mode": "primary"
+    }
+  },
+  {
+    "id": "M3-INS-008",
+    "category": "template",
+    "instruction": "分析石河子 2026-07-11 的作物面积，template 报告",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": false,
+      "llm_mode": "primary"
+    }
+  },
+  {
+    "id": "M3-INS-009",
+    "category": "mock",
+    "instruction": "分析石河子 2026-07-11 的作物面积，使用 mock 模式",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": true,
+      "llm_mode": "mock"
+    }
+  },
+  {
+    "id": "M3-INS-010",
+    "category": "mock",
+    "instruction": "玛纳斯 2026-07-11 棉花玉米面积，离线运行",
+    "expected_status": "ready",
+    "expected_sample_id": "shihezi_20260711_t45tvk_1024",
+    "expected_missing_fields": [],
+    "expected_options": {
+      "model_id": "rf_v1_20261218",
+      "use_llm_report": true,
+      "llm_mode": "mock"
+    }
+  },
+  {
+    "id": "M3-INS-011",
+    "category": "missing_region",
+    "instruction": "帮我分析 2026-07-11 的作物面积",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "region"
+    ],
+    "expected_options": null
+  },
+  {
+    "id": "M3-INS-012",
+    "category": "missing_region",
+    "instruction": "分析 2026年7月11日 棉花玉米面积",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "region"
+    ],
+    "expected_options": null
+  },
+  {
+    "id": "M3-INS-013",
+    "category": "missing_date",
+    "instruction": "分析石河子的农作物面积",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "date"
+    ],
+    "expected_options": null
+  },
+  {
+    "id": "M3-INS-014",
+    "category": "missing_date",
+    "instruction": "玛纳斯棉花玉米面积统计",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "date"
+    ],
+    "expected_options": null
+  },
+  {
+    "id": "M3-INS-015",
+    "category": "missing_region_date",
+    "instruction": "帮我分析一下农作物面积",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "region",
+      "date"
+    ],
+    "expected_options": null
+  },
+  {
+    "id": "M3-INS-016",
+    "category": "missing_region_date",
+    "instruction": "统计一下棉花和玉米面积",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "region",
+      "date"
+    ],
+    "expected_options": null
+  },
+  {
+    "id": "M3-INS-017",
+    "category": "date_mismatch",
+    "instruction": "分析石河子 2026-07-12 的作物面积",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "date"
+    ],
+    "expected_options": null
+  },
+  {
+    "id": "M3-INS-018",
+    "category": "unsupported_region",
+    "instruction": "分析阿克苏 2026-07-11 的作物面积",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "region"
+    ],
+    "expected_options": null
+  },
+  {
+    "id": "M3-INS-019",
+    "category": "unsupported_crop",
+    "instruction": "分析石河子 2026-07-11 的小麦面积",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "crops"
+    ],
+    "expected_options": null
+  },
+  {
+    "id": "M3-INS-020",
+    "category": "unsupported_crop",
+    "instruction": "统计玛纳斯 2026-07-11 的水稻面积",
+    "expected_status": "needs_clarification",
+    "expected_sample_id": null,
+    "expected_missing_fields": [
+      "crops"
+    ],
+    "expected_options": null
+  }
+]

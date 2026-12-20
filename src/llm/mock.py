@@ -42,12 +42,12 @@ def deterministic_plan(user_text: str, available_samples: Optional[List[str]] = 
         }
 
     lowered = text.lower()
-    if "小麦" in text or "wheat" in lowered:
+    if any(token in text for token in ("小麦", "水稻")) or any(token in lowered for token in ("wheat", "rice")):
         return {
             "status": "needs_clarification",
             "task_request": None,
             "missing_fields": ["crops"],
-            "message": "当前 MVP 仅支持棉花、玉米和其他/背景，不支持小麦。",
+            "message": "当前 MVP 仅支持棉花、玉米和其他/背景，不支持小麦或水稻。",
         }
 
     sample_ids = list(available_samples) if available_samples else [DEFAULT_SAMPLE_ID]

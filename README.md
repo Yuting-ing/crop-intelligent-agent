@@ -4,9 +4,9 @@
 
 ## 当前阶段
 
-- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 已完成评审并交接；M3 API 端到端流程进行中（M3-01、M3-02 已完成）
-- **当前里程碑**：M3 API 端到端流程跑通（进行中）
-- **当前重点**：全部 9 个冻结端点、DeepSeek/Mock 适配、缺参追问和报告一致性已完成；47 项测试通过；下一步 M3-03 的 20 条智能体测试指令与成功/失败/Mock 端到端验收。
+- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 已完成评审并交接；M3 API 端到端流程已完成并通过评审；下一步 M4 网页端与系统集成
+- **当前里程碑**：M4 可演示系统（待开始）
+- **当前重点**：M3-03 已完成：20/20 智能体测试指令、成功/失败/Mock 路径、错误码/重试验证通过；M3 评审与 M4 交接完成；下一步 M4-01 前端页面。
 - **团队状态**：当前默认负责人为 `@Yuting-ing`；成员后续加入后按模块调整，并同步更新本文件、`CODEOWNERS` 和仓库权限。
 
 ## 协作入口
@@ -22,6 +22,9 @@
 - [M3 机器契约与 JSON Schema](./docs/04-interfaces/contracts/m3_v1/README.md)
 - [M3-01 工具集/API/Worker 完成记录](./docs/10-reviews/M3_01_TOOLSET_API_WORKER_RECORD.md)
 - [M3-02 结果/LLM 适配完成记录](./docs/10-reviews/M3_02_RESULTS_LLM_ADAPTER_RECORD.md)
+- [M3-03 验收报告](./docs/10-reviews/M3_03_ACCEPTANCE_REPORT.md)
+- [M3 评审记录](./docs/10-reviews/M3_REVIEW_RECORD.md)
+- [M4 前端交接清单](./docs/10-reviews/M4_HANDOFF_CHECKLIST.md)
 - [M2-01 试标瓦片与特征产出](./docs/02-data/M2_TILE_PREPARATION.md)
 - [M2-03 随机森林基线实验记录](./experiments/20261218-rf-baseline/README.md)
 - [M2-04 面积计算工具记录](./docs/04-interfaces/M2_04_AREA_CALCULATOR_RECORD.md)
