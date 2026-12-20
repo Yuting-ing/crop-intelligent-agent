@@ -1,15 +1,17 @@
-# 本地部署与演示操作指南（M4 网页版 MVP）
+# 本地部署与演示操作指南（M5 MVP 验收版）
 
 | 项目 | 内容 |
 |---|---|
-| 适用版本 | M4 可演示系统（M4-01～M4-03） |
+| 适用版本 | M5 达到 MVP 验收标准版（M5-01～M5-03 文档收口） |
 | 运行地址 | `http://127.0.0.1:8000/` |
 | 启动入口 | `python -X utf8 app.py` |
 | 负责人 | @Yuting-ing |
 | 更新日期 | 2026-12-20 |
-| 状态 | 已确认 |
+| 状态 | 已确认（M5-03） |
 
 > 本指南用于在本机启动并演示简易网页版 MVP。当前系统只支持 1 个固定演示样本，不提供任意影像上传、用户登录、历史任务列表或正式农业统计能力。
+>
+> 当前验证状态：61 项自动化测试通过；template 10/10、Mock 10/10 连续稳定；1024×1024 template 处理 p95 3.2150s、页面首屏 p95 119.32ms、Mock 端到端 p95 3.6105s；模型精度偏差仍保留，详见 [限制与已知问题](../01-requirements/LIMITATIONS_AND_KNOWN_ISSUES.md)。
 
 ## 1. 运行前检查
 
@@ -113,7 +115,7 @@ python -X utf8 app.py
 
 ### 演示前
 
-1. 关闭占用 `8000` 端口的旧进程；
+1. 确认没有其他服务占用 `8000` 端口；如本项目已在运行，可直接复用现有页面，或按第 2 节改用其他端口；
 2. 按第 1.2 节确认样本与模型文件存在；
 3. 运行测试确认环境正常：
 
@@ -165,15 +167,21 @@ node --check static/js/app.js
 
 ## 7. 当前范围与限制
 
+- **模型精度未达标**：固定测试集 mIoU `0.4226`、棉花 F1 `0.3947`、玉米 F1 `0.2990`、玉米面积误差 `62.06%`；当前只作为流程演示基线，不能作为正式农业分类或面积统计；
 - 仅支持 1 个固定演示样本和 1 个本地模型版本；
 - 单机单进程、单 Worker；不提供多用户并发、登录或生产级部署；
 - 不提供任意影像上传和历史任务列表；
 - 不建设完整知识图谱页面，`/api/v1/knowledge/query` 仍固定返回 `501 KG_NOT_ENABLED`；
 - 页面和报告必须继续保留推断参考与演示级精度限制；
-- 原始样本、模型权重和运行输出不提交普通 Git。
+- 原始样本、模型权重和运行输出不提交普通 Git；
+- 完整限制、允许/禁止表述和后续改进方向见 [限制与已知问题](../01-requirements/LIMITATIONS_AND_KNOWN_ISSUES.md)。
 
 ## 8. 相关文档
 
+- [限制与已知问题](../01-requirements/LIMITATIONS_AND_KNOWN_ISSUES.md)
+- [M5-01 验收指标与性能测试报告](../10-reviews/M5_01_ACCEPTANCE_METRICS_REPORT.md)
+- [M5-02 离线 Mock 稳定性与缺陷记录](../10-reviews/M5_02_STABILITY_AND_DEFECT_RECORD.md)
+- [M5-03 README 与限制说明记录](../10-reviews/M5_03_README_AND_LIMITATIONS_RECORD.md)
 - [M4-03 本地端到端联调记录](../10-reviews/M4_03_LOCAL_E2E_RECORD.md)
 - [M4 前端交接清单](../10-reviews/M4_HANDOFF_CHECKLIST.md)
 - [M4-02 分类结果和报告页面完成记录](../10-reviews/M4_02_RESULTS_REPORT_RECORD.md)
