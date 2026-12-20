@@ -135,17 +135,17 @@ M6-01 必须：
 4. **最终汇报**：解释架构、页面、指标、稳定性、已知精度偏差和改进方向；
 5. **最终交付与风险闭环**：提供 Release/README/备份/演示材料，按证据关闭或保留 Issue #25，并更新风险记录表。
 
-## 5. M6 交付检查（待办）
+## 5. M6 交付检查（全部完成）
 
 - [x] M6-01 冻结最终代码基线并创建带注释 tag；
 - [x] 发布前 61 项测试、JS 语法、链接检查、健康检查和页面回归通过；
 - [x] 本地样本/模型 SHA256、备份位置和恢复验证记录完成；
 - [x] GitHub Release 已创建，Release Notes 包含启动方式、Mock 演示和精度限制；
-- [ ] M6-02 使用 Mock 模式完成一次完整演示彩排，template/Mock 备用路径可用；
-- [ ] 录屏/截图备用方案和演示脚本/最终汇报准备完成；
-- [ ] 最终交付材料包含 Release 链接、README、部署指南、限制说明和已知问题；
-- [ ] Issue #25 与风险记录表按彩排证据关闭或保留并说明原因；
-- [ ] M6 最终交付与项目收尾完成。
+- [x] M6-02 使用 Mock 模式完成一次完整演示彩排，template/Mock 备用路径可用；
+- [x] 录屏/截图备用方案和演示脚本/最终汇报准备完成；
+- [x] 最终交付材料包含 Release 链接、README、部署指南、限制说明和已知问题；
+- [x] Issue #25 与风险记录表按彩排证据关闭或保留并说明原因；
+- [x] M6 最终交付与项目收尾完成。
 
 ## 6. M6 范围边界与禁止项
 
@@ -169,6 +169,8 @@ M6-01 必须：
 
 - [M5 评审记录](./M5_REVIEW_RECORD.md)
 - [M6-01 版本冻结与 Release 记录](./M6_01_RELEASE_FREEZE_RECORD.md)
+- [M6-02 彩排与最终交付记录](./M6_02_REHEARSAL_AND_FINAL_DELIVERY.md)
+- [M6-02 最终演示脚本](./M6_02_FINAL_DEMO_SCRIPT.md)
 - [M5 交接清单](./M5_HANDOFF_CHECKLIST.md)
 - [M5-01 验收指标与性能测试报告](./M5_01_ACCEPTANCE_METRICS_REPORT.md)
 - [M5-02 离线 Mock 稳定性与缺陷记录](./M5_02_STABILITY_AND_DEFECT_RECORD.md)

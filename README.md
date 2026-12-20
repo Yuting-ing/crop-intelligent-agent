@@ -18,7 +18,7 @@
 | M3 API 端到端流程跑通 | ✅ 已完成 | 9 个冻结端点、SQLite、单进程 Worker、DeepSeek/Mock 适配、20 条智能体指令 |
 | M4 可演示系统 | ✅ 已完成 | 页面、结果/报告展示、一键本地启动、浏览器端到端联调 |
 | M5 达到 MVP 验收标准 | ✅ M5 评审通过 | M5-01～M5-03 完成；流程演示 MVP 工程与文档验收通过；模型精度偏差保留；已交接 M6 |
-| M6 项目交付 | 🔄 进行中（M6-01 已完成） | `mvp-v1.0` 已冻结并创建 Release；下一步 M6-02 演示彩排与最终交付 |
+| M6 项目交付 | ✅ 已完成 | `mvp-v1.0` 已发布；演示彩排、备用截图/本地交付包、演示脚本和最终交付记录完成 |
 
 当前自动化与实测摘要：
 
@@ -36,7 +36,7 @@
 
 详细证据：[M5-01 验收指标与性能测试报告](./docs/10-reviews/M5_01_ACCEPTANCE_METRICS_REPORT.md)、[M5-02 离线 Mock 稳定性与缺陷记录](./docs/10-reviews/M5_02_STABILITY_AND_DEFECT_RECORD.md)、[M5-03 README 与限制说明记录](./docs/10-reviews/M5_03_README_AND_LIMITATIONS_RECORD.md)、[M5 评审记录](./docs/10-reviews/M5_REVIEW_RECORD.md)、[M6 交接清单](./docs/10-reviews/M6_HANDOFF_CHECKLIST.md)。
 
-当前 Release：[mvp-v1.0](https://github.com/Yuting-ing/crop-intelligent-agent/releases/tag/mvp-v1.0)（M6-01 冻结版本）。
+当前 Release：[mvp-v1.0](https://github.com/Yuting-ing/crop-intelligent-agent/releases/tag/mvp-v1.0)（M6-01 冻结版本）。最终交付：[M6-02 彩排与最终交付记录](./docs/10-reviews/M6_02_REHEARSAL_AND_FINAL_DELIVERY.md)、[M6-02 最终演示脚本](./docs/10-reviews/M6_02_FINAL_DEMO_SCRIPT.md)。
 
 ## 快速启动
 
@@ -211,6 +211,8 @@ node --check static/js/app.js
 - [M5 评审记录](./docs/10-reviews/M5_REVIEW_RECORD.md)
 - [M6 交接清单](./docs/10-reviews/M6_HANDOFF_CHECKLIST.md)
 - [M6-01 版本冻结与 Release 记录](./docs/10-reviews/M6_01_RELEASE_FREEZE_RECORD.md)
+- [M6-02 彩排与最终交付记录](./docs/10-reviews/M6_02_REHEARSAL_AND_FINAL_DELIVERY.md)
+- [M6-02 最终演示脚本](./docs/10-reviews/M6_02_FINAL_DEMO_SCRIPT.md)
 
 ### API 与接口
 
@@ -239,6 +241,8 @@ node --check static/js/app.js
 - [M5 评审与 M6 交接记录](./docs/10-reviews/M5_REVIEW_RECORD.md)
 - [M6 交接清单](./docs/10-reviews/M6_HANDOFF_CHECKLIST.md)
 - [M6-01 版本冻结与 Release 记录](./docs/10-reviews/M6_01_RELEASE_FREEZE_RECORD.md)
+- [M6-02 彩排与最终交付记录](./docs/10-reviews/M6_02_REHEARSAL_AND_FINAL_DELIVERY.md)
+- [M6-02 最终演示脚本](./docs/10-reviews/M6_02_FINAL_DEMO_SCRIPT.md)
 - [M3-03 验收报告](./docs/10-reviews/M3_03_ACCEPTANCE_REPORT.md)
 
 ### 协作与项目计划
