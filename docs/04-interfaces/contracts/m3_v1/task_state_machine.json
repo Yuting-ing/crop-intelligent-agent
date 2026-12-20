@@ -1,0 +1,160 @@
+{
+  "contract_version": "m3-v1.0",
+  "status": "frozen",
+  "frozen_at": "2026-12-20",
+  "states": [
+    {
+      "name": "queued",
+      "description": "任务已创建，等待 Worker 领取"
+    },
+    {
+      "name": "running",
+      "description": "Worker 正在按固定 DAG 执行"
+    },
+    {
+      "name": "succeeded",
+      "description": "全部步骤成功，结果可读取"
+    },
+    {
+      "name": "failed",
+      "description": "关键步骤失败，保留错误信息和已完成输出"
+    }
+  ],
+  "terminal_states": [
+    "succeeded",
+    "failed"
+  ],
+  "transitions": [
+    {
+      "from": "queued",
+      "to": "running",
+      "trigger": "worker_starts_task"
+    },
+    {
+      "from": "running",
+      "to": "succeeded",
+      "trigger": "all_dag_steps_completed"
+    },
+    {
+      "from": "running",
+      "to": "failed",
+      "trigger": "any_dag_step_failed"
+    }
+  ],
+  "no_automatic_task_retry": true,
+  "current_step_values": [
+    "queued",
+    "validate_input",
+    "load_sample",
+    "segment_crops",
+    "calculate_area",
+    "generate_report",
+    "completed"
+  ],
+  "status_semantics": {
+    "queued": {
+      "progress": 0,
+      "current_step": "queued",
+      "error": null
+    },
+    "running": {
+      "progress_range": [
+        1,
+        99
+      ],
+      "current_step": "one of the fixed DAG steps",
+      "error": null
+    },
+    "succeeded": {
+      "progress": 100,
+      "current_step": "completed",
+      "error": null
+    },
+    "failed": {
+      "progress": "last observed progress",
+      "current_step": "failing step or queued if failed before first step",
+      "error": "required"
+    }
+  },
+  "dag": [
+    {
+      "order": 1,
+      "step": "validate_input",
+      "depends_on": [],
+      "nominal_progress": 10,
+      "description": "校验 sample_id、model_id、选项和运行资源"
+    },
+    {
+      "order": 2,
+      "step": "load_sample",
+      "depends_on": [
+        "validate_input"
+      ],
+      "nominal_progress": 30,
+      "description": "读取 1024 演示样本 NPZ 与 RGB/NDVI 预览"
+    },
+    {
+      "order": 3,
+      "step": "segment_crops",
+      "depends_on": [
+        "load_sample"
+      ],
+      "nominal_progress": 55,
+      "description": "rf_v1 推理并输出 segmentation_mask.png、pixel_counts"
+    },
+    {
+      "order": 4,
+      "step": "calculate_area",
+      "depends_on": [
+        "segment_crops"
+      ],
+      "nominal_progress": 75,
+      "description": "调用 M2-04 面积工具输出 area_result.json、area_table.csv"
+    },
+    {
+      "order": 5,
+      "step": "generate_report",
+      "depends_on": [
+        "calculate_area"
+      ],
+      "nominal_progress": 90,
+      "description": "生成 template/Mock/LLM 报告并做数字一致性校验"
+    },
+    {
+      "order": 6,
+      "step": "completed",
+      "depends_on": [
+        "generate_report"
+      ],
+      "nominal_progress": 100,
+      "description": "全部结果写入 outputs/runs/<task_id>/，任务 succeeded"
+    }
+  ],
+  "failure_behavior": {
+    "on_step_failure": "stop_remaining_steps_and_mark_failed",
+    "preserve_partial_outputs": true,
+    "error_required": true,
+    "status_must_keep_last_progress_and_failing_step": true
+  },
+  "report_fallback_policy": {
+    "llm_failure": "retry_once_then_use_mock_report_and_continue_task",
+    "report_step_fails_only_if": "template_and_mock_generation_both_fail",
+    "generation_modes": [
+      "llm",
+      "template",
+      "mock"
+    ]
+  },
+  "storage": {
+    "task_db": "outputs/runtime/tasks.db",
+    "run_dir": "outputs/runs/<task_id>/",
+    "required_files": [
+      "segmentation_mask.png",
+      "area_result.json",
+      "area_table.csv",
+      "report.md",
+      "task.json",
+      "task.log.jsonl"
+    ]
+  }
+}

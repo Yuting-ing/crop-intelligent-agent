@@ -1,0 +1,638 @@
+{
+  "contract_version": "m3-v1.0",
+  "status": "frozen",
+  "frozen_at": "2026-12-20",
+  "default_model_id": "rf_v1_20261218",
+  "class_map_version": "v1",
+  "sample_registry": {
+    "shihezi_20260711_t45tvk_1024": {
+      "source_npz": "data/samples/pilot/source/shihezi_20260711_T45TVK_r8c2_1024.npz",
+      "rgb_preview": "data/samples/pilot/source/shihezi_20260711_T45TVK_r8c2_1024_rgb.png",
+      "ndvi_preview": "data/samples/pilot/source/shihezi_20260711_T45TVK_r8c2_1024_ndvi.png",
+      "source_tile_id": "shihezi_20260711_T45TVK_r8c2_1024",
+      "width": 1024,
+      "height": 1024,
+      "crs": "EPSG:32645",
+      "pixel_size_m": 10,
+      "image_id": "S2B_45TVK_20260711_0_L2A",
+      "acquire_date": "2026-07-11",
+      "class_map_version": "v1",
+      "note": "本地忽略文件；缺失时 load_sample 返回 SAMPLE_NOT_FOUND。"
+    }
+  },
+  "tools": [
+    {
+      "name": "load_sample",
+      "description": "读取固定示范样本并返回 RGB/NDVI/特征路径和元数据。",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sample_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_npz": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rgb_preview": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ndvi_preview": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "crs": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pixel_size_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "class_map_version": {
+            "const": "v1"
+          }
+        },
+        "required": [
+          "sample_id",
+          "source_npz",
+          "rgb_preview",
+          "ndvi_preview",
+          "width",
+          "height",
+          "crs",
+          "pixel_size_m",
+          "class_map_version"
+        ]
+      },
+      "error_codes": [
+        "SAMPLE_NOT_FOUND",
+        "IMAGE_FORMAT_UNSUPPORTED"
+      ],
+      "reuse": [
+        "data/samples/pilot/source/shihezi_20260711_T45TVK_r8c2_1024.npz",
+        "src/data/prepare_pilot_tiles.py"
+      ]
+    },
+    {
+      "name": "segment_crops",
+      "description": "用 rf_v1_20261218 对样本执行逐像元分类，生成 8 位分类掩膜和像素计数。",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_id": {
+            "type": "string",
+            "minLength": 1,
+            "default": "rf_v1_20261218"
+          }
+        },
+        "required": [
+          "sample_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mask_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_format": {
+            "const": "png"
+          },
+          "mask_width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mask_height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "crs": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pixel_size_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "model_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "classes": {
+            "type": "array",
+            "items": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "const": 0
+                  },
+                  "name": {
+                    "const": "其他/背景"
+                  },
+                  "color": {
+                    "const": "#bdbdbd"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "color"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "const": 1
+                  },
+                  "name": {
+                    "const": "棉花"
+                  },
+                  "color": {
+                    "const": "#f4d03f"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "color"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "const": 2
+                  },
+                  "name": {
+                    "const": "玉米"
+                  },
+                  "color": {
+                    "const": "#2ecc71"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "color"
+                ]
+              }
+            ],
+            "additionalItems": false
+          },
+          "ignore_class": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "const": 255
+              },
+              "name": {
+                "const": "忽略/不确定"
+              },
+              "color": {
+                "const": "#000000"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "color"
+            ]
+          },
+          "pixel_counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "0": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "1": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "2": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "255": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "0",
+              "1",
+              "2",
+              "255"
+            ]
+          }
+        },
+        "required": [
+          "mask_path",
+          "mask_format",
+          "mask_width",
+          "mask_height",
+          "crs",
+          "pixel_size_m",
+          "model_id",
+          "classes",
+          "ignore_class",
+          "pixel_counts"
+        ]
+      },
+      "error_codes": [
+        "SAMPLE_NOT_FOUND",
+        "IMAGE_FORMAT_UNSUPPORTED",
+        "MODEL_NOT_FOUND",
+        "INFERENCE_FAILED"
+      ],
+      "reuse": [
+        "src/models/rf_features.py",
+        "src/models/predict_rf.py",
+        "models/rf/v1_20261218/"
+      ]
+    },
+    {
+      "name": "calculate_area",
+      "description": "调用 M2-04 面积工具，从掩膜和像素大小计算面积 JSON/CSV。",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pixel_size_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "class_map_version": {
+            "const": "v1"
+          },
+          "ignore_class_id": {
+            "const": 255
+          },
+          "expected_width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_height": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "task_id",
+          "mask_path",
+          "pixel_size_m",
+          "class_map_version",
+          "ignore_class_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "area_result_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "area_table_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "area_result": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "class_map_version",
+              "unit",
+              "pixel_size_m",
+              "pixel_area_m2",
+              "valid_pixels",
+              "ignore_pixels",
+              "valid_area_km2",
+              "ignore_area_km2",
+              "classes"
+            ]
+          }
+        },
+        "required": [
+          "area_result_path",
+          "area_table_path",
+          "area_result"
+        ]
+      },
+      "error_codes": [
+        "MASK_INVALID",
+        "AREA_CALCULATION_FAILED"
+      ],
+      "m2_error_mapping": {
+        "MASK_INVALID": "MASK_INVALID",
+        "CLASS_MAP_INVALID": "MASK_INVALID",
+        "PIXEL_SIZE_INVALID": "MASK_INVALID",
+        "MASK_NOT_FOUND": "AREA_CALCULATION_FAILED"
+      },
+      "reuse": [
+        "src/area/area_calculator.py"
+      ]
+    },
+    {
+      "name": "generate_report",
+      "description": "根据任务信息和面积结果生成 Markdown 报告；LLM 不可用时内部降级 template/Mock。",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "area_result_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "use_llm_report": {
+            "type": "boolean"
+          },
+          "llm_mode": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "mock"
+            ]
+          }
+        },
+        "required": [
+          "task_id",
+          "sample_id",
+          "model_id",
+          "area_result_path",
+          "use_llm_report",
+          "llm_mode"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "report_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "format": {
+            "const": "markdown"
+          },
+          "generation_mode": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "template",
+              "mock"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "report_path",
+          "format",
+          "generation_mode",
+          "content"
+        ]
+      },
+      "error_codes": [
+        "REPORT_GENERATION_FAILED",
+        "LLM_UNAVAILABLE"
+      ],
+      "invariants": [
+        "报告中的面积数字必须逐项来自 area_result.json，禁止大模型自行计算面积。",
+        "LLM 超时/429/5xx 重试 1 次，随后降级 Mock；报告失败不改变已生成的掩膜和面积文件。",
+        "报告必须包含推断参考标注、单时相、单人自标自核、演示级精度限制。"
+      ],
+      "reuse": [
+        "src/demo/m2_end_to_end_demo.py",
+        "experiments/20261217-llm-api-validation/"
+      ]
+    },
+    {
+      "name": "knowledge_query",
+      "description": "MVP 知识图谱查询占位工具；不实现知识事实检索或 RAG。",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output_schema": null,
+      "error_codes": [
+        "KG_NOT_ENABLED"
+      ],
+      "invariants": [
+        "M3 固定返回 501 KG_NOT_ENABLED。"
+      ]
+    }
+  ],
+  "llm_adapter": {
+    "generation_modes": [
+      "llm",
+      "template",
+      "mock"
+    ],
+    "api_key_source": "Environment variable/.env only; never in code, logs, API responses or Git.",
+    "invocation_policy": {
+      "max_primary_calls_per_task": 2,
+      "max_repair_retries": 1,
+      "max_total_llm_calls_per_task": 3,
+      "network_retry_on": [
+        "timeout",
+        "429",
+        "5xx"
+      ],
+      "network_retries_before_mock": 1,
+      "fallback": "mock"
+    },
+    "functions": [
+      {
+        "name": "plan_task",
+        "description": "把自然语言指令转换为结构化 POST /api/v1/tasks 请求，或在缺少区域/日期/影像/样本时返回 clarification。",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "user_text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_samples": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "user_text",
+            "available_samples"
+          ]
+        },
+        "output_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ready",
+                "needs_clarification"
+              ]
+            },
+            "task_request": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "schemas/task_create_request.schema.json"
+                }
+              ]
+            },
+            "missing_fields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "task_request",
+            "missing_fields",
+            "message"
+          ]
+        },
+        "error_codes": [
+          "INVALID_REQUEST",
+          "LLM_UNAVAILABLE"
+        ],
+        "invariants": [
+          "M3 不新增聊天端点；plan_task 输出 ready 时必须通过 task_create_request.schema.json 校验。",
+          "缺参时 status=needs_clarification 且 task_request=null，不得直接提交任务。"
+        ]
+      },
+      {
+        "name": "report_consistency",
+        "description": "校验报告中的数字与面积结果一致。",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "report_content": {
+              "type": "string"
+            },
+            "area_result": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "report_content",
+            "area_result"
+          ]
+        },
+        "output_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "consistent": {
+              "type": "boolean"
+            },
+            "mismatches": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "consistent",
+            "mismatches"
+          ]
+        },
+        "error_codes": [
+          "REPORT_GENERATION_FAILED"
+        ],
+        "invariants": [
+          "一致性检查不通过时报告必须修复或降级 Mock，不能提交不一致报告。"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "contract_version": "m3-v1.0",
+  "status": "frozen",
+  "frozen_at": "2026-12-20",
+  "error_response_schema": "schemas/error_response.schema.json",
+  "errors": [
+    {
+      "code": "INVALID_REQUEST",
+      "http_status": 400,
+      "retryable": false,
+      "description": "请求参数缺失或格式错误",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "SAMPLE_NOT_FOUND",
+      "http_status": 404,
+      "retryable": false,
+      "description": "样本 ID 不存在或样本文件缺失",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "IMAGE_FORMAT_UNSUPPORTED",
+      "http_status": 422,
+      "retryable": false,
+      "description": "输入影像格式/波段/坐标系/尺寸不支持",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "MODEL_NOT_FOUND",
+      "http_status": 404,
+      "retryable": false,
+      "description": "模型版本或模型文件不存在",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "MASK_INVALID",
+      "http_status": 422,
+      "retryable": false,
+      "description": "掩膜尺寸、像素值、类别映射或像素大小不合法",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "INFERENCE_FAILED",
+      "http_status": 500,
+      "retryable": false,
+      "description": "模型推理失败，可重新提交新任务",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "AREA_CALCULATION_FAILED",
+      "http_status": 500,
+      "retryable": false,
+      "description": "面积计算失败",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "REPORT_GENERATION_FAILED",
+      "http_status": 500,
+      "retryable": true,
+      "description": "报告生成失败，可降级 Mock；仅当模板/Mock 也失败时任务失败",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "LLM_UNAVAILABLE",
+      "http_status": 503,
+      "retryable": true,
+      "description": "DeepSeek 超时/限流/不可用；内部重试后降级 Mock",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "TASK_NOT_FOUND",
+      "http_status": 404,
+      "retryable": false,
+      "description": "task_id 不存在",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "TASK_NOT_READY",
+      "http_status": 409,
+      "retryable": false,
+      "description": "任务尚未成功，结果不可读取",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "KG_NOT_ENABLED",
+      "http_status": 501,
+      "retryable": false,
+      "description": "知识图谱未启用（MVP 预留）",
+      "source": "stage1_architecture_6.3"
+    },
+    {
+      "code": "FILE_NOT_FOUND",
+      "http_status": 404,
+      "retryable": false,
+      "description": "任务已成功但白名单文件缺失（防御性错误）",
+      "source": "m3_v1_addition"
+    },
+    {
+      "code": "INTERNAL_ERROR",
+      "http_status": 500,
+      "retryable": false,
+      "description": "未归类的内部错误（防御性统一错误码）",
+      "source": "m3_v1_addition"
+    }
+  ]
+}

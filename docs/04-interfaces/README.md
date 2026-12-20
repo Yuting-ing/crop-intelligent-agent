@@ -7,6 +7,8 @@
 - [API 接口规范](./API_SPEC.md)
 - [数据格式与命名规范](./DATA_FORMATS_AND_NAMING.md)
 - [M2-04 面积计算工具完成记录](./M2_04_AREA_CALCULATOR_RECORD.md)
+- [M3 API 与工具冻结契约（m3-v1.0）](./M3_API_TOOL_CONTRACT_V1.md)
+- [M3 机器契约与 JSON Schema](./contracts/m3_v1/README.md)
 
 ## MVP 接口范围
 

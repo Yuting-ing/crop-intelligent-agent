@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "m3-v1.0/samples_response.schema.json",
+  "title": "GET /api/v1/samples response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "samples"
+  ],
+  "properties": {
+    "samples": {
+      "type": "array",
+      "items": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sample_id": {
+              "const": "shihezi_20260711_t45tvk_1024"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "region": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image_id": {
+              "const": "S2B_45TVK_20260711_0_L2A"
+            },
+            "acquire_date": {
+              "const": "2026-07-11"
+            },
+            "crs": {
+              "const": "EPSG:32645"
+            },
+            "pixel_size_m": {
+              "const": 10
+            },
+            "width": {
+              "const": 1024
+            },
+            "height": {
+              "const": 1024
+            },
+            "classes": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "const": 0
+                    },
+                    "name": {
+                      "const": "其他/背景"
+                    },
+                    "color": {
+                      "const": "#bdbdbd"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "color"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "const": 1
+                    },
+                    "name": {
+                      "const": "棉花"
+                    },
+                    "color": {
+                      "const": "#f4d03f"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "color"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "const": 2
+                    },
+                    "name": {
+                      "const": "玉米"
+                    },
+                    "color": {
+                      "const": "#2ecc71"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "color"
+                  ]
+                }
+              ],
+              "additionalItems": false
+            },
+            "ignore_class": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": 255
+                },
+                "name": {
+                  "const": "忽略/不确定"
+                },
+                "color": {
+                  "const": "#000000"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "color"
+              ]
+            }
+          },
+          "required": [
+            "sample_id",
+            "title",
+            "region",
+            "image_id",
+            "acquire_date",
+            "crs",
+            "pixel_size_m",
+            "width",
+            "height",
+            "classes",
+            "ignore_class"
+          ]
+        }
+      ],
+      "additionalItems": false
+    }
+  }
+}

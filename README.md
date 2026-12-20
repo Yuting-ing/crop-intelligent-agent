@@ -4,9 +4,9 @@
 
 ## 当前阶段
 
-- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 离线核心流程已通过流程评审并完成 M3 交接；阶段三 M3 API 待开始
-- **当前里程碑**：M2 离线核心流程跑通（已评审；精度偏差已登记）
-- **当前重点**：M2 评审与 M3 交接已完成；阶段三执行方案及根目录 PDF 已生成；下一步按 M3-01 实现 Flask API、SQLite 任务库和单进程 Worker。
+- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 已完成评审并交接；M3 API 端到端流程进行中（步骤 1 契约冻结完成）
+- **当前里程碑**：M3 API 端到端流程跑通（进行中）
+- **当前重点**：M3 步骤 1「冻结 M3 API 与工具契约」已完成（m3-v1.0）；下一步按阶段三顺序执行步骤 2 封装工具集 v0.1 和 M3-01。
 - **团队状态**：当前默认负责人为 `@Yuting-ing`；成员后续加入后按模块调整，并同步更新本文件、`CODEOWNERS` 和仓库权限。
 
 ## 协作入口
@@ -18,6 +18,8 @@
 - [阶段三执行方案（MVP 精简版）](./docs/00-collaboration/STAGE3_EXECUTION_PLAN.md)
 - [M2 评审记录](./docs/10-reviews/M2_REVIEW_RECORD.md)
 - [M3 API 交接清单](./docs/10-reviews/M3_HANDOFF_CHECKLIST.md)
+- [M3 API 与工具冻结契约](./docs/04-interfaces/M3_API_TOOL_CONTRACT_V1.md)
+- [M3 机器契约与 JSON Schema](./docs/04-interfaces/contracts/m3_v1/README.md)
 - [M2-01 试标瓦片与特征产出](./docs/02-data/M2_TILE_PREPARATION.md)
 - [M2-03 随机森林基线实验记录](./experiments/20261218-rf-baseline/README.md)
 - [M2-04 面积计算工具记录](./docs/04-interfaces/M2_04_AREA_CALCULATOR_RECORD.md)

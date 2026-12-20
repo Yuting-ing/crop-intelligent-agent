@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "m3-v1.0/task_create_response.schema.json",
+  "title": "POST /api/v1/tasks response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "status",
+    "created_at",
+    "links"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}$"
+    },
+    "status": {
+      "const": "queued"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "self": {
+          "type": "string",
+          "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}$"
+        },
+        "segmentation": {
+          "type": "string",
+          "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/segmentation$"
+        },
+        "area": {
+          "type": "string",
+          "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/area$"
+        },
+        "report": {
+          "type": "string",
+          "pattern": "^/api/v1/tasks/task_[0-9]{8}_[0-9]{6}_[0-9a-f]{4}/report$"
+        }
+      },
+      "required": [
+        "self",
+        "segmentation",
+        "area",
+        "report"
+      ]
+    }
+  }
+}
