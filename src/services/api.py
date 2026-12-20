@@ -1,17 +1,21 @@
-"""Flask API foundation for M3-01."""
+"""Flask API for M3-01/M3-02 frozen contract endpoints."""
 
+import json
 import sqlite3
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from flask import Flask, g, jsonify, request
+from flask import Flask, Response, g, jsonify, request
 
 from .contracts import (
+    ALLOWED_FILENAMES,
     DEFAULT_DB_PATH,
     DEFAULT_MODEL_DIR,
     DEFAULT_MODEL_ID,
     DEFAULT_OUTPUT_ROOT,
+    DEFAULT_SAMPLE,
     DEFAULT_TOOL_CACHE_DIR,
+    FILE_CONTENT_TYPES,
     REPO_ROOT,
     error_status,
     validation_errors,
@@ -43,6 +47,7 @@ def create_app(config: Optional[Dict[str, Any]] = None) -> Flask:
             "MODEL_DIR": str(DEFAULT_MODEL_DIR),
             "TOOL_CACHE_DIR": str(DEFAULT_TOOL_CACHE_DIR),
             "SAMPLE_REGISTRY": None,
+            "LLM_ADAPTER": None,
             "START_WORKER": True,
         }
     )
@@ -58,6 +63,7 @@ def create_app(config: Optional[Dict[str, Any]] = None) -> Flask:
         output_root=Path(app.config["OUTPUT_ROOT"]),
         tool_cache_dir=Path(app.config["TOOL_CACHE_DIR"]),
         sample_registry=app.config.get("SAMPLE_REGISTRY"),
+        llm_adapter=app.config.get("LLM_ADAPTER"),
     )
     worker = TaskWorker(store=store, tools=tools, repo_root=REPO_ROOT)
     app.task_store = store
@@ -78,6 +84,31 @@ def create_app(config: Optional[Dict[str, Any]] = None) -> Flask:
         request_id = getattr(g, "request_id", None) or make_request_id()
         payload["request_id"] = request_id
         return jsonify(payload), int(status if status is not None else error_status(code))
+
+    def load_snapshot(task: Dict[str, Any]) -> Dict[str, Any]:
+        result = task.get("result")
+        if isinstance(result, dict) and result:
+            return result
+        output_dir = tools.resolve_path(task["output_dir"])
+        snapshot_path = output_dir / "task.json"
+        if snapshot_path.exists():
+            try:
+                return json.loads(snapshot_path.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        raise ToolError("INTERNAL_ERROR", "任务结果快照缺失", details={"task_id": task["task_id"]})
+
+    def require_succeeded_task(task_id: str) -> Dict[str, Any]:
+        task = store.get_task(task_id)
+        if task is None:
+            raise ToolError("TASK_NOT_FOUND", "任务不存在", details={"task_id": task_id})
+        if task["status"] != "succeeded":
+            raise ToolError(
+                "TASK_NOT_READY",
+                "任务尚未成功，结果不可读取",
+                details={"task_id": task_id, "status": task["status"]},
+            )
+        return task
 
     @app.before_request
     def _assign_request_id():
@@ -172,5 +203,104 @@ def create_app(config: Optional[Dict[str, Any]] = None) -> Flask:
             "links": task_links(task["task_id"]),
         }
         return jsonify(response_payload), 200
+
+    @app.route("/api/v1/tasks/<task_id>/segmentation", methods=["GET"])
+    def get_segmentation(task_id: str):
+        task = require_succeeded_task(task_id)
+        snapshot = load_snapshot(task)
+        seg = snapshot.get("segmentation") or {}
+        required = {
+            "mask_format", "mask_width", "mask_height", "crs", "pixel_size_m",
+            "classes", "ignore_class", "pixel_counts",
+        }
+        if not required.issubset(seg.keys()):
+            raise ToolError("INTERNAL_ERROR", "分割结果元数据缺失", details={"task_id": task_id})
+        payload = {
+            "task_id": task_id,
+            "image_id": snapshot.get("image_id") or DEFAULT_SAMPLE["image_id"],
+            "model_id": snapshot.get("model_id") or task["model_id"],
+            "mask_format": seg["mask_format"],
+            "mask_width": int(seg["mask_width"]),
+            "mask_height": int(seg["mask_height"]),
+            "crs": seg["crs"],
+            "pixel_size_m": seg["pixel_size_m"],
+            "classes": seg["classes"],
+            "ignore_class": seg["ignore_class"],
+            "pixel_counts": seg["pixel_counts"],
+            "mask_url": "/api/v1/tasks/%s/files/segmentation_mask.png" % task_id,
+            "download_url": "/api/v1/tasks/%s/files/segmentation_mask.png?download=1" % task_id,
+        }
+        return jsonify(payload), 200
+
+    @app.route("/api/v1/tasks/<task_id>/area", methods=["GET"])
+    def get_area(task_id: str):
+        task = require_succeeded_task(task_id)
+        snapshot = load_snapshot(task)
+        area = (snapshot.get("area") or {}).get("area_result")
+        if not isinstance(area, dict):
+            raise ToolError("INTERNAL_ERROR", "面积结果缺失", details={"task_id": task_id})
+        payload = {
+            "task_id": task_id,
+            "unit": area["unit"],
+            "pixel_size_m": area["pixel_size_m"],
+            "pixel_area_m2": area["pixel_area_m2"],
+            "valid_pixels": area["valid_pixels"],
+            "ignore_pixels": area["ignore_pixels"],
+            "valid_area_km2": area["valid_area_km2"],
+            "ignore_area_km2": area["ignore_area_km2"],
+            "classes": area["classes"],
+            "csv_url": "/api/v1/tasks/%s/files/area_table.csv" % task_id,
+            "generated_at": snapshot.get("completed_at") or task["updated_at"],
+        }
+        return jsonify(payload), 200
+
+    @app.route("/api/v1/tasks/<task_id>/report", methods=["GET"])
+    def get_report(task_id: str):
+        task = require_succeeded_task(task_id)
+        snapshot = load_snapshot(task)
+        report_info = snapshot.get("report") or {}
+        report_path_value = report_info.get("report_path")
+        if not report_path_value:
+            raise ToolError("INTERNAL_ERROR", "报告结果缺失", details={"task_id": task_id})
+        report_path = tools.resolve_path(report_path_value)
+        if not report_path.exists():
+            raise ToolError("INTERNAL_ERROR", "报告文件缺失", details={"filename": "report.md"})
+        content = report_path.read_text(encoding="utf-8")
+        payload = {
+            "task_id": task_id,
+            "format": report_info.get("format", "markdown"),
+            "generation_mode": report_info.get("generation_mode", "template"),
+            "content": content,
+            "download_url": "/api/v1/tasks/%s/files/report.md" % task_id,
+        }
+        return jsonify(payload), 200
+
+    @app.route("/api/v1/tasks/<task_id>/files/<path:filename>", methods=["GET"])
+    def download_file(task_id: str, filename: str):
+        if filename not in ALLOWED_FILENAMES:
+            return error_response("INVALID_REQUEST", "不支持的文件名", details={"filename": filename})
+        task = require_succeeded_task(task_id)
+        output_dir = tools.resolve_path(task["output_dir"]).resolve()
+        file_path = (output_dir / filename).resolve()
+        if output_dir not in file_path.parents:
+            return error_response("INVALID_REQUEST", "非法文件路径", details={"filename": filename})
+        if not file_path.exists() or not file_path.is_file():
+            raise ToolError("FILE_NOT_FOUND", "结果文件不存在", details={"filename": filename})
+        data = file_path.read_bytes()
+        response = Response(data, content_type=FILE_CONTENT_TYPES.get(filename, "application/octet-stream"))
+        disposition = "attachment" if request.args.get("download") == "1" else "inline"
+        response.headers["Content-Disposition"] = '%s; filename="%s"' % (disposition, filename)
+        return response
+
+    @app.route("/api/v1/knowledge/query", methods=["POST"])
+    def knowledge_query():
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return error_response("INVALID_REQUEST", "请求体必须是 JSON 对象", details={"field": "body"})
+        schema_errors = validation_errors("knowledge_query_request.schema.json", payload)
+        if schema_errors:
+            return error_response("INVALID_REQUEST", "请求参数校验失败", details={"errors": schema_errors})
+        tools.knowledge_query(payload["query"], payload.get("top_k", 3))
+        return error_response("KG_NOT_ENABLED", "Knowledge graph is reserved for a later MVP version")
 
     return app

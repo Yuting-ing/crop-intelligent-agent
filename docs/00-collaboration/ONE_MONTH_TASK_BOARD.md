@@ -41,12 +41,12 @@
 
 > M3 按 [阶段三执行方案](./STAGE3_EXECUTION_PLAN.md) 执行；完整知识图谱与检索增强不纳入 M3，知识图谱查询接口仅返回 `501 KG_NOT_ENABLED`。
 >
-> M3 步骤 1（契约）和步骤 2（工具集 v0.1）+ M3-01（SQLite/Worker/基础 API）已完成；下一步 M3-02（结果/文件端点、DeepSeek/Mock 适配与报告）和 M3-03。
+> M3 步骤 1～5 已完成（契约、工具集、SQLite/Worker、结果/文件端点、DeepSeek/Mock 与报告一致性）；M3-01、M3-02 已完成；下一步 M3-03 端到端测试、20 条指令集与错误码/重试验证。
 
 | 任务 | 交付物/验收 | 负责人 | 截止时间 | 状态 |
 |---|---|---|---|---|
 | M3-01 实现 Flask API、SQLite 任务库和单进程 Worker | 工具集 v0.1 + `/health`、`/samples`、`/tasks`、状态轮询已完成；固定 DAG/日志/错误处理通过测试；[M3-01 记录](../10-reviews/M3_01_TOOLSET_API_WORKER_RECORD.md) | @Yuting-ing | 2026-12-30 | 已完成 |
-| M3-02 接入分类、面积、报告和 DeepSeek/Mock 适配 | 分割→面积接口、报告模板、Mock 兜底 | @Yuting-ing | 2027-01-01 | 待办 |
+| M3-02 接入分类、面积、报告和 DeepSeek/Mock 适配 | 全部 9 个冻结端点、DeepSeek/Mock 适配、缺参追问、报告一致性和 Mock 降级已完成；47 项测试通过；[M3-02 记录](../10-reviews/M3_02_RESULTS_LLM_ADAPTER_RECORD.md) | @Yuting-ing | 2027-01-01 | 已完成 |
 | M3-03 完成 API 端到端测试与错误码/重试验证 | 成功/失败/Mock 三条路径均可验证 | @Yuting-ing | 2027-01-03 | 待办 |
 
 ## M4 可演示系统完成（2027-01-04 ～ 01-10）

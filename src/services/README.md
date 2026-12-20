@@ -1,30 +1,34 @@
-# M3 服务与工具集（M3-01）
+# M3 服务与工具集（M3-01 + M3-02）
 
-本目录实现阶段三步骤 2 的工具集 v0.1 和 M3-01 的 Flask API、SQLite 任务库、单进程 Worker。
+本目录实现阶段三的工具集 v0.1、Flask API、SQLite 任务库、单进程 Worker 和 DeepSeek/Mock 报告适配。
 
 ## 模块
 
 | 文件 | 作用 |
 |---|---|
-| `contracts.py` | 读取冻结的 `m3-v1.0` JSON 契约/JSON Schema，提供请求校验和错误码状态映射 |
+| `contracts.py` | 读取冻结 `m3-v1.0` JSON 契约/Schema，提供请求校验、错误码状态和文件下载白名单 |
 | `errors.py` | 统一 `ToolError`，保存错误码、HTTP 状态和 details |
 | `time_utils.py` | 任务 ID、请求 ID 和 UTC/北京时间辅助函数 |
-| `tools.py` | 工具集 v0.1：`load_sample`、`segment_crops`、`calculate_area`、`generate_report`（模板）、`knowledge_query`（501 占位） |
-| `task_store.py` | SQLite 任务状态、进度、错误和结果引用存储 |
-| `worker.py` | 单进程后台 Worker，按固定 DAG 执行任务并写 `task.log.jsonl`、`task.json` |
-| `api.py` | Flask 应用工厂和 M3-01 API 端点 |
+| `tools.py` | 工具集：`load_sample`、`segment_crops`、`calculate_area`、`generate_report`（template/mock/llm）、`knowledge_query`（501） |
+| `task_store.py` | SQLite 任务状态、进度、错误和结果快照存储 |
+| `worker.py` | 单进程 Worker、固定 DAG、`task.log.jsonl`、`task.json`、失败保留 |
+| `api.py` | 全部冻结 API 端点（M3-01 + M3-02） |
+| `../llm/adapter.py` | DeepSeek/Mock 适配器、自然语言规划、缺参追问、重试/降级和报告一致性 |
 | `../../app.py` | 本地启动入口，监听 `127.0.0.1:8000` |
 
-## M3-01 已实现端点
+## 冻结端点（9 个）
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/api/v1/health` | 服务、模型就绪和 Mock 状态 |
+| GET | `/api/v1/health` | 服务、模型就绪、Mock 和 LLM 配置状态 |
 | GET | `/api/v1/samples` | 返回 1 个固定 1024×1024 演示样本 |
-| POST | `/api/v1/tasks` | 校验请求、创建 SQLite 任务并入队 Worker |
+| POST | `/api/v1/tasks` | 校验请求、创建任务并入队 |
 | GET | `/api/v1/tasks/{task_id}` | 查询状态、进度、当前步骤和错误 |
-
-剩余冻结端点（`/segmentation`、`/area`、`/report`、`/files`、`/knowledge/query`）和 DeepSeek/Mock 适配按阶段三后续步骤实现。
+| GET | `/api/v1/tasks/{task_id}/segmentation` | 分割元数据、像元计数和掩膜 URL |
+| GET | `/api/v1/tasks/{task_id}/area` | 面积结果和 CSV URL |
+| GET | `/api/v1/tasks/{task_id}/report` | Markdown 报告、生成模式和下载 URL |
+| GET | `/api/v1/tasks/{task_id}/files/{filename}` | 白名单文件下载，`?download=1` 强制附件 |
+| POST | `/api/v1/knowledge/query` | MVP 固定返回 `501 KG_NOT_ENABLED` |
 
 ## 固定 DAG
 
@@ -33,31 +37,28 @@ validate_input -> load_sample -> segment_crops -> calculate_area -> generate_rep
 ```
 
 - 单进程 Worker，最大并发 1；
-- 每个步骤更新 SQLite 的 `progress/current_step/message/updated_at`；
-- 失败时保留已完成输出，写入统一 `error` 和 `task.log.jsonl`；
-- `generate_report` 在 M3-01 使用确定性模板（`generation_mode=template`），后续步骤接入 DeepSeek/Mock。
+- 失败时保留已完成输出，写入统一 error 和 `task.log.jsonl`；
+- 报告生成：`use_llm_report=false` → `template`；`llm_mode=mock` 或 LLM 不可用/输出不合格 → `mock`；LLM 有效输出 → `llm`；
+- 报告面积表由 `area_result.json` 确定性生成，并逐行校验一致性；
+- 缺少区域/日期/样本时由 LLM 适配器返回追问，不新建聊天端点。
 
 ## 运行
-
-在仓库根目录启动：
 
 ```powershell
 python -X utf8 app.py
 ```
 
-默认地址：`http://127.0.0.1:8000`，数据库：`outputs/runtime/tasks.db`，任务结果：`outputs/runs/<task_id>/`。
+默认地址：`http://127.0.0.1:8000`；SQLite：`outputs/runtime/tasks.db`；任务结果：`outputs/runs/<task_id>/`。
 
-> 运行任务需要本地已经存在 1024 演示样本（`data/samples/pilot/source/shihezi_20260711_T45TVK_r8c2_1024.npz`）和 `models/rf/v1_20261218/` 模型文件；二者均被 `.gitignore` 忽略。
+运行真实任务需要本地存在 1024 演示样本和 `models/rf/v1_20261218/` 模型（均被 `.gitignore` 忽略）。DeepSeek 密钥从环境变量或 `.env` 读取；未配置时报告自动使用 Mock。
 
 ## 测试
 
 ```powershell
 python -X utf8 -m unittest tests.test_m3_01_tools_api_worker -v
+python -X utf8 -m unittest tests.test_m3_02_llm_adapter -v
+python -X utf8 -m unittest tests.test_m3_02_api_results -v
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-测试使用临时 SQLite、小型合成样本和小型随机森林 fixture，不依赖本地 157MB 模型和真实数据。
-
-## 依赖说明
-
-M3 服务使用 Flask、jsonschema、NumPy、Pillow、scikit-learn、joblib；`jsonschema` 用于按冻结的 `m3-v1.0` JSON Schema 校验 API 请求。
+测试使用临时 SQLite、小型合成样本、小型随机森林和 fake LLM client，不需要网络或 157MB 本地模型。`jsonschema` 用于冻结契约校验，`requests` 用于 DeepSeek HTTP 调用。

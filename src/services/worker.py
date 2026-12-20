@@ -178,6 +178,7 @@ class TaskWorker:
             current_step, progress = "load_sample", 30
             self._set_step(task_id, output_dir, current_step, progress, "正在读取样本与特征")
             sample_info = self.tools.load_sample(sample_id)
+            sample_meta = self.tools.sample_metadata(sample_id)
             self._append_log(
                 output_dir, task_id, "step_completed", current_step, progress, "样本读取完成",
                 extra={"width": sample_info["width"], "height": sample_info["height"]},
@@ -235,6 +236,8 @@ class TaskWorker:
                 "task_id": task_id,
                 "sample_id": sample_id,
                 "model_id": model_id,
+                "image_id": sample_meta.get("image_id", ""),
+                "acquire_date": sample_meta.get("acquire_date", ""),
                 "status": "succeeded",
                 "progress": 100,
                 "current_step": "completed",

@@ -23,6 +23,8 @@ from .contracts import (
     SAMPLE_REGISTRY,
 )
 from .errors import ToolError
+from ..llm.adapter import LLMAdapter
+from ..llm.reporting import build_area_table_lines
 
 _MODELS_DIR = REPO_ROOT / "src" / "models"
 _AREA_DIR = REPO_ROOT / "src" / "area"
@@ -53,6 +55,56 @@ LIMITATIONS_TEXT = (
 )
 
 
+def _render_report_markdown(
+    task_id: str,
+    sample_id: str,
+    model_id: str,
+    sample_entry: Dict[str, Any],
+    area_result: Dict[str, Any],
+    summary: str,
+    key_points: Any,
+    generation_mode: str,
+) -> str:
+    lines = [
+        "# 农作物智能体分析报告",
+        "",
+        "| 项目 | 内容 |",
+        "|---|---|",
+        "| 任务 ID | `%s` |" % task_id,
+        "| 样本 | `%s` |" % sample_id,
+        "| 影像 | `%s`，%s |" % (sample_entry.get("image_id", "unknown"), sample_entry.get("acquire_date", "unknown")),
+        "| 模型 | `%s` |" % model_id,
+        "| 生成模式 | %s |" % generation_mode,
+        "",
+        "## 摘要",
+        "",
+        str(summary),
+        "",
+        "### 要点",
+        "",
+    ]
+    for point in key_points or []:
+        lines.append("- %s" % point)
+    lines.extend(["", "## 面积统计", ""])
+    lines.extend(build_area_table_lines(area_result))
+    lines.extend(
+        [
+            "",
+            "## 已知限制",
+            "",
+            LIMITATIONS_TEXT,
+            "",
+            "## 数据来源",
+            "",
+            "- 分类掩膜：`segmentation_mask.png`",
+            "- 面积结果：`area_result.json`、`area_table.csv`",
+            "- 面积工具：M2-04 `src/area/area_calculator.py`",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
 class Toolset:
     """Implements the frozen m3-v1.0 tool contracts."""
 
@@ -65,6 +117,7 @@ class Toolset:
         tool_cache_dir: Optional[Path] = None,
         sample_registry: Optional[Dict[str, Dict[str, Any]]] = None,
         env: Optional[Dict[str, str]] = None,
+        llm_adapter: Optional[LLMAdapter] = None,
     ):
         self.repo_root = Path(repo_root or REPO_ROOT).resolve()
         self.model_id = str(model_id or DEFAULT_MODEL_ID)
@@ -73,6 +126,7 @@ class Toolset:
         self.tool_cache_dir = Path(tool_cache_dir) if tool_cache_dir is not None else DEFAULT_TOOL_CACHE_DIR
         self.sample_registry = sample_registry if sample_registry is not None else SAMPLE_REGISTRY
         self.env = env if env is not None else os.environ
+        self.llm_adapter = llm_adapter if llm_adapter is not None else LLMAdapter(env=self.env)
         self._model_bundle: Optional[Dict[str, Any]] = None
 
     # ---------- path and metadata helpers ----------
@@ -92,6 +146,22 @@ class Toolset:
         if entry is None:
             raise ToolError("SAMPLE_NOT_FOUND", "未知样本 ID: %s" % sample_id, details={"sample_id": sample_id})
         return entry
+
+    def sample_metadata(self, sample_id: str) -> Dict[str, Any]:
+        entry = self._sample_entry(sample_id)
+        if sample_id == DEFAULT_SAMPLE["sample_id"]:
+            return copy.deepcopy(DEFAULT_SAMPLE)
+        return {
+            "sample_id": sample_id,
+            "title": entry.get("title", sample_id),
+            "region": entry.get("region", ""),
+            "image_id": entry.get("image_id", ""),
+            "acquire_date": entry.get("acquire_date", ""),
+            "crs": entry.get("crs", ""),
+            "pixel_size_m": float(entry.get("pixel_size_m", 0.0) or 0.0),
+            "width": int(entry.get("width", 0) or 0),
+            "height": int(entry.get("height", 0) or 0),
+        }
 
     def _model_dir_path(self) -> Path:
         return self.resolve_path(self.model_dir)
@@ -134,7 +204,7 @@ class Toolset:
             "model_id": self.model_id,
             "model_ready": bool(ready),
             "mock_mode_available": True,
-            "llm_configured": bool(self.env.get("LLM_API_KEY")),
+            "llm_configured": bool(self.llm_adapter.is_configured()),
         }
 
     def samples_payload(self) -> Dict[str, Any]:
@@ -300,49 +370,46 @@ class Toolset:
             entry = self._sample_entry(sample_id)
         except ToolError as exc:
             raise ToolError("REPORT_GENERATION_FAILED", exc.message)
-        lines = [
-            "# 农作物智能体分析报告（M3-01 模板）",
-            "",
-            "| 项目 | 内容 |",
-            "|---|---|",
-            "| 任务 ID | `%s` |" % task_id,
-            "| 样本 | `%s` |" % sample_id,
-            "| 影像 | `%s`，%s |" % (entry.get("image_id", "unknown"), entry.get("acquire_date", "unknown")),
-            "| 模型 | `%s` |" % model_id,
-            "| 生成模式 | template |",
-            "",
-            "> 本报告由 M3-01 `generate_report` 模板生成；DeepSeek/Mock 适配将在后续步骤接入。报告中所有面积数字直接来自 `area_result.json`，未由大模型重新计算。",
-            "",
-            "## 面积统计",
-            "",
-            "| 类别 | 像元数 | 面积（km²） | 有效像元占比 |",
-            "|---|---:|---:|---:|",
-        ]
-        for item in area.get("classes", []):
-            lines.append(
-                "| %s | %s | %.4f | %.4f%% |"
-                % (item["name"], format(int(item["pixels"]), ","), float(item["area_km2"]), float(item["ratio_percent"]))
+
+        try:
+            bundle = self.llm_adapter.generate_report_bundle(
+                area, use_llm_report=bool(use_llm_report), llm_mode=llm_mode
             )
-        lines.extend(
-            [
-                "| 有效合计 | %s | %.4f | 100.0000%% |"
-                % (format(int(area["valid_pixels"]), ","), float(area["valid_area_km2"])),
-                "| 忽略/不确定 | %s | %.4f | - |"
-                % (format(int(area["ignore_pixels"]), ","), float(area["ignore_area_km2"])),
-                "",
-                "## 已知限制",
-                "",
-                LIMITATIONS_TEXT,
-                "",
-                "## 数据来源",
-                "",
-                "- 分类掩膜：`segmentation_mask.png`",
-                "- 面积结果：`area_result.json`、`area_table.csv`",
-                "- 面积工具：M2-04 `src/area/area_calculator.py`",
-                "",
-            ]
+        except Exception:
+            try:
+                bundle = self.llm_adapter.generate_report_bundle(
+                    area, use_llm_report=False, llm_mode="mock"
+                )
+            except Exception as fallback_exc:
+                raise ToolError("REPORT_GENERATION_FAILED", "报告生成失败: %s" % fallback_exc)
+        summary = str(bundle.get("summary", ""))
+        key_points = [str(point) for point in bundle.get("key_points", [])]
+        generation_mode = str(bundle.get("generation_mode", "template"))
+        content = _render_report_markdown(
+            task_id, sample_id, model_id, entry, area, summary, key_points, generation_mode
         )
-        content = "\n".join(lines)
+        consistency = self.llm_adapter.report_consistency(content, area)
+        if not consistency.get("consistent"):
+            try:
+                fallback = self.llm_adapter.generate_report_bundle(
+                    area, use_llm_report=False, llm_mode="mock"
+                )
+            except Exception as fallback_exc:
+                raise ToolError("REPORT_GENERATION_FAILED", "报告降级生成失败: %s" % fallback_exc)
+            summary = str(fallback.get("summary", ""))
+            key_points = [str(point) for point in fallback.get("key_points", [])]
+            generation_mode = str(fallback.get("generation_mode", "template"))
+            content = _render_report_markdown(
+                task_id, sample_id, model_id, entry, area, summary, key_points, generation_mode
+            )
+            consistency = self.llm_adapter.report_consistency(content, area)
+            if not consistency.get("consistent"):
+                raise ToolError(
+                    "REPORT_GENERATION_FAILED",
+                    "报告数字与面积结果不一致",
+                    details={"mismatches": consistency.get("mismatches", [])},
+                )
+
         output_dir = self.resolve_path(self.output_root) / task_id
         report_path = output_dir / "report.md"
         try:
@@ -354,7 +421,7 @@ class Toolset:
         return {
             "report_path": self.display_path(report_path),
             "format": "markdown",
-            "generation_mode": "template",
+            "generation_mode": generation_mode,
             "content": content,
         }
 

@@ -33,6 +33,10 @@ DEFAULT_DB_PATH = REPO_ROOT / "outputs" / "runtime" / "tasks.db"
 DEFAULT_OUTPUT_ROOT = REPO_ROOT / "outputs" / "runs"
 DEFAULT_TOOL_CACHE_DIR = REPO_ROOT / "outputs" / "tool_cache"
 
+_DOWNLOAD_ENDPOINT = next(item for item in API_CONTRACT["endpoints"] if item["id"] == "download_file")
+ALLOWED_FILENAMES = tuple(_DOWNLOAD_ENDPOINT["allowed_filenames"])
+FILE_CONTENT_TYPES = dict(_DOWNLOAD_ENDPOINT["response_content_types"])
+
 CLASSES = [
     {"id": 0, "name": "其他/背景", "color": "#bdbdbd"},
     {"id": 1, "name": "棉花", "color": "#f4d03f"},
