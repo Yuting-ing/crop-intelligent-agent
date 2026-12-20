@@ -30,7 +30,7 @@
 | M2-03 训练随机森林基线并保存模型/配置/推理脚本 | `rf_v1_20261218` 已训练并保存（本地）；val mIoU 0.4075、test mIoU 0.4226，推理 p95 0.2118s；[实验记录](../../experiments/20261218-rf-baseline/README.md)；推断标签指标仅用于流程验证 | @Yuting-ing | 2026-12-25 | 已完成 |
 | M2-04 实现面积计算工具及单元测试 | 掩膜→面积 JSON/CSV；纯面积误差 0%（目标 <1%）；17 项测试通过；[实现记录](../04-interfaces/M2_04_AREA_CALCULATOR_RECORD.md) | @Yuting-ing | 2026-12-26 | 已完成 |
 | M2-05 固定测试集评估并完成 M2 基线报告 | 固定测试集 p04/p14 复评完成（mIoU 0.4226、推理 p95 0.2009s）；精度目标未达成，偏差已记录；[M2 基线报告](../10-reviews/M2_BASELINE_REPORT.md) | @Yuting-ing | 2026-12-27 | 已完成 |
-| M2-06 掩膜可视化 + CLI/Notebook 端到端演示 + 局限记录 | 单测试瓦片输出掩膜、图例、面积表；记录局限性 | @Yuting-ing | 2026-12-27 | 待办 |
+| M2-06 掩膜可视化 + CLI/Notebook 端到端演示 + 局限记录 | p04 端到端生成掩膜、图例、面积 JSON/CSV、可视化图和报告；CLI/Notebook 已验证；23 项测试通过；[M2-06 记录](../10-reviews/M2_06_END_TO_END_DEMO_RECORD.md) | @Yuting-ing | 2026-12-27 | 已完成 |
 
 > 知识图谱模式初稿、100 条知识事实和查询原型在简易网页 MVP 中暂缓到后续复杂版本，不纳入 M2。
 
