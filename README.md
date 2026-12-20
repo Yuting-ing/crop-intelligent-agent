@@ -17,8 +17,8 @@
 | M2 离线核心流程跑通 | ✅ 已完成 | 随机森林基线、面积工具、固定测试集评估；精度目标未达标，已登记偏差 |
 | M3 API 端到端流程跑通 | ✅ 已完成 | 9 个冻结端点、SQLite、单进程 Worker、DeepSeek/Mock 适配、20 条智能体指令 |
 | M4 可演示系统 | ✅ 已完成 | 页面、结果/报告展示、一键本地启动、浏览器端到端联调 |
-| M5 达到 MVP 验收标准 | ✅ M5-01～M5-03 已完成 | 指标与性能实测、template/Mock 各 10 次连续稳定性、文档收口；下一步 M5 评审与 M6 交接 |
-| M6 项目交付 | ⏳ 待开始 | 版本冻结、演示彩排与最终交付 |
+| M5 达到 MVP 验收标准 | ✅ M5 评审通过 | M5-01～M5-03 完成；流程演示 MVP 工程与文档验收通过；模型精度偏差保留；已交接 M6 |
+| M6 项目交付 | 🔄 进行中 | 已接收 M5 交接；下一步 M6-01 冻结交付版本并创建 Release |
 
 当前自动化与实测摘要：
 
@@ -34,7 +34,7 @@
 | 连续稳定性 | template **10/10**、Mock **10/10**；20 个唯一任务 ID，0 外部请求，0 JS 异常 |
 | 新用户视角自测 | 3/3 通过（开发者按新用户视角自测） |
 
-详细证据：[M5-01 验收指标与性能测试报告](./docs/10-reviews/M5_01_ACCEPTANCE_METRICS_REPORT.md)、[M5-02 离线 Mock 稳定性与缺陷记录](./docs/10-reviews/M5_02_STABILITY_AND_DEFECT_RECORD.md)、[M5-03 README 与限制说明记录](./docs/10-reviews/M5_03_README_AND_LIMITATIONS_RECORD.md)。
+详细证据：[M5-01 验收指标与性能测试报告](./docs/10-reviews/M5_01_ACCEPTANCE_METRICS_REPORT.md)、[M5-02 离线 Mock 稳定性与缺陷记录](./docs/10-reviews/M5_02_STABILITY_AND_DEFECT_RECORD.md)、[M5-03 README 与限制说明记录](./docs/10-reviews/M5_03_README_AND_LIMITATIONS_RECORD.md)、[M5 评审记录](./docs/10-reviews/M5_REVIEW_RECORD.md)、[M6 交接清单](./docs/10-reviews/M6_HANDOFF_CHECKLIST.md)。
 
 ## 快速启动
 
@@ -206,6 +206,8 @@ node --check static/js/app.js
 - [M5-01 验收指标与性能测试报告](./docs/10-reviews/M5_01_ACCEPTANCE_METRICS_REPORT.md)
 - [M5-02 离线 Mock 稳定性与缺陷记录](./docs/10-reviews/M5_02_STABILITY_AND_DEFECT_RECORD.md)
 - [M5-03 README 与限制说明记录](./docs/10-reviews/M5_03_README_AND_LIMITATIONS_RECORD.md)
+- [M5 评审记录](./docs/10-reviews/M5_REVIEW_RECORD.md)
+- [M6 交接清单](./docs/10-reviews/M6_HANDOFF_CHECKLIST.md)
 
 ### API 与接口
 
@@ -231,6 +233,8 @@ node --check static/js/app.js
 - [M3 评审与 M4 交接记录](./docs/10-reviews/M3_REVIEW_RECORD.md)
 - [M4 评审与 M5 交接记录](./docs/10-reviews/M4_REVIEW_RECORD.md)
 - [M5 交接清单](./docs/10-reviews/M5_HANDOFF_CHECKLIST.md)
+- [M5 评审与 M6 交接记录](./docs/10-reviews/M5_REVIEW_RECORD.md)
+- [M6 交接清单](./docs/10-reviews/M6_HANDOFF_CHECKLIST.md)
 - [M3-03 验收报告](./docs/10-reviews/M3_03_ACCEPTANCE_REPORT.md)
 
 ### 协作与项目计划
