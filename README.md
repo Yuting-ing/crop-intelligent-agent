@@ -6,7 +6,7 @@
 
 - **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 已完成评审并交接；M3 API 端到端流程已评审通过；M4 可演示系统已评审通过；M5 达到 MVP 验收标准进行中
 - **当前里程碑**：M5 达到 MVP 验收标准（进行中）
-- **当前重点**：M5-01 验收指标与性能测试已完成：本地 1024×1024 处理 p95 3.2150s、Mock 端到端 p95 3.6105s、页面首屏 p95 119.32ms、UX 自测 3/3；模型精度偏差保留；下一步 M5-02 修复缺陷并验证离线 Mock 稳定性。
+- **当前重点**：M5-02 稳定性验证已完成：template 连续 10/10、Mock 离线连续 10/10，20 个唯一任务 ID，0 个外部网络请求、0 个 JS 异常；未发现阻断性缺陷；下一步 M5-03 完成 README、启动说明和限制说明。
 - **团队状态**：当前默认负责人为 `@Yuting-ing`；成员后续加入后按模块调整，并同步更新本文件、`CODEOWNERS` 和仓库权限。
 
 ## 协作入口
@@ -32,6 +32,7 @@
 - [M4 评审与 M5 交接记录](./docs/10-reviews/M4_REVIEW_RECORD.md)
 - [M5 交接清单](./docs/10-reviews/M5_HANDOFF_CHECKLIST.md)
 - [M5-01 验收指标与性能测试报告](./docs/10-reviews/M5_01_ACCEPTANCE_METRICS_REPORT.md)
+- [M5-02 离线 Mock 稳定性与缺陷记录](./docs/10-reviews/M5_02_STABILITY_AND_DEFECT_RECORD.md)
 - [ADR-0001：样本预览静态资源路由](./docs/06-decisions/ADR-0001-m4-sample-preview-asset-route.md)
 - [M2-01 试标瓦片与特征产出](./docs/02-data/M2_TILE_PREPARATION.md)
 - [M2-03 随机森林基线实验记录](./experiments/20261218-rf-baseline/README.md)
