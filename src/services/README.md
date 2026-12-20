@@ -30,6 +30,15 @@
 | GET | `/api/v1/tasks/{task_id}/files/{filename}` | 白名单文件下载，`?download=1` 强制附件 |
 | POST | `/api/v1/knowledge/query` | MVP 固定返回 `501 KG_NOT_ENABLED` |
 
+## 前端展示路由（M4-01）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/` | 托管 `templates/index.html`：样本选择、RGB/NDVI 预览、任务提交和状态轮询 |
+| GET | `/assets/sample-previews/<sample_id>/<rgb\|ndvi>` | 按样本注册表白名单只读返回本地 RGB/NDVI PNG；位于 `/api/v1` 之外，见 ADR-0001 |
+
+> 以上为展示层静态资源路由，不改变冻结的 `/api/v1` 业务 API 契约。
+
 ## 固定 DAG
 
 ```text
