@@ -4,9 +4,9 @@
 
 ## 当前阶段
 
-- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），阶段二 M2 离线核心流程已完成核心交付，待 M2 评审与 M3 交接
-- **当前里程碑**：M2 离线核心流程跑通（M2-01～M2-06 已完成，待 M2 评审）
-- **当前重点**：M2-01～M2-06 已完成；`rf_v1` 固定测试集 mIoU 0.4226（精度目标未达成，偏差已记录）；单测试瓦片端到端 CLI/Notebook 演示、掩膜可视化、面积表和局限记录已完成；下一步 M2 评审与交接 M3 API。
+- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 离线核心流程已通过流程评审并完成 M3 交接；阶段三 M3 API 待开始
+- **当前里程碑**：M2 离线核心流程跑通（已评审；精度偏差已登记）
+- **当前重点**：M2 评审与 M3 交接已完成；阶段三执行方案及根目录 PDF 已生成；下一步按 M3-01 实现 Flask API、SQLite 任务库和单进程 Worker。
 - **团队状态**：当前默认负责人为 `@Yuting-ing`；成员后续加入后按模块调整，并同步更新本文件、`CODEOWNERS` 和仓库权限。
 
 ## 协作入口
@@ -15,6 +15,9 @@
 - [任务看板](./docs/00-collaboration/TASK_BOARD.md)
 - [一个月任务看板（M1～M6）](./docs/00-collaboration/ONE_MONTH_TASK_BOARD.md)
 - [阶段二执行方案（MVP 精简版）](./docs/00-collaboration/STAGE2_EXECUTION_PLAN.md)
+- [阶段三执行方案（MVP 精简版）](./docs/00-collaboration/STAGE3_EXECUTION_PLAN.md)
+- [M2 评审记录](./docs/10-reviews/M2_REVIEW_RECORD.md)
+- [M3 API 交接清单](./docs/10-reviews/M3_HANDOFF_CHECKLIST.md)
 - [M2-01 试标瓦片与特征产出](./docs/02-data/M2_TILE_PREPARATION.md)
 - [M2-03 随机森林基线实验记录](./experiments/20261218-rf-baseline/README.md)
 - [M2-04 面积计算工具记录](./docs/04-interfaces/M2_04_AREA_CALCULATOR_RECORD.md)
@@ -64,6 +67,7 @@
 - [农作物智能体项目核心知识与分阶段规划.pdf](<./农作物智能体项目核心知识与分阶段规划.pdf>)
 - [阶段一 需求确认与技术方案冻结（推进顺序与执行建议）.pdf](<./阶段一 需求确认与技术方案冻结（推进顺序与执行建议）.pdf>)
 - [阶段二：数据、分割算法和知识图谱基础建设（MVP 精简版）.pdf](<./阶段二：数据、分割算法和知识图谱基础建设（MVP 精简版）.pdf>)
+- [阶段三 工具集、调度程序与后端接口（推进顺序与执行建议）.pdf](<./阶段三 工具集、调度程序与后端接口（推进顺序与执行建议）.pdf>)
 
 ## 数据与安全约束
 
