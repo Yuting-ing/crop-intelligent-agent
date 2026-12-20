@@ -226,7 +226,7 @@
 - 数据/模型不进 Git，部署时使用本地已有的 `data/` 和 `models/`；
 - 现场演示：先打开默认样本并运行本地分类/面积/模板报告；DeepSeek 可用时显示 LLM 报告，否则自动 Mock；
 - 可选后续：迁移到校内服务器或云服务器时，保持同样 API，只改 `host/port` 和环境变量；`app.py` 支持 `CROP_AGENT_HOST`/`CROP_AGENT_PORT` 覆盖；
-- 详细操作与现场演示步骤见 [本地部署与演示操作指南](./LOCAL_DEPLOYMENT_AND_DEMO_GUIDE.md)。
+- 详细操作与现场演示步骤见 [本地部署与演示操作指南](./LOCAL_DEPLOYMENT_AND_DEMO_GUIDE.md)；模型精度偏差、范围限制和对外表述边界见 [限制与已知问题](../01-requirements/LIMITATIONS_AND_KNOWN_ISSUES.md)。
 - 备份策略：小型试标掩膜和 manifest 纳入 Git；原始/处理后数据、模型和 outputs/runs/ 保存在本地，并定期备份到外置硬盘或网盘；API Key 只保存在本机环境变量或 .env，备份负责人为 @Yuting-ing。
 
 ## 8. 目录结构
@@ -265,3 +265,4 @@
 - [第 4 步技术路线](../05-annotation/STEP4_ANNOTATION_VALIDATION_TECH_ROUTE.md)
 - [大模型 API 验证方案](./LLM_API_VALIDATION_PLAN.md)
 - [本地部署与演示操作指南](./LOCAL_DEPLOYMENT_AND_DEMO_GUIDE.md)
+- [限制与已知问题](../01-requirements/LIMITATIONS_AND_KNOWN_ISSUES.md)

@@ -51,6 +51,7 @@
 | 用户操作与演示材料 | [LOCAL_DEPLOYMENT_AND_DEMO_GUIDE.md](../03-architecture/LOCAL_DEPLOYMENT_AND_DEMO_GUIDE.md) | 已包含操作步骤、演示脚本、常见问题和边界 |
 | M5-01 验收指标报告 | [M5_01_ACCEPTANCE_METRICS_REPORT.md](./M5_01_ACCEPTANCE_METRICS_REPORT.md) | 已完成：模型/面积/智能体/性能/UX 实测结果与已知偏差 |
 | M5-02 稳定性记录 | [M5_02_STABILITY_AND_DEFECT_RECORD.md](./M5_02_STABILITY_AND_DEFECT_RECORD.md) | 已完成：template 10/10、Mock 10/10、20 个唯一任务 ID、0 外部请求、0 JS 异常 |
+| M5-03 文档收口记录 | [M5_03_README_AND_LIMITATIONS_RECORD.md](./M5_03_README_AND_LIMITATIONS_RECORD.md) | 已完成：README、启动指南和限制说明最终收口 |
 
 ## 2. M5 任务与验收要求
 
@@ -130,7 +131,7 @@ M5-01 需要输出一份独立的验收指标报告（建议路径：`docs/10-re
 1. **冻结基线快照**：记录当前 `main` 提交号、61 项测试、M2/M3/M4 既有指标和本地样本/模型校验信息；确认 `p04`/`p14` 不变；
 2. **M5-01 指标与性能（已完成）**：固定测试集复算/引用、纯面积、智能体、1024×1024 端到端、首屏和 UX 自测已写入 [M5-01 报告](./M5_01_ACCEPTANCE_METRICS_REPORT.md)；
 3. **M5-02 缺陷与稳定性（已完成）**：template 10/10、Mock 10/10，20 个唯一任务 ID、0 外部请求、0 JS 异常；未发现阻断性缺陷；见 [M5-02 记录](./M5_02_STABILITY_AND_DEFECT_RECORD.md)；
-4. **M5-03 文档收口**：更新 README、启动说明、限制说明和资源恢复说明，确保与代码/命令一致；
+4. **M5-03 文档收口（已完成）**：README、启动说明、限制说明和资源恢复说明已更新并完成链接/命令检查，见 [M5-03 记录](./M5_03_README_AND_LIMITATIONS_RECORD.md)；
 5. **M5 评审与 M6 交接**：汇总实际指标与目标偏差，决定是否可进入最终交付；不满足项必须明确记录，不得隐藏。
 
 ## 5. 常用验证命令
@@ -181,8 +182,8 @@ M5 性能测量时，应在报告中记录实际设备、是否启用 DeepSeek�
 - [x] 固定测试集复算/引用完成，`p04`/`p14` 未改动，精度偏差保留；
 - [x] 纯面积、智能体、报告一致性、256×256/1024×1024、首屏和端到端性能均有记录；
 - [x] M5-02 完成至少 10 次连续 Mock 稳定性验证，Mock 10/10、正常节奏 ≥9/10，并记录缺陷修复；
-- [ ] M5-03 完成 README、启动说明、资源恢复和限制说明；
-- [ ] 全仓库测试、JS 语法和页面端到端回归通过；
+- [x] M5-03 完成 README、启动说明、资源恢复和限制说明；
+- [x] 全仓库测试、JS 语法和页面端到端回归通过；
 - [ ] M5 评审与 M6 交接完成。
 
 ## 9. 相关文档
@@ -190,6 +191,8 @@ M5 性能测量时，应在报告中记录实际设备、是否启用 DeepSeek�
 - [M4 评审记录](./M4_REVIEW_RECORD.md)
 - [M5-01 验收指标与性能测试报告](./M5_01_ACCEPTANCE_METRICS_REPORT.md)
 - [M5-02 离线 Mock 稳定性与缺陷记录](./M5_02_STABILITY_AND_DEFECT_RECORD.md)
+- [M5-03 README、启动与限制说明记录](./M5_03_README_AND_LIMITATIONS_RECORD.md)
+- [限制与已知问题](../01-requirements/LIMITATIONS_AND_KNOWN_ISSUES.md)
 - [M4-03 本地部署与端到端联调完成记录](./M4_03_LOCAL_E2E_RECORD.md)
 - [本地部署与演示操作指南](../03-architecture/LOCAL_DEPLOYMENT_AND_DEMO_GUIDE.md)
 - [第 5 步初步验收指标](../01-requirements/STEP5_ACCEPTANCE_METRICS.md)
