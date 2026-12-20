@@ -5,6 +5,7 @@
   const ASSET_BASE = '/assets/sample-previews';
   const POLL_INTERVAL_MS = 800;
   const MAX_POLL_FAILURES = 3;
+  const TASK_STORAGE_KEY = 'crop_agent_last_task_v1';
   const STEP_ORDER = ['validate_input', 'load_sample', 'segment_crops', 'calculate_area', 'generate_report'];
   const STEP_LABELS = {
     queued: '等待运行',
@@ -329,7 +330,38 @@
     node.classList.toggle('is-error', Boolean(isError));
   }
 
+  function saveStoredTask(taskId, sampleId) {
+    try {
+      window.sessionStorage.setItem(TASK_STORAGE_KEY, JSON.stringify({
+        task_id: taskId,
+        sample_id: sampleId || '',
+      }));
+    } catch (ignored) {}
+  }
+
+  function readStoredTask() {
+    try {
+      const raw = window.sessionStorage.getItem(TASK_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.task_id !== 'string' || !parsed.task_id) return null;
+      return {
+        task_id: parsed.task_id,
+        sample_id: typeof parsed.sample_id === 'string' ? parsed.sample_id : '',
+      };
+    } catch (ignored) {
+      return null;
+    }
+  }
+
+  function clearStoredTask() {
+    try {
+      window.sessionStorage.removeItem(TASK_STORAGE_KEY);
+    } catch (ignored) {}
+  }
+
   function resetResults() {
+    clearStoredTask();
     state.resultsTaskId = null;
     state.resultRequestSeq += 1;
     const panel = byId('results-panel');
@@ -1014,6 +1046,7 @@
       });
       const task = await readJsonResponse(response);
       state.taskId = task.task_id;
+      saveStoredTask(task.task_id, state.taskSampleId);
       if (taskIdNode) taskIdNode.textContent = '任务 ID：' + task.task_id;
       setBadge(byId('task-status-badge'), STATUS_LABELS[task.status] || task.status, STATUS_TONES[task.status] || 'pending');
       if (messageNode) messageNode.textContent = '任务已排队，正在等待 Worker 执行…';
@@ -1022,6 +1055,40 @@
       showTaskError('提交任务失败：' + error.message);
       setBadge(byId('task-status-badge'), '提交失败', 'failed');
       setTaskProgress(0, '提交失败');
+      setTaskActive(false);
+    }
+  }
+
+  async function resumeSavedTask() {
+    const stored = readStoredTask();
+    if (!stored) return;
+    if (stored.sample_id && state.samples.some((item) => item.sample_id === stored.sample_id)) {
+      const sampleSelect = byId('sample-select');
+      if (sampleSelect) sampleSelect.value = stored.sample_id;
+      setSample(stored.sample_id);
+    }
+    state.taskId = stored.task_id;
+    state.taskSampleId = stored.sample_id || (state.currentSample && state.currentSample.sample_id) || null;
+    try {
+      const response = await fetch(API_BASE + '/tasks/' + encodeURIComponent(stored.task_id), { cache: 'no-store' });
+      const task = await readJsonResponse(response);
+      if (state.taskId !== stored.task_id) return;
+      renderTaskStatus(task);
+      if (task.status === 'queued' || task.status === 'running') {
+        setTaskActive(true);
+        schedulePoll(POLL_INTERVAL_MS);
+      } else {
+        setTaskActive(false);
+      }
+    } catch (error) {
+      if (state.taskId !== stored.task_id) return;
+      clearStoredTask();
+      state.taskId = null;
+      state.taskSampleId = null;
+      if (error.httpStatus !== 404) {
+        showTaskError('恢复上次任务失败：' + error.message);
+        setBadge(byId('task-status-badge'), '恢复失败', 'failed');
+      }
       setTaskActive(false);
     }
   }
@@ -1057,6 +1124,7 @@
     });
     await loadHealth();
     await loadSamples();
+    await resumeSavedTask();
   }
 
   if (document.readyState === 'loading') {
