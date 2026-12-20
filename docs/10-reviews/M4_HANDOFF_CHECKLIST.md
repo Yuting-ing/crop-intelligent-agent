@@ -106,7 +106,7 @@ GET /api/v1/health
 
 - 调用 `/health` 显示服务、模型、Mock/LLM 状态；
 - 调用 `/samples` 显示固定样本；
-- 展示样本 RGB/NDVI 预览（可由后端新增静态样例文件路由或已有数据路径提供——**注意：若新增静态资源路由，需先通过契约版本/ADR 评审，不能静默增加未冻结 API**）；
+- 展示样本 RGB/NDVI 预览：M4-01 已按 [ADR-0001](../06-decisions/ADR-0001-m4-sample-preview-asset-route.md) 使用展示层只读路由 `/assets/sample-previews/<sample_id>/<rgb|ndvi>`；该路由位于 `/api/v1` 之外，不修改冻结的 M3 业务 API；
 - 任务提交表单、运行按钮、进度条和当前步骤；
 - 失败时显示错误码、消息和重试/重新提交入口。
 

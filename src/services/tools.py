@@ -163,6 +163,20 @@ class Toolset:
             "height": int(entry.get("height", 0) or 0),
         }
 
+    def sample_asset_path(self, sample_id: str, asset_name: str) -> Path:
+        asset_map = {"rgb": "rgb_preview", "ndvi": "ndvi_preview"}
+        if asset_name not in asset_map:
+            raise ToolError("INVALID_REQUEST", "不支持的样本预览类型: %s" % asset_name, details={"asset": asset_name})
+        entry = self._sample_entry(sample_id)
+        key = asset_map[asset_name]
+        value = entry.get(key)
+        if not value:
+            raise ToolError("FILE_NOT_FOUND", "样本预览不存在", details={"sample_id": sample_id, "asset": asset_name})
+        path = self.resolve_path(value)
+        if not path.exists() or not path.is_file():
+            raise ToolError("FILE_NOT_FOUND", "样本预览不存在", details={"sample_id": sample_id, "asset": asset_name})
+        return path
+
     def _model_dir_path(self) -> Path:
         return self.resolve_path(self.model_dir)
 

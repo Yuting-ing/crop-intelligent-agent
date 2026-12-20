@@ -5,3 +5,5 @@
 - [ADR 模板](./ADR_TEMPLATE.md)
 
 命名建议：`ADR-0001-决策简短名称.md`。被后续决策替代时，保留原文件并更新状态，不直接删除历史决策。
+
+- [ADR-0001：M4 样本 RGB/NDVI 预览静态资源路由](./ADR-0001-m4-sample-preview-asset-route.md)

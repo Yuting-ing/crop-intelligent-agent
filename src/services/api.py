@@ -5,7 +5,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from flask import Flask, Response, g, jsonify, request
+from flask import Flask, Response, g, jsonify, render_template, request
 
 from .contracts import (
     ALLOWED_FILENAMES,
@@ -38,7 +38,12 @@ def task_links(task_id: str) -> Dict[str, str]:
 
 
 def create_app(config: Optional[Dict[str, Any]] = None) -> Flask:
-    app = Flask(__name__)
+    app = Flask(
+        __name__,
+        template_folder=str(REPO_ROOT / "templates"),
+        static_folder=str(REPO_ROOT / "static"),
+        static_url_path="/static",
+    )
     app.config.update(
         {
             "JSON_AS_ASCII": False,
@@ -122,6 +127,24 @@ def create_app(config: Optional[Dict[str, Any]] = None) -> Flask:
             details=exc.details,
             status=exc.http_status,
         )
+
+    @app.route("/", methods=["GET"])
+    def index():
+        return render_template("index.html"), 200
+
+    @app.route("/assets/sample-previews/<sample_id>/<asset_name>", methods=["GET"])
+    def sample_preview_asset(sample_id: str, asset_name: str):
+        try:
+            path = tools.sample_asset_path(sample_id, asset_name)
+            data = path.read_bytes()
+        except ToolError:
+            raise
+        except OSError as exc:
+            raise ToolError("FILE_NOT_FOUND", "样本预览读取失败: %s" % exc)
+        response = Response(data, content_type="image/png")
+        response.headers["Cache-Control"] = "public, max-age=300"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
 
     @app.route("/api/v1/health", methods=["GET"])
     def health():

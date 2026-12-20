@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="农作物智能体遥感分类演示页面（M4-01）">
+  <title>农作物智能体 · 遥感分类演示</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CA</div>
+        <div>
+          <p class="eyebrow">M4 · Web MVP</p>
+          <h1>农作物遥感分类演示</h1>
+          <p class="subtitle">石河子—玛纳斯 · Sentinel-2 L2A · 10m · 单时相演示</p>
+        </div>
+      </div>
+      <div class="health-strip" id="health-strip" aria-live="polite" aria-label="服务与模型状态">
+        <span class="badge badge-pending" id="health-badge">服务检查中</span>
+        <span class="badge badge-muted" id="model-badge">模型待检查</span>
+        <span class="badge badge-muted" id="llm-badge">LLM 待检查</span>
+      </div>
+    </header>
+
+    <div id="global-error" class="alert alert-error hidden" role="alert"></div>
+
+    <section class="alert alert-warning limitation-banner" aria-label="演示级精度限制">
+      <strong>演示级精度提示：</strong>当前标签为推断参考标注（inferred_reference_only），模型精度未达到阶段一初定目标；页面结果仅用于流程演示，不能作为正式农业分类或面积统计。
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="card sample-panel" aria-labelledby="sample-heading">
+        <div class="card-heading">
+          <span class="step-index">01</span>
+          <div>
+            <h2 id="sample-heading">选择演示样本</h2>
+            <p class="card-subtitle">通过冻结 API 获取本地固定样本</p>
+          </div>
+        </div>
+
+        <label class="field-label" for="sample-select">演示样本</label>
+        <select id="sample-select" class="select" disabled>
+          <option value="">正在加载样本…</option>
+        </select>
+
+        <dl class="metadata-grid">
+          <div><dt>样本 ID</dt><dd id="meta-sample-id">—</dd></div>
+          <div><dt>区域</dt><dd id="meta-region">—</dd></div>
+          <div><dt>影像日期</dt><dd id="meta-date">—</dd></div>
+          <div><dt>影像 ID</dt><dd id="meta-image-id">—</dd></div>
+          <div><dt>坐标系</dt><dd id="meta-crs">—</dd></div>
+          <div><dt>分辨率</dt><dd id="meta-resolution">—</dd></div>
+        </dl>
+
+        <div class="legend-block">
+          <h3>类别图例</h3>
+          <div class="legend-list" id="class-legend"><span class="muted">加载样本后显示</span></div>
+        </div>
+      </section>
+
+      <section class="card preview-panel" aria-labelledby="preview-heading">
+        <div class="card-heading">
+          <span class="step-index">02</span>
+          <div>
+            <h2 id="preview-heading">影像预览</h2>
+            <p class="card-subtitle">RGB 真彩色与 NDVI 参考</p>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <figure class="preview-figure">
+            <div class="image-frame" id="rgb-frame">
+              <img id="rgb-preview" alt="演示样本真彩色 RGB 预览" decoding="async">
+              <div class="image-overlay" id="rgb-status">等待样本…</div>
+            </div>
+            <figcaption>RGB 真彩色</figcaption>
+          </figure>
+          <figure class="preview-figure">
+            <div class="image-frame" id="ndvi-frame">
+              <img id="ndvi-preview" alt="演示样本 NDVI 参考预览" decoding="async">
+              <div class="image-overlay" id="ndvi-status">等待样本…</div>
+            </div>
+            <figcaption>NDVI 参考</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <section class="card task-panel" aria-labelledby="task-heading">
+      <div class="card-heading">
+        <span class="step-index">03</span>
+        <div>
+          <h2 id="task-heading">运行分析任务</h2>
+          <p class="card-subtitle">提交 POST /api/v1/tasks，并轮询 GET /api/v1/tasks/{task_id}</p>
+        </div>
+      </div>
+
+      <div class="task-form">
+        <div class="field-group">
+          <span class="field-label">模型</span>
+          <span class="readonly-value" id="model-id">—</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="report-mode">报告模式</label>
+          <select id="report-mode" class="select">
+            <option value="primary">primary · DeepSeek 优先，失败自动 Mock</option>
+            <option value="mock">mock · 强制离线 Mock</option>
+            <option value="template">template · 不调用大模型</option>
+          </select>
+        </div>
+        <button id="submit-task" class="button button-primary" type="button" disabled>提交分析任务</button>
+      </div>
+
+      <div class="task-status-box" aria-live="polite">
+        <div class="task-status-top">
+          <span class="badge badge-pending" id="task-status-badge">未运行</span>
+          <span class="task-id" id="task-id">任务 ID：—</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="task-progress-bar"></div></div>
+        <div class="progress-caption">
+          <span id="task-progress-text">0%</span>
+          <span id="task-step-text">等待提交</span>
+        </div>
+        <p class="task-message" id="task-message">选择样本并提交任务后，页面会按固定 DAG 轮询任务状态。</p>
+        <div class="alert alert-error hidden" id="task-error" role="alert"></div>
+        <div class="alert alert-success hidden" id="task-result-note">任务已完成。分类图、面积表、图表和报告页面将在 M4-02 接入。</div>
+      </div>
+
+      <ol class="dag-list" id="dag-steps" aria-label="任务步骤">
+        <li data-step="validate_input">校验参数</li>
+        <li data-step="load_sample">读取样本</li>
+        <li data-step="segment_crops">生成掩膜</li>
+        <li data-step="calculate_area">计算面积</li>
+        <li data-step="generate_report">生成报告</li>
+      </ol>
+    </section>
+
+    <footer class="app-footer">
+      <span>本地单机 MVP · Flask + SQLite + 单进程 Worker</span>
+      <span>API 契约 m3-v1.0 · 不得将演示面积作为正式农业统计</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="alert alert-error">本页面需要启用 JavaScript 才能加载样本和轮询任务状态。</div>
+  </noscript>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
