@@ -13,4 +13,5 @@
 - 模型文件：`model.joblib`（约 157MB）；配置/元数据：`feature_schema.json`、`model_meta.json`；
 - 评估结果、SHA-256 和局限性：见 [M2-03 实验记录](../experiments/20261218-rf-baseline/README.md)；
 - 单瓦片推理入口：`python -X utf8 src/models/predict_rf.py --model-dir models/rf/v1_20261218 --input-npz <tile.npz> --output-mask <mask.png>`；
-- 当前 10 个标签为推断参考标注，模型及指标仅用于流程验证，不是正式农业精度。
+- 当前 10 个标签为推断参考标注，模型及指标仅用于流程验证，不是正式农业精度；
+- 固定测试集正式评估和精度偏差记录见 [M2 基线报告](../docs/10-reviews/M2_BASELINE_REPORT.md)。

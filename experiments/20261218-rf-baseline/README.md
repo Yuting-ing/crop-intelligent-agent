@@ -193,3 +193,7 @@ python -X utf8 -m unittest discover -s tests -v
 ```powershell
 python -X utf8 src/models/predict_rf.py --model-dir models/rf/v1_20261218 --input-npz data/samples/pilot/tiles/shihezi_20260711_T45TVK_r8c2_p04.npz --output-mask outputs/rf_baseline/runtime/p04_pred_mask.png --summary-json outputs/rf_baseline/runtime/p04_pred_summary.json
 ```
+
+## M2-05 固定测试集复评
+
+M2-05 已使用独立脚本重新加载本模型并对锁定测试集 `p04`/`p14` 复评，复算 mIoU `0.4226` 与 M2-03 记录一致。正式指标、面积误差口径、目标偏差和后续改进决定见 [M2 基线报告](../../docs/10-reviews/M2_BASELINE_REPORT.md)；机器可读结果见 [test_evaluation.json](./test_evaluation.json)。

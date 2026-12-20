@@ -1,0 +1,771 @@
+{
+  "model_id": "rf_v1_20261218",
+  "evaluated_at_utc": "2026-12-20T08:24:17.275161+00:00",
+  "task": "M2-05 fixed-test evaluation",
+  "label_quality": "inferred_reference_only",
+  "caveat": "All labels are inferred_reference_only, not ground truth. These metrics are pipeline-validation results only, not real crop-classification accuracy or official agricultural statistics.",
+  "evaluation_protocol": {
+    "split": "locked_test",
+    "test_patches": [
+      "p04",
+      "p14"
+    ],
+    "model_locked_before_test": true,
+    "test_set_unchanged_from_m2_02": true,
+    "pixel_rule": "Exclude 255 ignore pixels and nodata/invalid pixels for metrics; area tool also reports full-mask areas."
+  },
+  "pooled_metrics": {
+    "valid_pixels": 125419,
+    "pixel_accuracy": 0.7672,
+    "mIoU": 0.4226,
+    "macro_f1": 0.5368,
+    "per_class": {
+      "0": {
+        "name": "其他/背景",
+        "support": 93963,
+        "predicted": 90545,
+        "tp": 84569,
+        "fp": 5976,
+        "fn": 9394,
+        "precision": 0.934,
+        "recall": 0.9,
+        "f1": 0.9167,
+        "iou": 0.8462
+      },
+      "1": {
+        "name": "棉花",
+        "support": 19992,
+        "predicted": 16295,
+        "tp": 7161,
+        "fp": 9134,
+        "fn": 12831,
+        "precision": 0.4395,
+        "recall": 0.3582,
+        "f1": 0.3947,
+        "iou": 0.2459
+      },
+      "2": {
+        "name": "玉米",
+        "support": 11464,
+        "predicted": 18579,
+        "tp": 4492,
+        "fp": 14087,
+        "fn": 6972,
+        "precision": 0.2418,
+        "recall": 0.3918,
+        "f1": 0.299,
+        "iou": 0.1758
+      }
+    },
+    "confusion_matrix": [
+      [
+        84569,
+        5290,
+        4104
+      ],
+      [
+        2848,
+        7161,
+        9983
+      ],
+      [
+        3128,
+        3844,
+        4492
+      ]
+    ],
+    "confusion_matrix_axes": {
+      "rows": "reference label",
+      "columns": "predicted label",
+      "labels": [
+        0,
+        1,
+        2
+      ]
+    },
+    "step5_initial_target_check": {
+      "mIoU": {
+        "actual": 0.4226,
+        "target": 0.6,
+        "met": false
+      },
+      "cotton_f1": {
+        "actual": 0.3947,
+        "target": 0.7,
+        "met": false
+      },
+      "corn_f1": {
+        "actual": 0.299,
+        "target": 0.7,
+        "met": false
+      },
+      "other_background_f1": {
+        "actual": 0.9167,
+        "target": 0.8,
+        "met": true
+      },
+      "cotton_iou": {
+        "actual": 0.2459,
+        "target": 0.5,
+        "met": false
+      },
+      "corn_iou": {
+        "actual": 0.1758,
+        "target": 0.5,
+        "met": false
+      },
+      "all_met": false,
+      "note": "Step-5 initial targets are shown for baseline calibration; inferred reference labels are not ground truth."
+    }
+  },
+  "per_tile": {
+    "p04": {
+      "tile_id": "shihezi_20260711_T45TVK_r8c2_p04",
+      "split": "test",
+      "valid_pixels": 62012,
+      "ignored_pixels": 3524,
+      "invalid_pixels": 0,
+      "metrics": {
+        "valid_pixels": 62012,
+        "pixel_accuracy": 0.7628,
+        "mIoU": 0.4511,
+        "macro_f1": 0.5791,
+        "per_class": {
+          "0": {
+            "name": "其他/背景",
+            "support": 45896,
+            "predicted": 41861,
+            "tp": 39750,
+            "fp": 2111,
+            "fn": 6146,
+            "precision": 0.9496,
+            "recall": 0.8661,
+            "f1": 0.9059,
+            "iou": 0.828
+          },
+          "1": {
+            "name": "棉花",
+            "support": 6924,
+            "predicted": 10694,
+            "tp": 3450,
+            "fp": 7244,
+            "fn": 3474,
+            "precision": 0.3226,
+            "recall": 0.4983,
+            "f1": 0.3916,
+            "iou": 0.2435
+          },
+          "2": {
+            "name": "玉米",
+            "support": 9192,
+            "predicted": 9457,
+            "tp": 4100,
+            "fp": 5357,
+            "fn": 5092,
+            "precision": 0.4335,
+            "recall": 0.446,
+            "f1": 0.4397,
+            "iou": 0.2818
+          }
+        },
+        "confusion_matrix": [
+          [
+            39750,
+            3434,
+            2712
+          ],
+          [
+            829,
+            3450,
+            2645
+          ],
+          [
+            1282,
+            3810,
+            4100
+          ]
+        ],
+        "confusion_matrix_axes": {
+          "rows": "reference label",
+          "columns": "predicted label",
+          "labels": [
+            0,
+            1,
+            2
+          ]
+        },
+        "step5_initial_target_check": {
+          "mIoU": {
+            "actual": 0.4511,
+            "target": 0.6,
+            "met": false
+          },
+          "cotton_f1": {
+            "actual": 0.3916,
+            "target": 0.7,
+            "met": false
+          },
+          "corn_f1": {
+            "actual": 0.4397,
+            "target": 0.7,
+            "met": false
+          },
+          "other_background_f1": {
+            "actual": 0.9059,
+            "target": 0.8,
+            "met": true
+          },
+          "cotton_iou": {
+            "actual": 0.2435,
+            "target": 0.5,
+            "met": false
+          },
+          "corn_iou": {
+            "actual": 0.2818,
+            "target": 0.5,
+            "met": false
+          },
+          "all_met": false,
+          "note": "Step-5 initial targets are shown for baseline calibration; inferred reference labels are not ground truth."
+        }
+      },
+      "common_valid_area_errors": {
+        "pixel_size_m": 10.0,
+        "pixel_area_m2": 100.0,
+        "evaluated_valid_pixels": 62012,
+        "classes": {
+          "0": {
+            "name": "其他/背景",
+            "reference_pixels": 45896,
+            "predicted_pixels": 41861,
+            "reference_area_km2": 4.5896,
+            "predicted_area_km2": 4.1861,
+            "absolute_error_km2": 0.4035,
+            "relative_error_percent": 8.79
+          },
+          "1": {
+            "name": "棉花",
+            "reference_pixels": 6924,
+            "predicted_pixels": 10694,
+            "reference_area_km2": 0.6924,
+            "predicted_area_km2": 1.0694,
+            "absolute_error_km2": 0.377,
+            "relative_error_percent": 54.45
+          },
+          "2": {
+            "name": "玉米",
+            "reference_pixels": 9192,
+            "predicted_pixels": 9457,
+            "reference_area_km2": 0.9192,
+            "predicted_area_km2": 0.9457,
+            "absolute_error_km2": 0.0265,
+            "relative_error_percent": 2.88
+          }
+        }
+      },
+      "full_mask_area_comparison": {
+        "definition": "full_mask_comparison_using_m2_04_area_calculator",
+        "pixel_size_m": 10.0,
+        "reference_valid_pixels": 62012,
+        "predicted_valid_pixels": 65536,
+        "reference_valid_area_km2": 6.2012,
+        "predicted_valid_area_km2": 6.5536,
+        "valid_area_absolute_error_km2": 0.3524,
+        "valid_area_relative_error_percent": 5.68,
+        "reference_ignore_pixels": 3524,
+        "predicted_ignore_pixels": 0,
+        "classes": [
+          {
+            "class_id": 0,
+            "reference_pixels": 45896,
+            "predicted_pixels": 43243,
+            "reference_area_km2": 4.5896,
+            "predicted_area_km2": 4.3243,
+            "absolute_error_km2": 0.2653,
+            "relative_error_percent": 5.78
+          },
+          {
+            "class_id": 1,
+            "reference_pixels": 6924,
+            "predicted_pixels": 11794,
+            "reference_area_km2": 0.6924,
+            "predicted_area_km2": 1.1794,
+            "absolute_error_km2": 0.487,
+            "relative_error_percent": 70.34
+          },
+          {
+            "class_id": 2,
+            "reference_pixels": 9192,
+            "predicted_pixels": 10499,
+            "reference_area_km2": 0.9192,
+            "predicted_area_km2": 1.0499,
+            "absolute_error_km2": 0.1307,
+            "relative_error_percent": 14.22
+          }
+        ],
+        "note": "Reference ignores 255 pixels, while rf_v1 predicts classes on nearly all valid pixels; this comparison reflects the end-user mask-area difference."
+      },
+      "reference_area_result": {
+        "task_id": "m2_05_reference_p04",
+        "class_map_version": "v1",
+        "unit": "km2",
+        "pixel_size_m": 10,
+        "pixel_area_m2": 100,
+        "valid_pixels": 62012,
+        "ignore_pixels": 3524,
+        "valid_area_km2": 6.2012,
+        "ignore_area_km2": 0.3524,
+        "classes": [
+          {
+            "class_id": 0,
+            "name": "其他/背景",
+            "pixels": 45896,
+            "area_km2": 4.5896,
+            "ratio_percent": 74.0115
+          },
+          {
+            "class_id": 1,
+            "name": "棉花",
+            "pixels": 6924,
+            "area_km2": 0.6924,
+            "ratio_percent": 11.1656
+          },
+          {
+            "class_id": 2,
+            "name": "玉米",
+            "pixels": 9192,
+            "area_km2": 0.9192,
+            "ratio_percent": 14.8229
+          }
+        ]
+      },
+      "predicted_area_result": {
+        "task_id": "m2_05_rf_v1_p04",
+        "class_map_version": "v1",
+        "unit": "km2",
+        "pixel_size_m": 10,
+        "pixel_area_m2": 100,
+        "valid_pixels": 65536,
+        "ignore_pixels": 0,
+        "valid_area_km2": 6.5536,
+        "ignore_area_km2": 0.0,
+        "classes": [
+          {
+            "class_id": 0,
+            "name": "其他/背景",
+            "pixels": 43243,
+            "area_km2": 4.3243,
+            "ratio_percent": 65.9836
+          },
+          {
+            "class_id": 1,
+            "name": "棉花",
+            "pixels": 11794,
+            "area_km2": 1.1794,
+            "ratio_percent": 17.9962
+          },
+          {
+            "class_id": 2,
+            "name": "玉米",
+            "pixels": 10499,
+            "area_km2": 1.0499,
+            "ratio_percent": 16.0202
+          }
+        ]
+      },
+      "inference_timing": {
+        "repeats": 5,
+        "tile_pixels": 65536,
+        "model_predict_p50_sec": 0.1815,
+        "model_predict_p95_sec": 0.185,
+        "end_to_end_p50_sec": 0.1915,
+        "end_to_end_p95_sec": 0.2009,
+        "note": "end-to-end timing includes NPZ load, feature stack construction and model prediction; excludes PNG write."
+      },
+      "prediction_mask": "outputs\\rf_baseline\\fixed_test_eval\\predictions\\shihezi_20260711_T45TVK_r8c2_p04_pred_mask.png",
+      "predicted_area_json": "outputs\\rf_baseline\\fixed_test_eval\\area\\p04\\area_result.json",
+      "predicted_area_csv": "outputs\\rf_baseline\\fixed_test_eval\\area\\p04\\area_table.csv"
+    },
+    "p14": {
+      "tile_id": "shihezi_20260711_T45TVK_r8c2_p14",
+      "split": "test",
+      "valid_pixels": 63407,
+      "ignored_pixels": 2121,
+      "invalid_pixels": 10,
+      "metrics": {
+        "valid_pixels": 63407,
+        "pixel_accuracy": 0.7716,
+        "mIoU": 0.3823,
+        "macro_f1": 0.4643,
+        "per_class": {
+          "0": {
+            "name": "其他/背景",
+            "support": 48067,
+            "predicted": 48684,
+            "tp": 44819,
+            "fp": 3865,
+            "fn": 3248,
+            "precision": 0.9206,
+            "recall": 0.9324,
+            "f1": 0.9265,
+            "iou": 0.863
+          },
+          "1": {
+            "name": "棉花",
+            "support": 13068,
+            "predicted": 5601,
+            "tp": 3711,
+            "fp": 1890,
+            "fn": 9357,
+            "precision": 0.6626,
+            "recall": 0.284,
+            "f1": 0.3976,
+            "iou": 0.2481
+          },
+          "2": {
+            "name": "玉米",
+            "support": 2272,
+            "predicted": 9122,
+            "tp": 392,
+            "fp": 8730,
+            "fn": 1880,
+            "precision": 0.043,
+            "recall": 0.1725,
+            "f1": 0.0688,
+            "iou": 0.0356
+          }
+        },
+        "confusion_matrix": [
+          [
+            44819,
+            1856,
+            1392
+          ],
+          [
+            2019,
+            3711,
+            7338
+          ],
+          [
+            1846,
+            34,
+            392
+          ]
+        ],
+        "confusion_matrix_axes": {
+          "rows": "reference label",
+          "columns": "predicted label",
+          "labels": [
+            0,
+            1,
+            2
+          ]
+        },
+        "step5_initial_target_check": {
+          "mIoU": {
+            "actual": 0.3823,
+            "target": 0.6,
+            "met": false
+          },
+          "cotton_f1": {
+            "actual": 0.3976,
+            "target": 0.7,
+            "met": false
+          },
+          "corn_f1": {
+            "actual": 0.0688,
+            "target": 0.7,
+            "met": false
+          },
+          "other_background_f1": {
+            "actual": 0.9265,
+            "target": 0.8,
+            "met": true
+          },
+          "cotton_iou": {
+            "actual": 0.2481,
+            "target": 0.5,
+            "met": false
+          },
+          "corn_iou": {
+            "actual": 0.0356,
+            "target": 0.5,
+            "met": false
+          },
+          "all_met": false,
+          "note": "Step-5 initial targets are shown for baseline calibration; inferred reference labels are not ground truth."
+        }
+      },
+      "common_valid_area_errors": {
+        "pixel_size_m": 10.0,
+        "pixel_area_m2": 100.0,
+        "evaluated_valid_pixels": 63407,
+        "classes": {
+          "0": {
+            "name": "其他/背景",
+            "reference_pixels": 48067,
+            "predicted_pixels": 48684,
+            "reference_area_km2": 4.8067,
+            "predicted_area_km2": 4.8684,
+            "absolute_error_km2": 0.0617,
+            "relative_error_percent": 1.28
+          },
+          "1": {
+            "name": "棉花",
+            "reference_pixels": 13068,
+            "predicted_pixels": 5601,
+            "reference_area_km2": 1.3068,
+            "predicted_area_km2": 0.5601,
+            "absolute_error_km2": 0.7467,
+            "relative_error_percent": 57.14
+          },
+          "2": {
+            "name": "玉米",
+            "reference_pixels": 2272,
+            "predicted_pixels": 9122,
+            "reference_area_km2": 0.2272,
+            "predicted_area_km2": 0.9122,
+            "absolute_error_km2": 0.685,
+            "relative_error_percent": 301.5
+          }
+        }
+      },
+      "full_mask_area_comparison": {
+        "definition": "full_mask_comparison_using_m2_04_area_calculator",
+        "pixel_size_m": 10.0,
+        "reference_valid_pixels": 63415,
+        "predicted_valid_pixels": 65526,
+        "reference_valid_area_km2": 6.3415,
+        "predicted_valid_area_km2": 6.5526,
+        "valid_area_absolute_error_km2": 0.2111,
+        "valid_area_relative_error_percent": 3.33,
+        "reference_ignore_pixels": 2121,
+        "predicted_ignore_pixels": 10,
+        "classes": [
+          {
+            "class_id": 0,
+            "reference_pixels": 48068,
+            "predicted_pixels": 50515,
+            "reference_area_km2": 4.8068,
+            "predicted_area_km2": 5.0515,
+            "absolute_error_km2": 0.2447,
+            "relative_error_percent": 5.09
+          },
+          {
+            "class_id": 1,
+            "reference_pixels": 13068,
+            "predicted_pixels": 5663,
+            "reference_area_km2": 1.3068,
+            "predicted_area_km2": 0.5663,
+            "absolute_error_km2": 0.7405,
+            "relative_error_percent": 56.67
+          },
+          {
+            "class_id": 2,
+            "reference_pixels": 2279,
+            "predicted_pixels": 9348,
+            "reference_area_km2": 0.2279,
+            "predicted_area_km2": 0.9348,
+            "absolute_error_km2": 0.7069,
+            "relative_error_percent": 310.18
+          }
+        ],
+        "note": "Reference ignores 255 pixels, while rf_v1 predicts classes on nearly all valid pixels; this comparison reflects the end-user mask-area difference."
+      },
+      "reference_area_result": {
+        "task_id": "m2_05_reference_p14",
+        "class_map_version": "v1",
+        "unit": "km2",
+        "pixel_size_m": 10,
+        "pixel_area_m2": 100,
+        "valid_pixels": 63415,
+        "ignore_pixels": 2121,
+        "valid_area_km2": 6.3415,
+        "ignore_area_km2": 0.2121,
+        "classes": [
+          {
+            "class_id": 0,
+            "name": "其他/背景",
+            "pixels": 48068,
+            "area_km2": 4.8068,
+            "ratio_percent": 75.7991
+          },
+          {
+            "class_id": 1,
+            "name": "棉花",
+            "pixels": 13068,
+            "area_km2": 1.3068,
+            "ratio_percent": 20.6071
+          },
+          {
+            "class_id": 2,
+            "name": "玉米",
+            "pixels": 2279,
+            "area_km2": 0.2279,
+            "ratio_percent": 3.5938
+          }
+        ]
+      },
+      "predicted_area_result": {
+        "task_id": "m2_05_rf_v1_p14",
+        "class_map_version": "v1",
+        "unit": "km2",
+        "pixel_size_m": 10,
+        "pixel_area_m2": 100,
+        "valid_pixels": 65526,
+        "ignore_pixels": 10,
+        "valid_area_km2": 6.5526,
+        "ignore_area_km2": 0.001,
+        "classes": [
+          {
+            "class_id": 0,
+            "name": "其他/背景",
+            "pixels": 50515,
+            "area_km2": 5.0515,
+            "ratio_percent": 77.0915
+          },
+          {
+            "class_id": 1,
+            "name": "棉花",
+            "pixels": 5663,
+            "area_km2": 0.5663,
+            "ratio_percent": 8.6424
+          },
+          {
+            "class_id": 2,
+            "name": "玉米",
+            "pixels": 9348,
+            "area_km2": 0.9348,
+            "ratio_percent": 14.2661
+          }
+        ]
+      },
+      "inference_timing": {
+        "repeats": 5,
+        "tile_pixels": 65536,
+        "model_predict_p50_sec": 0.1497,
+        "model_predict_p95_sec": 0.1503,
+        "end_to_end_p50_sec": 0.1656,
+        "end_to_end_p95_sec": 0.1663,
+        "note": "end-to-end timing includes NPZ load, feature stack construction and model prediction; excludes PNG write."
+      },
+      "prediction_mask": "outputs\\rf_baseline\\fixed_test_eval\\predictions\\shihezi_20260711_T45TVK_r8c2_p14_pred_mask.png",
+      "predicted_area_json": "outputs\\rf_baseline\\fixed_test_eval\\area\\p14\\area_result.json",
+      "predicted_area_csv": "outputs\\rf_baseline\\fixed_test_eval\\area\\p14\\area_table.csv"
+    }
+  },
+  "pooled_area_comparison": {
+    "common_valid_area_errors": {
+      "pixel_size_m": 10.0,
+      "pixel_area_m2": 100.0,
+      "evaluated_valid_pixels": 125419,
+      "classes": {
+        "0": {
+          "name": "其他/背景",
+          "reference_pixels": 93963,
+          "predicted_pixels": 90545,
+          "reference_area_km2": 9.3963,
+          "predicted_area_km2": 9.0545,
+          "absolute_error_km2": 0.3418,
+          "relative_error_percent": 3.64
+        },
+        "1": {
+          "name": "棉花",
+          "reference_pixels": 19992,
+          "predicted_pixels": 16295,
+          "reference_area_km2": 1.9992,
+          "predicted_area_km2": 1.6295,
+          "absolute_error_km2": 0.3697,
+          "relative_error_percent": 18.49
+        },
+        "2": {
+          "name": "玉米",
+          "reference_pixels": 11464,
+          "predicted_pixels": 18579,
+          "reference_area_km2": 1.1464,
+          "predicted_area_km2": 1.8579,
+          "absolute_error_km2": 0.7115,
+          "relative_error_percent": 62.06
+        }
+      }
+    },
+    "full_mask_area_comparison": {
+      "definition": "full_mask_comparison_using_m2_04_area_calculator",
+      "pixel_size_m": 10.0,
+      "reference_valid_pixels": 125427,
+      "predicted_valid_pixels": 131062,
+      "reference_valid_area_km2": 12.5427,
+      "predicted_valid_area_km2": 13.1062,
+      "valid_area_absolute_error_km2": 0.5635,
+      "valid_area_relative_error_percent": 4.49,
+      "reference_ignore_pixels": 5645,
+      "predicted_ignore_pixels": 10,
+      "classes": [
+        {
+          "class_id": 0,
+          "reference_pixels": 93964,
+          "predicted_pixels": 93758,
+          "reference_area_km2": 9.3964,
+          "predicted_area_km2": 9.3758,
+          "absolute_error_km2": 0.0206,
+          "relative_error_percent": 0.22
+        },
+        {
+          "class_id": 1,
+          "reference_pixels": 19992,
+          "predicted_pixels": 17457,
+          "reference_area_km2": 1.9992,
+          "predicted_area_km2": 1.7457,
+          "absolute_error_km2": 0.2535,
+          "relative_error_percent": 12.68
+        },
+        {
+          "class_id": 2,
+          "reference_pixels": 11471,
+          "predicted_pixels": 19847,
+          "reference_area_km2": 1.1471,
+          "predicted_area_km2": 1.9847,
+          "absolute_error_km2": 0.8376,
+          "relative_error_percent": 73.02
+        }
+      ],
+      "note": "Reference ignores 255 pixels, while rf_v1 predicts classes on nearly all valid pixels; this comparison reflects the end-user mask-area difference."
+    }
+  },
+  "inference_timing": {
+    "repeats_per_tile": 5,
+    "per_tile": {
+      "p04": {
+        "repeats": 5,
+        "tile_pixels": 65536,
+        "model_predict_p50_sec": 0.1815,
+        "model_predict_p95_sec": 0.185,
+        "end_to_end_p50_sec": 0.1915,
+        "end_to_end_p95_sec": 0.2009,
+        "note": "end-to-end timing includes NPZ load, feature stack construction and model prediction; excludes PNG write."
+      },
+      "p14": {
+        "repeats": 5,
+        "tile_pixels": 65536,
+        "model_predict_p50_sec": 0.1497,
+        "model_predict_p95_sec": 0.1503,
+        "end_to_end_p50_sec": 0.1656,
+        "end_to_end_p95_sec": 0.1663,
+        "note": "end-to-end timing includes NPZ load, feature stack construction and model prediction; excludes PNG write."
+      }
+    },
+    "max_end_to_end_p95_sec": 0.2009,
+    "step5_target_sec": 2.0,
+    "meets_2s_target": true
+  },
+  "reproducibility_check": {
+    "m2_03_recorded_test_miou": 0.4226,
+    "matches_m2_03_recorded_metrics": true
+  },
+  "artifacts": {
+    "output_dir": "outputs\\rf_baseline\\fixed_test_eval",
+    "predictions_dir": "outputs\\rf_baseline\\fixed_test_eval\\predictions",
+    "area_dir": "outputs\\rf_baseline\\fixed_test_eval\\area",
+    "summary_json": "experiments\\20261218-rf-baseline\\test_evaluation.json"
+  }
+}

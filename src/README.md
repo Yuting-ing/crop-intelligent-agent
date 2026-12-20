@@ -29,4 +29,5 @@ python -X utf8 src/data/prepare_pilot_tiles.py
 - `src/models/rf_metrics.py`：mIoU、各类别 F1/IoU、混淆矩阵、像素准确率和模型面积误差。
 - `src/models/train_rf_baseline.py`：M2-03 随机森林训练、验证集选型、测试集评估和模型保存。
 - `src/models/predict_rf.py`：加载 rf_v1 模型并对单个 256×256 NPZ 瓦片执行推理。
+- `src/models/evaluate_rf_test.py`：M2-05 固定测试集 p04/p14 复评脚本，输出指标、面积对比、推理时间和评估 JSON。
 - `src/area/area_calculator.py`：M2-04 面积计算工具，校验掩膜并输出 `area_result.json`、`area_table.csv`，支持 km²/公顷/亩换算。
