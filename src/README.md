@@ -32,5 +32,6 @@ python -X utf8 src/data/prepare_pilot_tiles.py
 - `src/models/evaluate_rf_test.py`：M2-05 固定测试集 p04/p14 复评脚本，输出指标、面积对比、推理时间和评估 JSON。
 - `src/demo/m2_end_to_end_demo.py`：M2-06 单测试瓦片端到端演示，串联模型推理、M2-04 面积计算、可视化图和 Markdown 报告。
 - `src/services/tools.py`：M3 工具集 v0.1（`load_sample`、`segment_crops`、`calculate_area`、模板 `generate_report`、501 `knowledge_query`）。
-- `src/services/task_store.py`、`worker.py`、`api.py`：M3-01 SQLite 任务库、单进程 Worker、固定 DAG 和 Flask API 基础端点；根目录 `app.py` 为启动入口。
+- `src/services/task_store.py`、`worker.py`、`api.py`：M3-01/M3-02 SQLite 任务库、单进程 Worker、固定 DAG 和全部 9 个冻结 Flask API 端点；根目录 `app.py` 为启动入口。
+- `src/llm/config.py`、`client.py`、`mock.py`、`adapter.py`、`reporting.py`：M3-02 DeepSeek/Mock 适配、自然语言任务规划、缺参追问、重试/降级和报告数字一致性校验。
 - `src/area/area_calculator.py`：M2-04 面积计算工具，校验掩膜并输出 `area_result.json`、`area_table.csv`，支持 km²/公顷/亩换算。
