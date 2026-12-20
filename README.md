@@ -4,9 +4,9 @@
 
 ## 当前阶段
 
-- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 已完成评审并交接；M3 API 端到端流程已评审通过；M4 可演示系统进行中（M4-01～M4-03 已完成，待 M4 评审与 M5 交接）
-- **当前里程碑**：M4 可演示系统（进行中）
-- **当前重点**：M4-03 本地部署与页面端到端联调已完成：`127.0.0.1:8000` 一键启动、刷新恢复、成功/Mock/失败三条路径验证通过；下一步 M4 评审与 M5 交接。
+- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 已完成评审并交接；M3 API 端到端流程已评审通过；M4 可演示系统已评审通过；M5 达到 MVP 验收标准进行中
+- **当前里程碑**：M5 达到 MVP 验收标准（进行中）
+- **当前重点**：M4 评审通过并完成 M5 交接：M4 可演示系统流程验收通过（61 项测试、真实浏览器端到端通过）；下一步 M5-01 运行第 5 步验收指标与性能测试。
 - **团队状态**：当前默认负责人为 `@Yuting-ing`；成员后续加入后按模块调整，并同步更新本文件、`CODEOWNERS` 和仓库权限。
 
 ## 协作入口
@@ -29,6 +29,8 @@
 - [M4-02 分类结果和报告页面完成记录](./docs/10-reviews/M4_02_RESULTS_REPORT_RECORD.md)
 - [M4-03 本地部署与端到端联调完成记录](./docs/10-reviews/M4_03_LOCAL_E2E_RECORD.md)
 - [本地部署与演示操作指南](./docs/03-architecture/LOCAL_DEPLOYMENT_AND_DEMO_GUIDE.md)
+- [M4 评审与 M5 交接记录](./docs/10-reviews/M4_REVIEW_RECORD.md)
+- [M5 交接清单](./docs/10-reviews/M5_HANDOFF_CHECKLIST.md)
 - [ADR-0001：样本预览静态资源路由](./docs/06-decisions/ADR-0001-m4-sample-preview-asset-route.md)
 - [M2-01 试标瓦片与特征产出](./docs/02-data/M2_TILE_PREPARATION.md)
 - [M2-03 随机森林基线实验记录](./experiments/20261218-rf-baseline/README.md)
