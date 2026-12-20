@@ -1,0 +1,520 @@
+{
+  "task": "M5-01 Step 5 acceptance metrics and performance measurement",
+  "generated_at_utc": "2026-12-20T13:02:07+00:00",
+  "code_baseline": "main/d14932e (before M5-01 report commit)",
+  "model_id": "rf_v1_20261218",
+  "sample_id": "shihezi_20260711_t45tvk_1024",
+  "environment": {
+    "python": "3.8.5",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 16,
+    "browser": "Chrome/157.0.8103.79 headless (CDP, 1440x1000)",
+    "llm_api_key_configured": false,
+    "measurement_server": "isolated Flask instance on 127.0.0.1:8030 using real sample/model and temporary DB/output/cache"
+  },
+  "model_fixed_test": {
+    "locked_test_patches": [
+      "p04",
+      "p14"
+    ],
+    "valid_pixels": 125419,
+    "pixel_accuracy": 0.7672,
+    "mIoU": 0.4226,
+    "macro_f1": 0.5368,
+    "per_class": {
+      "0": {
+        "name": "其他/背景",
+        "support": 93963,
+        "predicted": 90545,
+        "tp": 84569,
+        "fp": 5976,
+        "fn": 9394,
+        "precision": 0.934,
+        "recall": 0.9,
+        "f1": 0.9167,
+        "iou": 0.8462
+      },
+      "1": {
+        "name": "棉花",
+        "support": 19992,
+        "predicted": 16295,
+        "tp": 7161,
+        "fp": 9134,
+        "fn": 12831,
+        "precision": 0.4395,
+        "recall": 0.3582,
+        "f1": 0.3947,
+        "iou": 0.2459
+      },
+      "2": {
+        "name": "玉米",
+        "support": 11464,
+        "predicted": 18579,
+        "tp": 4492,
+        "fp": 14087,
+        "fn": 6972,
+        "precision": 0.2418,
+        "recall": 0.3918,
+        "f1": 0.299,
+        "iou": 0.1758
+      }
+    },
+    "confusion_matrix": [
+      [
+        84569,
+        5290,
+        4104
+      ],
+      [
+        2848,
+        7161,
+        9983
+      ],
+      [
+        3128,
+        3844,
+        4492
+      ]
+    ],
+    "per_tile": {
+      "p04": {
+        "mIoU": 0.4511,
+        "pixel_accuracy": 0.7628,
+        "other_f1": 0.9059,
+        "cotton_f1": 0.3916,
+        "corn_f1": 0.4397,
+        "valid_pixels": 62012,
+        "ignored_pixels": 3524,
+        "end_to_end_p95_sec": 0.222
+      },
+      "p14": {
+        "mIoU": 0.3823,
+        "pixel_accuracy": 0.7716,
+        "other_f1": 0.9265,
+        "cotton_f1": 0.3976,
+        "corn_f1": 0.0688,
+        "valid_pixels": 63407,
+        "ignored_pixels": 2121,
+        "end_to_end_p95_sec": 0.1735
+      }
+    },
+    "common_valid_area_errors": {
+      "definition": "common_valid_pixels_excluding_255",
+      "classes": {
+        "0": {
+          "name": "其他/背景",
+          "reference_pixels": 93963,
+          "predicted_pixels": 90545,
+          "reference_area_km2": 9.3963,
+          "predicted_area_km2": 9.0545,
+          "absolute_error_km2": 0.3418,
+          "relative_error_percent": 3.64
+        },
+        "1": {
+          "name": "棉花",
+          "reference_pixels": 19992,
+          "predicted_pixels": 16295,
+          "reference_area_km2": 1.9992,
+          "predicted_area_km2": 1.6295,
+          "absolute_error_km2": 0.3697,
+          "relative_error_percent": 18.49
+        },
+        "2": {
+          "name": "玉米",
+          "reference_pixels": 11464,
+          "predicted_pixels": 18579,
+          "reference_area_km2": 1.1464,
+          "predicted_area_km2": 1.8579,
+          "absolute_error_km2": 0.7115,
+          "relative_error_percent": 62.06
+        }
+      }
+    },
+    "full_mask_area_comparison": {
+      "definition": "full_mask_comparison_using_m2_04_area_calculator",
+      "valid_area_absolute_error_km2": 0.5635,
+      "valid_area_relative_error_percent": 4.49,
+      "classes": [
+        {
+          "class_id": 0,
+          "reference_pixels": 93964,
+          "predicted_pixels": 93758,
+          "reference_area_km2": 9.3964,
+          "predicted_area_km2": 9.3758,
+          "absolute_error_km2": 0.0206,
+          "relative_error_percent": 0.22
+        },
+        {
+          "class_id": 1,
+          "reference_pixels": 19992,
+          "predicted_pixels": 17457,
+          "reference_area_km2": 1.9992,
+          "predicted_area_km2": 1.7457,
+          "absolute_error_km2": 0.2535,
+          "relative_error_percent": 12.68
+        },
+        {
+          "class_id": 2,
+          "reference_pixels": 11471,
+          "predicted_pixels": 19847,
+          "reference_area_km2": 1.1471,
+          "predicted_area_km2": 1.9847,
+          "absolute_error_km2": 0.8376,
+          "relative_error_percent": 73.02
+        }
+      ]
+    },
+    "inference_timing_256": {
+      "repeats_per_tile": 5,
+      "per_tile": {
+        "p04": {
+          "repeats": 5,
+          "tile_pixels": 65536,
+          "model_predict_p50_sec": 0.1847,
+          "model_predict_p95_sec": 0.1916,
+          "end_to_end_p50_sec": 0.2002,
+          "end_to_end_p95_sec": 0.222,
+          "note": "end-to-end timing includes NPZ load, feature stack construction and model prediction; excludes PNG write."
+        },
+        "p14": {
+          "repeats": 5,
+          "tile_pixels": 65536,
+          "model_predict_p50_sec": 0.1572,
+          "model_predict_p95_sec": 0.1586,
+          "end_to_end_p50_sec": 0.1656,
+          "end_to_end_p95_sec": 0.1735,
+          "note": "end-to-end timing includes NPZ load, feature stack construction and model prediction; excludes PNG write."
+        }
+      },
+      "max_end_to_end_p95_sec": 0.222,
+      "step5_target_sec": 2.0,
+      "meets_2s_target": true
+    },
+    "reproducibility_check": {
+      "m2_03_recorded_test_miou": 0.4226,
+      "matches_m2_03_recorded_metrics": true
+    },
+    "note": "All labels are inferred_reference_only; metrics are pipeline-validation results, not real crop accuracy."
+  },
+  "area_calculator": {
+    "unit_tests_passed": 11,
+    "known_rectangle_actual_km2": 0.09,
+    "known_rectangle_expected_km2": 0.09,
+    "known_rectangle_relative_error_percent": 0.0,
+    "fixture_valid_area_km2": 0.9,
+    "fixture_class_area_sum_km2": 0.9,
+    "fixture_ratio_sum_percent": 100.0001,
+    "fixture_ignore_area_km2": 0.1,
+    "km2_to_ha": 100.0,
+    "km2_to_mu": 1500.0
+  },
+  "agent": {
+    "suite_mode": "mock",
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "ready_cases": 10,
+    "clarification_cases": 10,
+    "all_passed": true,
+    "acceptance_tests_passed": 4,
+    "llm_api_key_configured": false,
+    "note": "20 instructions were executed with the offline Mock adapter; live DeepSeek was not re-run because LLM_API_KEY is not configured."
+  },
+  "web_performance": {
+    "api_1024_template": {
+      "warmup": {
+        "task_id": "task_20261220_205957_9efb",
+        "status": "succeeded",
+        "duration_sec": 6.202381,
+        "generation_mode": "template",
+        "result_checks_ok": true,
+        "error": null
+      },
+      "runs": 5,
+      "durations_sec": [
+        3.200791,
+        3.157769,
+        3.191999,
+        3.218512,
+        3.030673
+      ],
+      "summary": {
+        "min_sec": 3.030673,
+        "p50_sec": 3.191999,
+        "p95_sec": 3.214968,
+        "max_sec": 3.218512,
+        "mean_sec": 3.159949
+      },
+      "all_succeeded": true,
+      "generation_mode_matches": true
+    },
+    "browser_mock_e2e": {
+      "runs": 5,
+      "page_ready_ms": {
+        "min_ms": 57,
+        "p50_ms": 61.1,
+        "p95_ms": 119.32,
+        "max_ms": 131.7,
+        "mean_ms": 75.36
+      },
+      "submit_to_results_ms": {
+        "min_ms": 3366.7,
+        "p50_ms": 3392.2,
+        "p95_ms": 3489.58,
+        "max_ms": 3505.8,
+        "mean_ms": 3414.22
+      },
+      "total_e2e_ms": {
+        "min_ms": 3425.2,
+        "p50_ms": 3454.3,
+        "p95_ms": 3610.52,
+        "max_ms": 3639.3,
+        "mean_ms": 3490.9
+      },
+      "runs_detail": [
+        {
+          "run": 1,
+          "pageReadyMs": 131.7,
+          "submitToResultsMs": 3505.8,
+          "totalE2eMs": 3639.3,
+          "taskId": "task_20261220_210031_e847",
+          "taskStatus": "已完成",
+          "reportMode": "生成模式：mock",
+          "tableRows": 4,
+          "chartBars": 3,
+          "maskHasPixels": true,
+          "maskDistinctColorsSampled": 3,
+          "reportHasLimitation": true,
+          "downloadsReady": true,
+          "uxOk": true
+        },
+        {
+          "run": 2,
+          "pageReadyMs": 57.2,
+          "submitToResultsMs": 3366.7,
+          "totalE2eMs": 3425.2,
+          "taskId": "task_20261220_210035_fdc1",
+          "taskStatus": "已完成",
+          "reportMode": "生成模式：mock",
+          "tableRows": 4,
+          "chartBars": 3,
+          "maskHasPixels": true,
+          "maskDistinctColorsSampled": 3,
+          "reportHasLimitation": true,
+          "downloadsReady": true,
+          "uxOk": true
+        },
+        {
+          "run": 3,
+          "pageReadyMs": 69.8,
+          "submitToResultsMs": 3424.7,
+          "totalE2eMs": 3495.4,
+          "taskId": "task_20261220_210039_e063",
+          "taskStatus": "已完成",
+          "reportMode": "生成模式：mock",
+          "tableRows": 4,
+          "chartBars": 3,
+          "maskHasPixels": true,
+          "maskDistinctColorsSampled": 3,
+          "reportHasLimitation": true,
+          "downloadsReady": true,
+          "uxOk": true
+        },
+        {
+          "run": 4,
+          "pageReadyMs": 57,
+          "submitToResultsMs": 3381.7,
+          "totalE2eMs": 3440.3,
+          "taskId": "task_20261220_210042_7298",
+          "taskStatus": "已完成",
+          "reportMode": "生成模式：mock",
+          "tableRows": 4,
+          "chartBars": 3,
+          "maskHasPixels": true,
+          "maskDistinctColorsSampled": 3,
+          "reportHasLimitation": true,
+          "downloadsReady": true,
+          "uxOk": true
+        },
+        {
+          "run": 5,
+          "pageReadyMs": 61.1,
+          "submitToResultsMs": 3392.2,
+          "totalE2eMs": 3454.3,
+          "taskId": "task_20261220_210046_77bb",
+          "taskStatus": "已完成",
+          "reportMode": "生成模式：mock",
+          "tableRows": 4,
+          "chartBars": 3,
+          "maskHasPixels": true,
+          "maskDistinctColorsSampled": 3,
+          "reportHasLimitation": true,
+          "downloadsReady": true,
+          "uxOk": true
+        }
+      ],
+      "exceptions": [],
+      "consoleErrors": []
+    },
+    "ux_self_test": {
+      "target": "3/3",
+      "passed": 3,
+      "total": 3,
+      "all_passed": true,
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "durationSec": 3.639,
+          "stepsObserved": 2,
+          "limitationVisible": true,
+          "defaultSampleSelected": true,
+          "previewsLoaded": true,
+          "resultsVisible": true,
+          "blockingError": false
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "durationSec": 3.425,
+          "stepsObserved": 2,
+          "limitationVisible": true,
+          "defaultSampleSelected": true,
+          "previewsLoaded": true,
+          "resultsVisible": true,
+          "blockingError": false
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "durationSec": 3.495,
+          "stepsObserved": 2,
+          "limitationVisible": true,
+          "defaultSampleSelected": true,
+          "previewsLoaded": true,
+          "resultsVisible": true,
+          "blockingError": false
+        }
+      ]
+    }
+  },
+  "target_checks": [
+    {
+      "metric": "fixed_test_miou",
+      "target": ">=0.60",
+      "actual": 0.4226,
+      "status": "not_met",
+      "note": "known model accuracy deviation retained"
+    },
+    {
+      "metric": "cotton_f1",
+      "target": ">=0.70",
+      "actual": 0.3947,
+      "status": "not_met",
+      "note": "known model accuracy deviation retained"
+    },
+    {
+      "metric": "corn_f1",
+      "target": ">=0.70",
+      "actual": 0.299,
+      "status": "not_met",
+      "note": "known model accuracy deviation retained"
+    },
+    {
+      "metric": "other_background_f1",
+      "target": ">=0.80",
+      "actual": 0.9167,
+      "status": "met",
+      "note": "inferred reference labels"
+    },
+    {
+      "metric": "corn_area_relative_error_common_valid",
+      "target": "<=20%",
+      "actual": 62.06,
+      "status": "not_met",
+      "note": "known model accuracy deviation retained"
+    },
+    {
+      "metric": "pure_area_rectangle_error",
+      "target": "<1%",
+      "actual": 0.0,
+      "status": "met",
+      "note": "synthetic known rectangle"
+    },
+    {
+      "metric": "area_class_sum_consistency",
+      "target": "<0.1% difference",
+      "actual": "0.9 vs 0.9 km2",
+      "status": "met",
+      "note": "fixture check"
+    },
+    {
+      "metric": "inference_256_p95",
+      "target": "<=2.0s",
+      "actual": 0.222,
+      "status": "met",
+      "note": "max of p04/p14 fixed test tiles, 5 repeats each"
+    },
+    {
+      "metric": "local_1024_template_p95",
+      "target": "<=10s",
+      "actual": 3.214968,
+      "status": "met",
+      "note": "warm runs, 5 repeats; cold warmup excluded"
+    },
+    {
+      "metric": "page_first_load_p95",
+      "target": "<=3s",
+      "actual_ms": 119.32,
+      "status": "met",
+      "note": "cache and origin storage cleared before each run"
+    },
+    {
+      "metric": "mock_e2e_p95",
+      "target": "<=10s",
+      "actual_ms": 3610.52,
+      "status": "met",
+      "note": "browser navigation start to complete mock results; 5 runs"
+    },
+    {
+      "metric": "fixed_demo_e2e_p95",
+      "target": "<=15s",
+      "actual_ms": 3610.52,
+      "status": "met_with_mock_only",
+      "note": "no LLM_API_KEY; mock path measured, live DeepSeek path not measured"
+    },
+    {
+      "metric": "ux_self_test",
+      "target": "3/3",
+      "actual": 3,
+      "status": "met",
+      "note": "developer self-test from new-user perspective"
+    },
+    {
+      "metric": "blocking_errors_in_5_runs",
+      "target": "0",
+      "actual": 0,
+      "status": "met"
+    },
+    {
+      "metric": "ten_run_stability",
+      "target": "normal >=9/10; mock 10/10",
+      "actual": "not yet measured",
+      "status": "deferred_to_M5_02",
+      "note": "M5-02 task"
+    }
+  ],
+  "raw_artifacts_local": {
+    "rf_summary": "outputs/m5_eval/rf_summary.json",
+    "api_runtime_template": "outputs/m5_eval/api_runtime_template.json",
+    "browser_metrics": "outputs/m5_eval/browser_metrics.json",
+    "agent_results": "outputs/m5_eval/agent_results.json"
+  },
+  "limitations": [
+    "rf_v1 accuracy remains below initial Step 5 targets; this report records the deviation but does not change the targets or test split.",
+    "LLM live DeepSeek path was not measured because LLM_API_KEY is not configured; Mock offline fallback is measured and passes.",
+    "All model metrics use inferred_reference_only labels, not ground truth.",
+    "10-run stability and final README/limitations documentation are M5-02/M5-03 tasks and remain pending."
+  ]
+}
