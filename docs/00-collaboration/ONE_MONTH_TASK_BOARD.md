@@ -4,10 +4,11 @@
 |---|---|
 | 看板版本 | v1.0（阶段一冻结基线） |
 | 负责人 | @Yuting-ing |
-| 更新时间 | 2026-12-18 |
+| 更新时间 | 2026-12-20 |
 | 周期 | 2026-12-16 ～ 2027-01-16 |
 | 状态列 | 待办 / 进行中 / 评审中 / 阻塞 / 已完成 |
 | 阶段二执行方案 | [STAGE2_EXECUTION_PLAN.md](./STAGE2_EXECUTION_PLAN.md) |
+| 阶段三执行方案 | [STAGE3_EXECUTION_PLAN.md](./STAGE3_EXECUTION_PLAN.md) |
 
 ## M1 需求与技术方案冻结（2026-12-16 ～ 12-20）
 
@@ -33,8 +34,12 @@
 | M2-06 掩膜可视化 + CLI/Notebook 端到端演示 + 局限记录 | p04 端到端生成掩膜、图例、面积 JSON/CSV、可视化图和报告；CLI/Notebook 已验证；23 项测试通过；[M2-06 记录](../10-reviews/M2_06_END_TO_END_DEMO_RECORD.md) | @Yuting-ing | 2026-12-27 | 已完成 |
 
 > 知识图谱模式初稿、100 条知识事实和查询原型在简易网页 MVP 中暂缓到后续复杂版本，不纳入 M2。
+>
+> M2 评审与交接 M3 已完成：[M2 评审记录](../10-reviews/M2_REVIEW_RECORD.md)、[M3 API 交接清单](../10-reviews/M3_HANDOFF_CHECKLIST.md)。
 
 ## M3 API 端到端流程跑通（2026-12-28 ～ 2027-01-03）
+
+> M3 按 [阶段三执行方案](./STAGE3_EXECUTION_PLAN.md) 执行；完整知识图谱与检索增强不纳入 M3，知识图谱查询接口仅返回 `501 KG_NOT_ENABLED`。
 
 | 任务 | 交付物/验收 | 负责人 | 截止时间 | 状态 |
 |---|---|---|---|---|
