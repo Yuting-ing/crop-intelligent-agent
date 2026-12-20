@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="农作物智能体遥感分类演示页面（M4-01）">
+  <meta name="description" content="农作物智能体遥感分类演示页面（M4-01 / M4-02）">
   <title>农作物智能体 · 遥感分类演示</title>
   <link rel="stylesheet" href="/static/css/app.css">
 </head>
@@ -126,7 +126,7 @@
         </div>
         <p class="task-message" id="task-message">选择样本并提交任务后，页面会按固定 DAG 轮询任务状态。</p>
         <div class="alert alert-error hidden" id="task-error" role="alert"></div>
-        <div class="alert alert-success hidden" id="task-result-note">任务已完成。分类图、面积表、图表和报告页面将在 M4-02 接入。</div>
+        <div class="alert alert-success hidden" id="task-result-note">任务已完成，正在加载分类结果与分析报告…</div>
       </div>
 
       <ol class="dag-list" id="dag-steps" aria-label="任务步骤">
@@ -138,6 +138,134 @@
       </ol>
     </section>
 
+    <section class="card results-panel hidden" id="results-panel" aria-labelledby="results-heading">
+      <div class="results-head">
+        <div class="card-heading">
+          <span class="step-index">04</span>
+          <div>
+            <h2 id="results-heading">分类结果与分析报告</h2>
+            <p class="card-subtitle">通过冻结 API 读取掩膜、面积结果和报告；页面不直接调用大模型</p>
+          </div>
+        </div>
+        <div class="result-meta">
+          <span class="meta-chip" id="result-task-id">任务：—</span>
+          <span class="meta-chip" id="result-generated-at">完成时间：—</span>
+        </div>
+      </div>
+
+      <div class="results-state-box" id="results-loading" aria-live="polite">
+        <span class="loading-dot" aria-hidden="true"></span>
+        正在加载分类掩膜、面积统计和分析报告…
+      </div>
+
+      <div class="alert alert-error hidden" id="results-error" role="alert"></div>
+      <button id="reload-results" class="button button-secondary hidden" type="button">重新加载结果</button>
+
+      <div class="hidden" id="results-content">
+        <div class="results-grid">
+          <section class="result-block mask-block" aria-labelledby="mask-heading">
+            <div class="section-heading">
+              <h3 id="mask-heading">分类掩膜叠加图</h3>
+              <span class="muted" id="mask-meta">—</span>
+            </div>
+            <div class="result-preview-frame" id="mask-preview-frame">
+              <img id="result-rgb-backdrop" alt="任务对应样本的 RGB 底图">
+              <canvas id="mask-overlay-canvas" role="img" aria-label="按类别着色的分类掩膜叠加图"></canvas>
+              <div class="image-overlay" id="mask-status">等待分类结果…</div>
+            </div>
+            <div class="overlay-controls">
+              <label class="toggle-label" for="overlay-rgb-toggle">
+                <input type="checkbox" id="overlay-rgb-toggle" checked>
+                <span>显示 RGB 底图</span>
+              </label>
+              <label class="slider-label" for="overlay-opacity">
+                <span>掩膜透明度</span>
+                <input type="range" id="overlay-opacity" min="0" max="100" value="65">
+                <span id="overlay-opacity-value">65%</span>
+              </label>
+            </div>
+            <p class="block-note">下载的掩膜 PNG 为灰度类别索引图；页面按图例配色后叠加到 RGB 底图。</p>
+            <div class="legend-list" id="result-legend"></div>
+          </section>
+
+          <section class="result-block area-block" aria-labelledby="area-heading">
+            <div class="section-heading">
+              <h3 id="area-heading">面积统计</h3>
+              <span class="muted">单位：km²</span>
+            </div>
+
+            <div class="summary-grid">
+              <div class="summary-card">
+                <span class="summary-label">有效面积</span>
+                <strong class="summary-value" id="result-valid-area">—</strong>
+                <span class="summary-note">有效像元 <span id="result-valid-pixels">—</span></span>
+              </div>
+              <div class="summary-card">
+                <span class="summary-label">忽略面积</span>
+                <strong class="summary-value" id="result-ignore-area">—</strong>
+                <span class="summary-note">忽略像元 <span id="result-ignore-pixels">—</span></span>
+              </div>
+              <div class="summary-card">
+                <span class="summary-label">像元大小</span>
+                <strong class="summary-value" id="result-pixel-size">—</strong>
+                <span class="summary-note">单像元面积 <span id="result-pixel-area">—</span></span>
+              </div>
+            </div>
+
+            <div class="chart-block">
+              <div class="section-heading compact-heading">
+                <h4>有效类别面积占比柱状图</h4>
+                <span class="muted">0–100%</span>
+              </div>
+              <div class="bar-chart" id="area-chart" role="img" aria-label="有效类别面积占比柱状图"></div>
+              <p class="block-note">柱高按有效区占比绘制；忽略像元不计入有效区占比。</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="result-block table-block" aria-labelledby="area-table-heading">
+          <div class="section-heading">
+            <h3 id="area-table-heading">面积明细表</h3>
+            <span class="muted">面积数字来自 GET /api/v1/tasks/{task_id}/area</span>
+          </div>
+          <div class="table-scroll">
+            <table class="area-table">
+              <thead>
+                <tr>
+                  <th scope="col">类别</th>
+                  <th scope="col" class="numeric">像元数</th>
+                  <th scope="col" class="numeric">面积（km²）</th>
+                  <th scope="col" class="numeric">有效区占比</th>
+                </tr>
+              </thead>
+              <tbody id="area-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="result-block report-block" aria-labelledby="report-heading">
+          <div class="section-heading">
+            <h3 id="report-heading">分析报告</h3>
+            <span class="badge badge-muted" id="report-mode-badge">生成模式：—</span>
+          </div>
+          <article class="report-content" id="report-content"></article>
+        </section>
+
+        <section class="download-block" aria-labelledby="download-heading">
+          <div class="section-heading">
+            <h3 id="download-heading">下载结果文件</h3>
+            <span class="muted">通过冻结文件端点下载</span>
+          </div>
+          <div class="download-grid">
+            <a id="download-mask" class="download-button" href="#" download>分类掩膜 PNG</a>
+            <a id="download-area-csv" class="download-button" href="#" download>面积表 CSV</a>
+            <a id="download-report-md" class="download-button" href="#" download>分析报告 Markdown</a>
+            <a id="download-task-json" class="download-button" href="#" download>任务快照 task.json</a>
+          </div>
+        </section>
+      </div>
+    </section>
+
     <footer class="app-footer">
       <span>本地单机 MVP · Flask + SQLite + 单进程 Worker</span>
       <span>API 契约 m3-v1.0 · 不得将演示面积作为正式农业统计</span>
@@ -145,7 +273,7 @@
   </div>
 
   <noscript>
-    <div class="alert alert-error">本页面需要启用 JavaScript 才能加载样本和轮询任务状态。</div>
+    <div class="alert alert-error">本页面需要启用 JavaScript 才能加载样本、轮询任务状态并展示分析结果。</div>
   </noscript>
   <script src="/static/js/app.js"></script>
 </body>
