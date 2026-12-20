@@ -176,7 +176,7 @@ M5 性能测量时，应在报告中记录实际设备、是否启用 DeepSeek�
 - 不宣称正式作物分类精度或正式农业面积统计；
 - 完成冻结目标后进入 M6 交付，不在 M5 引入新的精度或范围承诺。
 
-## 8. M5 完成检查（持续更新）
+## 8. M5 完成检查（全部完成）
 
 - [x] M5-01 产出验收指标与性能测试报告，包含实际值、目标值、p50/p95 和偏差说明；
 - [x] 固定测试集复算/引用完成，`p04`/`p14` 未改动，精度偏差保留；
@@ -184,7 +184,7 @@ M5 性能测量时，应在报告中记录实际设备、是否启用 DeepSeek�
 - [x] M5-02 完成至少 10 次连续 Mock 稳定性验证，Mock 10/10、正常节奏 ≥9/10，并记录缺陷修复；
 - [x] M5-03 完成 README、启动说明、资源恢复和限制说明；
 - [x] 全仓库测试、JS 语法和页面端到端回归通过；
-- [ ] M5 评审与 M6 交接完成。
+- [x] M5 评审与 M6 交接完成。
 
 ## 9. 相关文档
 
@@ -192,6 +192,8 @@ M5 性能测量时，应在报告中记录实际设备、是否启用 DeepSeek�
 - [M5-01 验收指标与性能测试报告](./M5_01_ACCEPTANCE_METRICS_REPORT.md)
 - [M5-02 离线 Mock 稳定性与缺陷记录](./M5_02_STABILITY_AND_DEFECT_RECORD.md)
 - [M5-03 README、启动与限制说明记录](./M5_03_README_AND_LIMITATIONS_RECORD.md)
+- [M5 评审记录](./M5_REVIEW_RECORD.md)
+- [M6 交接清单](./M6_HANDOFF_CHECKLIST.md)
 - [限制与已知问题](../01-requirements/LIMITATIONS_AND_KNOWN_ISSUES.md)
 - [M4-03 本地部署与端到端联调完成记录](./M4_03_LOCAL_E2E_RECORD.md)
 - [本地部署与演示操作指南](../03-architecture/LOCAL_DEPLOYMENT_AND_DEMO_GUIDE.md)
