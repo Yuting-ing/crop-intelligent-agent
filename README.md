@@ -4,9 +4,9 @@
 
 ## 当前阶段
 
-- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 已完成评审并交接；M3 API 端到端流程已评审通过；M4 可演示系统进行中（M4-01 已完成）
+- **当前阶段**：阶段一已冻结（`stage-1-frozen`，2026-12-17），M2 已完成评审并交接；M3 API 端到端流程已评审通过；M4 可演示系统进行中（M4-01、M4-02 已完成）
 - **当前里程碑**：M4 可演示系统（进行中）
-- **当前重点**：M4-01 前端展示页面已完成：样本选择、RGB/NDVI 预览、健康状态、任务提交与状态轮询；下一步 M4-02 分类结果和报告页面。
+- **当前重点**：M4-02 分类结果和报告页面已完成：分类掩膜叠加图、面积汇总/明细表/柱状图、报告、文件下载；下一步 M4-03 本地部署与页面端到端联调。
 - **团队状态**：当前默认负责人为 `@Yuting-ing`；成员后续加入后按模块调整，并同步更新本文件、`CODEOWNERS` 和仓库权限。
 
 ## 协作入口
@@ -26,6 +26,7 @@
 - [M3 评审记录](./docs/10-reviews/M3_REVIEW_RECORD.md)
 - [M4 前端交接清单](./docs/10-reviews/M4_HANDOFF_CHECKLIST.md)
 - [M4-01 前端展示页面完成记录](./docs/10-reviews/M4_01_FRONTEND_DISPLAY_RECORD.md)
+- [M4-02 分类结果和报告页面完成记录](./docs/10-reviews/M4_02_RESULTS_REPORT_RECORD.md)
 - [ADR-0001：样本预览静态资源路由](./docs/06-decisions/ADR-0001-m4-sample-preview-asset-route.md)
 - [M2-01 试标瓦片与特征产出](./docs/02-data/M2_TILE_PREPARATION.md)
 - [M2-03 随机森林基线实验记录](./experiments/20261218-rf-baseline/README.md)
